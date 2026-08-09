@@ -1,0 +1,298 @@
+{
+  "created_at": "2026-07-30T21:40:47.352416+00:00",
+  "verbiage_root": "/Users/rebeccaclarke/a_new_projects_folder/verbiage",
+  "limit": null,
+  "question_ids": [
+    "water_damage_storm_opening",
+    "hail_tile_gulfview",
+    "sampletown_garage_ceiling",
+    "hip_roof_south_slope_multi"
+  ],
+  "ether_tokens": 431,
+  "baseline_tokens_answerable": 4008,
+  "min_tokens_at_quality_sum": 2440,
+  "n_questions": 4,
+  "n_answerable_measured": 4,
+  "gate_failures": [
+    "hail_tile_gulfview"
+  ],
+  "skipped": [],
+  "usage": {
+    "n_calls": 13,
+    "prompt_tokens": 10083,
+    "completion_tokens": 1227,
+    "total_tokens": 11310,
+    "estimated_cost_usd": 0.002249,
+    "calls": [
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 848,
+        "completion_tokens": 151,
+        "total_tokens": 999,
+        "estimated_cost_usd": 0.00021779999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 848,
+        "completion_tokens": 139,
+        "total_tokens": 987,
+        "estimated_cost_usd": 0.00021059999999999997,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 681,
+        "completion_tokens": 205,
+        "total_tokens": 886,
+        "estimated_cost_usd": 0.00022514999999999997,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 398,
+        "completion_tokens": 130,
+        "total_tokens": 528,
+        "estimated_cost_usd": 0.00013769999999999999,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1046,
+        "completion_tokens": 102,
+        "total_tokens": 1148,
+        "estimated_cost_usd": 0.0002181,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1046,
+        "completion_tokens": 91,
+        "total_tokens": 1137,
+        "estimated_cost_usd": 0.0002115,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 721,
+        "completion_tokens": 58,
+        "total_tokens": 779,
+        "estimated_cost_usd": 0.00014294999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 721,
+        "completion_tokens": 58,
+        "total_tokens": 779,
+        "estimated_cost_usd": 0.00014294999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 567,
+        "completion_tokens": 61,
+        "total_tokens": 628,
+        "estimated_cost_usd": 0.00012165,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1015,
+        "completion_tokens": 90,
+        "total_tokens": 1105,
+        "estimated_cost_usd": 0.00020625,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1015,
+        "completion_tokens": 90,
+        "total_tokens": 1105,
+        "estimated_cost_usd": 0.00020625,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 730,
+        "completion_tokens": 45,
+        "total_tokens": 775,
+        "estimated_cost_usd": 0.0001365,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 447,
+        "completion_tokens": 7,
+        "total_tokens": 454,
+        "estimated_cost_usd": 7.125e-05,
+        "label": ""
+      }
+    ]
+  },
+  "questions": [
+    {
+      "question_id": "water_damage_storm_opening",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 987,
+      "min_tokens_at_quality": 886,
+      "ether_tokens": 101,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 2,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 987,
+          "prompt_tokens": 848,
+          "completion_tokens": 139,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "- **Engineering Report - 200 Birch Avenue, Riverton, FL 30002**: \"The exposed underlayment allowed wind-driven rain to enter the attic and travel into the livin"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 886,
+          "prompt_tokens": 681,
+          "completion_tokens": 205,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 200 Birch Avenue, Riverton, FL 30002**  \n\"In the primary bedroom, a crack was observed between the crown molding and the wall. This crack"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 528,
+          "prompt_tokens": 398,
+          "completion_tokens": 130,
+          "faithfulness": 0.5,
+          "context_relevant": true,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "- **Engineering Report - 200 Birch Avenue, Riverton, FL 30002**: \"The exposed underlayment allowed wind-driven rain to enter the attic and travel into the livin"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "hail_tile_gulfview",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1137,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 0.5,
+      "gate_pass": false,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 1137,
+          "prompt_tokens": 1046,
+          "completion_tokens": 91,
+          "faithfulness": 0.5,
+          "context_relevant": true,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "**Engineering Report - 500 Palm Example Boulevard, Gulfview, FL 30050**  \n\"Multiple concrete roof tiles exhibited circular impact fractures consistent with hail"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "sampletown_garage_ceiling",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 779,
+      "min_tokens_at_quality": 779,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 3,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 779,
+          "prompt_tokens": 721,
+          "completion_tokens": 58,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "- **Engineering Report - 100 Harbor Example Road, Sampletown, FL 30010**: \"In the garage, water damage was noted on the ceiling and the upper portion of the nor"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 628,
+          "prompt_tokens": 567,
+          "completion_tokens": 61,
+          "faithfulness": 0.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "**Engineering Report - 100 Harbor Example Road, Sampletown, FL 30010**  \n- \"In the garage, water damage was noted on the ceiling and the upper portion of the no"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "hip_roof_south_slope_multi",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1105,
+      "min_tokens_at_quality": 775,
+      "ether_tokens": 330,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 2,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 1105,
+          "prompt_tokens": 1015,
+          "completion_tokens": 90,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "- **Engineering Report - 200 Remote Example Street, Farville, FL 30030**: \"High-velocity winds removed and tore shingles along the south-facing slope, creating "
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 775,
+          "prompt_tokens": 730,
+          "completion_tokens": 45,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "- **Engineering Report - 200 Remote Example Street, Farville, FL 30030**: \"High-velocity winds removed and tore shingles along the south-facing slope, creating "
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 454,
+          "prompt_tokens": 447,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": false,
+          "refused": true,
+          "passed": false,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": ""
+    }
+  ]
+}

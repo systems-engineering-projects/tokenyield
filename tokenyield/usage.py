@@ -1,0 +1,114 @@
+"""Accumulate per-call LLM token usage and estimated cost."""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from typing import Any
+
+
+# USD per 1M tokens. Keys match common OpenAI model ids; unknown models use gpt-4o-mini rates.
+_PRICE_PER_MTOK: dict[str, tuple[float, float]] = {
+    "gpt-4o-mini": (0.15, 0.60),
+    "gpt-4o": (2.50, 10.00),
+    "gpt-4.1-mini": (0.40, 1.60),
+    "gpt-4.1": (2.00, 8.00),
+}
+
+
+def estimate_cost_usd(model: str, prompt_tokens: int, completion_tokens: int) -> float:
+    in_rate, out_rate = _PRICE_PER_MTOK.get(model, _PRICE_PER_MTOK["gpt-4o-mini"])
+    return (prompt_tokens * in_rate + completion_tokens * out_rate) / 1_000_000.0
+
+
+@dataclass
+class CallRecord:
+    model: str
+    prompt_tokens: int
+    completion_tokens: int
+    total_tokens: int
+    estimated_cost_usd: float
+    label: str = ""
+
+    @classmethod
+    def from_usage(
+        cls,
+        model: str,
+        usage: dict[str, Any],
+        *,
+        label: str = "",
+    ) -> CallRecord:
+        prompt = int(usage.get("prompt_tokens") or 0)
+        completion = int(usage.get("completion_tokens") or 0)
+        total = int(usage.get("total_tokens") or (prompt + completion))
+        return cls(
+            model=model,
+            prompt_tokens=prompt,
+            completion_tokens=completion,
+            total_tokens=total,
+            estimated_cost_usd=estimate_cost_usd(model, prompt, completion),
+            label=label,
+        )
+
+
+@dataclass
+class UsageLedger:
+    """Thread-unsafe list of call records; fine for sequential eval runs."""
+
+    calls: list[CallRecord] = field(default_factory=list)
+
+    def record(self, call: CallRecord) -> None:
+        self.calls.append(call)
+
+    def record_usage(
+        self,
+        model: str,
+        usage: dict[str, Any],
+        *,
+        label: str = "",
+    ) -> CallRecord:
+        call = CallRecord.from_usage(model, usage, label=label)
+        self.record(call)
+        return call
+
+    def clear(self) -> None:
+        self.calls.clear()
+
+    @property
+    def prompt_tokens(self) -> int:
+        return sum(c.prompt_tokens for c in self.calls)
+
+    @property
+    def completion_tokens(self) -> int:
+        return sum(c.completion_tokens for c in self.calls)
+
+    @property
+    def total_tokens(self) -> int:
+        return sum(c.total_tokens for c in self.calls)
+
+    @property
+    def estimated_cost_usd(self) -> float:
+        return sum(c.estimated_cost_usd for c in self.calls)
+
+    def snapshot(self) -> dict[str, Any]:
+        return {
+            "n_calls": len(self.calls),
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
+            "total_tokens": self.total_tokens,
+            "estimated_cost_usd": round(self.estimated_cost_usd, 6),
+            "calls": [asdict(c) for c in self.calls],
+        }
+
+    def totals_since(self, start_index: int) -> dict[str, int | float]:
+        slice_ = self.calls[start_index:]
+        prompt = sum(c.prompt_tokens for c in slice_)
+        completion = sum(c.completion_tokens for c in slice_)
+        total = sum(c.total_tokens for c in slice_)
+        cost = sum(c.estimated_cost_usd for c in slice_)
+        return {
+            "n_calls": len(slice_),
+            "prompt_tokens": prompt,
+            "completion_tokens": completion,
+            "total_tokens": total,
+            "estimated_cost_usd": round(cost, 6),
+        }

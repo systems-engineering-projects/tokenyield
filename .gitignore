@@ -9,3 +9,8 @@ venv/
 .env
 *.pem
 .DS_Store
+runs/*.log
+.pytest_cache/
+.coverage
+htmlcov/
+

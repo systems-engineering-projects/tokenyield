@@ -1,0 +1,2727 @@
+{
+  "created_at": "2026-07-21T13:31:50.558279+00:00",
+  "verbiage_root": "/Users/rebeccaclarke/a_new_projects_folder/verbiage",
+  "limit": null,
+  "question_ids": null,
+  "ether_tokens": 19756,
+  "baseline_tokens_answerable": 32248,
+  "min_tokens_at_quality_sum": 9139,
+  "n_questions": 35,
+  "n_answerable_measured": 23,
+  "gate_failures": [
+    "hip_roof_south_slope_multi",
+    "tile_roof_no_storm_opening_multi"
+  ],
+  "skipped": [
+    "wyoming_hail",
+    "earthquake_foundation",
+    "nearby_ian_sampletown",
+    "nearby_ian_willow",
+    "wildfire_california_ash",
+    "tornado_oklahoma",
+    "solar_panel_hail",
+    "asbestos_survey",
+    "snow_load_alaska",
+    "flood_payout_amount",
+    "lightning_electronics",
+    "termite_damage"
+  ],
+  "usage": {
+    "n_calls": 108,
+    "prompt_tokens": 94574,
+    "completion_tokens": 3633,
+    "total_tokens": 98207,
+    "estimated_cost_usd": 0.016366,
+    "calls": [
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1254,
+        "completion_tokens": 54,
+        "total_tokens": 1308,
+        "estimated_cost_usd": 0.0002205,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 966,
+        "completion_tokens": 54,
+        "total_tokens": 1020,
+        "estimated_cost_usd": 0.0001773,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 801,
+        "completion_tokens": 70,
+        "total_tokens": 871,
+        "estimated_cost_usd": 0.00016214999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1282,
+        "completion_tokens": 32,
+        "total_tokens": 1314,
+        "estimated_cost_usd": 0.00021149999999999996,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 956,
+        "completion_tokens": 32,
+        "total_tokens": 988,
+        "estimated_cost_usd": 0.0001626,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 802,
+        "completion_tokens": 32,
+        "total_tokens": 834,
+        "estimated_cost_usd": 0.0001395,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 519,
+        "completion_tokens": 32,
+        "total_tokens": 551,
+        "estimated_cost_usd": 9.705e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 359,
+        "completion_tokens": 32,
+        "total_tokens": 391,
+        "estimated_cost_usd": 7.305e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1413,
+        "completion_tokens": 15,
+        "total_tokens": 1428,
+        "estimated_cost_usd": 0.00022094999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1259,
+        "completion_tokens": 15,
+        "total_tokens": 1274,
+        "estimated_cost_usd": 0.00019784999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 970,
+        "completion_tokens": 62,
+        "total_tokens": 1032,
+        "estimated_cost_usd": 0.0001827,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 687,
+        "completion_tokens": 46,
+        "total_tokens": 733,
+        "estimated_cost_usd": 0.00013065,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 372,
+        "completion_tokens": 46,
+        "total_tokens": 418,
+        "estimated_cost_usd": 8.34e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1176,
+        "completion_tokens": 35,
+        "total_tokens": 1211,
+        "estimated_cost_usd": 0.0001974,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1022,
+        "completion_tokens": 35,
+        "total_tokens": 1057,
+        "estimated_cost_usd": 0.00017429999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 733,
+        "completion_tokens": 35,
+        "total_tokens": 768,
+        "estimated_cost_usd": 0.00013094999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 479,
+        "completion_tokens": 19,
+        "total_tokens": 498,
+        "estimated_cost_usd": 8.325e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 319,
+        "completion_tokens": 19,
+        "total_tokens": 338,
+        "estimated_cost_usd": 5.925e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1441,
+        "completion_tokens": 40,
+        "total_tokens": 1481,
+        "estimated_cost_usd": 0.00024015,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1287,
+        "completion_tokens": 40,
+        "total_tokens": 1327,
+        "estimated_cost_usd": 0.00021705,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 999,
+        "completion_tokens": 40,
+        "total_tokens": 1039,
+        "estimated_cost_usd": 0.00017385,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 716,
+        "completion_tokens": 40,
+        "total_tokens": 756,
+        "estimated_cost_usd": 0.00013139999999999997,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 388,
+        "completion_tokens": 40,
+        "total_tokens": 428,
+        "estimated_cost_usd": 8.219999999999999e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1438,
+        "completion_tokens": 37,
+        "total_tokens": 1475,
+        "estimated_cost_usd": 0.00023789999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1123,
+        "completion_tokens": 37,
+        "total_tokens": 1160,
+        "estimated_cost_usd": 0.00019064999999999997,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 969,
+        "completion_tokens": 37,
+        "total_tokens": 1006,
+        "estimated_cost_usd": 0.00016754999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 681,
+        "completion_tokens": 37,
+        "total_tokens": 718,
+        "estimated_cost_usd": 0.00012435,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 398,
+        "completion_tokens": 37,
+        "total_tokens": 435,
+        "estimated_cost_usd": 8.189999999999998e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1440,
+        "completion_tokens": 20,
+        "total_tokens": 1460,
+        "estimated_cost_usd": 0.000228,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1151,
+        "completion_tokens": 20,
+        "total_tokens": 1171,
+        "estimated_cost_usd": 0.00018465000000000002,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 997,
+        "completion_tokens": 20,
+        "total_tokens": 1017,
+        "estimated_cost_usd": 0.00016154999999999997,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 683,
+        "completion_tokens": 20,
+        "total_tokens": 703,
+        "estimated_cost_usd": 0.00011445,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 400,
+        "completion_tokens": 47,
+        "total_tokens": 447,
+        "estimated_cost_usd": 8.82e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1238,
+        "completion_tokens": 7,
+        "total_tokens": 1245,
+        "estimated_cost_usd": 0.00018989999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1385,
+        "completion_tokens": 32,
+        "total_tokens": 1417,
+        "estimated_cost_usd": 0.00022695,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1080,
+        "completion_tokens": 32,
+        "total_tokens": 1112,
+        "estimated_cost_usd": 0.00018119999999999999,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 795,
+        "completion_tokens": 32,
+        "total_tokens": 827,
+        "estimated_cost_usd": 0.00013844999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 506,
+        "completion_tokens": 32,
+        "total_tokens": 538,
+        "estimated_cost_usd": 9.51e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 352,
+        "completion_tokens": 32,
+        "total_tokens": 384,
+        "estimated_cost_usd": 7.2e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1345,
+        "completion_tokens": 35,
+        "total_tokens": 1380,
+        "estimated_cost_usd": 0.00022275,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1091,
+        "completion_tokens": 35,
+        "total_tokens": 1126,
+        "estimated_cost_usd": 0.00018465000000000002,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 808,
+        "completion_tokens": 35,
+        "total_tokens": 843,
+        "estimated_cost_usd": 0.0001422,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 525,
+        "completion_tokens": 35,
+        "total_tokens": 560,
+        "estimated_cost_usd": 9.975e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 358,
+        "completion_tokens": 35,
+        "total_tokens": 393,
+        "estimated_cost_usd": 7.469999999999999e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1121,
+        "completion_tokens": 38,
+        "total_tokens": 1159,
+        "estimated_cost_usd": 0.00019095,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 967,
+        "completion_tokens": 38,
+        "total_tokens": 1005,
+        "estimated_cost_usd": 0.00016785,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 678,
+        "completion_tokens": 38,
+        "total_tokens": 716,
+        "estimated_cost_usd": 0.0001245,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 518,
+        "completion_tokens": 38,
+        "total_tokens": 556,
+        "estimated_cost_usd": 0.0001005,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 353,
+        "completion_tokens": 38,
+        "total_tokens": 391,
+        "estimated_cost_usd": 7.575e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1179,
+        "completion_tokens": 19,
+        "total_tokens": 1198,
+        "estimated_cost_usd": 0.00018825,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1025,
+        "completion_tokens": 19,
+        "total_tokens": 1044,
+        "estimated_cost_usd": 0.00016515,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 740,
+        "completion_tokens": 19,
+        "total_tokens": 759,
+        "estimated_cost_usd": 0.0001224,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 573,
+        "completion_tokens": 19,
+        "total_tokens": 592,
+        "estimated_cost_usd": 9.735000000000001e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 323,
+        "completion_tokens": 19,
+        "total_tokens": 342,
+        "estimated_cost_usd": 5.984999999999999e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1485,
+        "completion_tokens": 27,
+        "total_tokens": 1512,
+        "estimated_cost_usd": 0.00023894999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1231,
+        "completion_tokens": 27,
+        "total_tokens": 1258,
+        "estimated_cost_usd": 0.00020085,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 948,
+        "completion_tokens": 27,
+        "total_tokens": 975,
+        "estimated_cost_usd": 0.00015839999999999997,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 659,
+        "completion_tokens": 27,
+        "total_tokens": 686,
+        "estimated_cost_usd": 0.00011504999999999999,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 374,
+        "completion_tokens": 27,
+        "total_tokens": 401,
+        "estimated_cost_usd": 7.23e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1273,
+        "completion_tokens": 46,
+        "total_tokens": 1319,
+        "estimated_cost_usd": 0.00021854999999999997,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 990,
+        "completion_tokens": 46,
+        "total_tokens": 1036,
+        "estimated_cost_usd": 0.0001761,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 701,
+        "completion_tokens": 46,
+        "total_tokens": 747,
+        "estimated_cost_usd": 0.00013275,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 541,
+        "completion_tokens": 46,
+        "total_tokens": 587,
+        "estimated_cost_usd": 0.00010874999999999999,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 387,
+        "completion_tokens": 28,
+        "total_tokens": 415,
+        "estimated_cost_usd": 7.484999999999999e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1267,
+        "completion_tokens": 20,
+        "total_tokens": 1287,
+        "estimated_cost_usd": 0.00020204999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 978,
+        "completion_tokens": 20,
+        "total_tokens": 998,
+        "estimated_cost_usd": 0.00015869999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 813,
+        "completion_tokens": 20,
+        "total_tokens": 833,
+        "estimated_cost_usd": 0.00013394999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 530,
+        "completion_tokens": 20,
+        "total_tokens": 550,
+        "estimated_cost_usd": 9.15e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 363,
+        "completion_tokens": 20,
+        "total_tokens": 383,
+        "estimated_cost_usd": 6.644999999999999e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1500,
+        "completion_tokens": 21,
+        "total_tokens": 1521,
+        "estimated_cost_usd": 0.0002376,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1174,
+        "completion_tokens": 21,
+        "total_tokens": 1195,
+        "estimated_cost_usd": 0.00018869999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 860,
+        "completion_tokens": 21,
+        "total_tokens": 881,
+        "estimated_cost_usd": 0.0001416,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 532,
+        "completion_tokens": 21,
+        "total_tokens": 553,
+        "estimated_cost_usd": 9.24e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 365,
+        "completion_tokens": 21,
+        "total_tokens": 386,
+        "estimated_cost_usd": 6.735e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1446,
+        "completion_tokens": 15,
+        "total_tokens": 1461,
+        "estimated_cost_usd": 0.00022590000000000002,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1163,
+        "completion_tokens": 15,
+        "total_tokens": 1178,
+        "estimated_cost_usd": 0.00018345,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 878,
+        "completion_tokens": 15,
+        "total_tokens": 893,
+        "estimated_cost_usd": 0.00014069999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 550,
+        "completion_tokens": 15,
+        "total_tokens": 565,
+        "estimated_cost_usd": 9.15e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 396,
+        "completion_tokens": 15,
+        "total_tokens": 411,
+        "estimated_cost_usd": 6.840000000000001e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1438,
+        "completion_tokens": 35,
+        "total_tokens": 1473,
+        "estimated_cost_usd": 0.00023669999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1110,
+        "completion_tokens": 35,
+        "total_tokens": 1145,
+        "estimated_cost_usd": 0.0001875,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 822,
+        "completion_tokens": 35,
+        "total_tokens": 857,
+        "estimated_cost_usd": 0.0001443,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 539,
+        "completion_tokens": 35,
+        "total_tokens": 574,
+        "estimated_cost_usd": 0.00010185,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 385,
+        "completion_tokens": 35,
+        "total_tokens": 420,
+        "estimated_cost_usd": 7.875e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1476,
+        "completion_tokens": 33,
+        "total_tokens": 1509,
+        "estimated_cost_usd": 0.0002412,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1150,
+        "completion_tokens": 33,
+        "total_tokens": 1183,
+        "estimated_cost_usd": 0.0001923,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 867,
+        "completion_tokens": 33,
+        "total_tokens": 900,
+        "estimated_cost_usd": 0.00014984999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 713,
+        "completion_tokens": 33,
+        "total_tokens": 746,
+        "estimated_cost_usd": 0.00012675,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 399,
+        "completion_tokens": 33,
+        "total_tokens": 432,
+        "estimated_cost_usd": 7.965e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1207,
+        "completion_tokens": 37,
+        "total_tokens": 1244,
+        "estimated_cost_usd": 0.00020324999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 957,
+        "completion_tokens": 37,
+        "total_tokens": 994,
+        "estimated_cost_usd": 0.00016574999999999996,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 674,
+        "completion_tokens": 37,
+        "total_tokens": 711,
+        "estimated_cost_usd": 0.0001233,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 520,
+        "completion_tokens": 37,
+        "total_tokens": 557,
+        "estimated_cost_usd": 0.0001002,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 231,
+        "completion_tokens": 30,
+        "total_tokens": 261,
+        "estimated_cost_usd": 5.265e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1240,
+        "completion_tokens": 30,
+        "total_tokens": 1270,
+        "estimated_cost_usd": 0.000204,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 957,
+        "completion_tokens": 30,
+        "total_tokens": 987,
+        "estimated_cost_usd": 0.00016154999999999997,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 674,
+        "completion_tokens": 30,
+        "total_tokens": 704,
+        "estimated_cost_usd": 0.0001191,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 520,
+        "completion_tokens": 30,
+        "total_tokens": 550,
+        "estimated_cost_usd": 9.6e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 360,
+        "completion_tokens": 30,
+        "total_tokens": 390,
+        "estimated_cost_usd": 7.2e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1433,
+        "completion_tokens": 35,
+        "total_tokens": 1468,
+        "estimated_cost_usd": 0.00023595,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1144,
+        "completion_tokens": 157,
+        "total_tokens": 1301,
+        "estimated_cost_usd": 0.0002658,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 859,
+        "completion_tokens": 35,
+        "total_tokens": 894,
+        "estimated_cost_usd": 0.00014984999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 576,
+        "completion_tokens": 35,
+        "total_tokens": 611,
+        "estimated_cost_usd": 0.0001074,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 322,
+        "completion_tokens": 35,
+        "total_tokens": 357,
+        "estimated_cost_usd": 6.929999999999999e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1587,
+        "completion_tokens": 216,
+        "total_tokens": 1803,
+        "estimated_cost_usd": 0.00036764999999999996,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1543,
+        "completion_tokens": 7,
+        "total_tokens": 1550,
+        "estimated_cost_usd": 0.00023564999999999998,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1561,
+        "completion_tokens": 7,
+        "total_tokens": 1568,
+        "estimated_cost_usd": 0.00023834999999999997,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1466,
+        "completion_tokens": 7,
+        "total_tokens": 1473,
+        "estimated_cost_usd": 0.0002241,
+        "label": ""
+      }
+    ]
+  },
+  "questions": [
+    {
+      "question_id": "water_damage_storm_opening",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1308,
+      "min_tokens_at_quality": 1020,
+      "ether_tokens": 288,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 4,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1308,
+          "prompt_tokens": 1254,
+          "completion_tokens": 54,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"It is our professional opinion that the interior water damage at this residence is the direct result of wind-driven rain entering through a storm-created openi"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1020,
+          "prompt_tokens": 966,
+          "completion_tokens": 54,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"It is our professional opinion that the interior water damage at this residence is the direct result of wind-driven rain entering through a storm-created openi"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 871,
+          "prompt_tokens": 801,
+          "completion_tokens": 70,
+          "faithfulness": 0.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "\"It is our professional opinion that the interior water damage at this residence is the direct result of wind-driven rain entering through a storm-created openi"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "sample_road_roof",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1314,
+      "min_tokens_at_quality": 391,
+      "ether_tokens": 923,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1314,
+          "prompt_tokens": 1282,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 988,
+          "prompt_tokens": 956,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 834,
+          "prompt_tokens": 802,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 551,
+          "prompt_tokens": 519,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 391,
+          "prompt_tokens": 359,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "floor_tiles_storm",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1428,
+      "min_tokens_at_quality": 418,
+      "ether_tokens": 1010,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1428,
+          "prompt_tokens": 1413,
+          "completion_tokens": 15,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The lifting of the floor tiles is consistent with moisture intrusion following the storm.\""
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1274,
+          "prompt_tokens": 1259,
+          "completion_tokens": 15,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The lifting of the floor tiles is consistent with moisture intrusion following the storm.\""
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 1032,
+          "prompt_tokens": 970,
+          "completion_tokens": 62,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Floor tiles in the family room were not adhering properly, and cracking was present in both the ceiling and the walls of the adjoining hallway.\" \n\n\"Floor tile "
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 733,
+          "prompt_tokens": 687,
+          "completion_tokens": 46,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior of the residence sustained water intrusion from the openings in the roof caused by the storm. Floor tiles in the family room were not adhering pro"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 418,
+          "prompt_tokens": 372,
+          "completion_tokens": 46,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior of the residence sustained water intrusion from the openings in the roof caused by the storm. Floor tiles in the family room were not adhering pro"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "sample_city_moisture_cause",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1211,
+      "min_tokens_at_quality": 338,
+      "ether_tokens": 873,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1211,
+          "prompt_tokens": 1176,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink. The damage is unrelated to weather and is "
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1057,
+          "prompt_tokens": 1022,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink. The damage is unrelated to weather and is "
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 768,
+          "prompt_tokens": 733,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink. The damage is unrelated to weather and is "
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 498,
+          "prompt_tokens": 479,
+          "completion_tokens": 19,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink.\""
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 338,
+          "prompt_tokens": 319,
+          "completion_tokens": 19,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink.\""
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "hail_tile_gulfview",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1481,
+      "min_tokens_at_quality": 428,
+      "ether_tokens": 1053,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1481,
+          "prompt_tokens": 1441,
+          "completion_tokens": 40,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Multiple concrete roof tiles exhibited circular impact fractures consistent with hailstone strikes. Several tiles along the south slope were cracked through th"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1327,
+          "prompt_tokens": 1287,
+          "completion_tokens": 40,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Multiple concrete roof tiles exhibited circular impact fractures consistent with hailstone strikes. Several tiles along the south slope were cracked through th"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 1039,
+          "prompt_tokens": 999,
+          "completion_tokens": 40,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Multiple concrete roof tiles exhibited circular impact fractures consistent with hailstone strikes. Several tiles along the south slope were cracked through th"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 756,
+          "prompt_tokens": 716,
+          "completion_tokens": 40,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Multiple concrete roof tiles exhibited circular impact fractures consistent with hailstone strikes. Several tiles along the south slope were cracked through th"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 428,
+          "prompt_tokens": 388,
+          "completion_tokens": 40,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Multiple concrete roof tiles exhibited circular impact fractures consistent with hailstone strikes. Several tiles along the south slope were cracked through th"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "soffit_fascia_surfside",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1475,
+      "min_tokens_at_quality": 435,
+      "ether_tokens": 1040,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1475,
+          "prompt_tokens": 1438,
+          "completion_tokens": 37,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Soffit and fascia along the north eave were detached and bent outward. The damaged soffit created an additional opening through which wind-driven rain entered "
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1160,
+          "prompt_tokens": 1123,
+          "completion_tokens": 37,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Soffit and fascia along the north eave were detached and bent outward. The damaged soffit created an additional opening through which wind-driven rain entered "
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 1006,
+          "prompt_tokens": 969,
+          "completion_tokens": 37,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Soffit and fascia along the north eave were detached and bent outward. The damaged soffit created an additional opening through which wind-driven rain entered "
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 718,
+          "prompt_tokens": 681,
+          "completion_tokens": 37,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Soffit and fascia along the north eave were detached and bent outward. The damaged soffit created an additional opening through which wind-driven rain entered "
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 435,
+          "prompt_tokens": 398,
+          "completion_tokens": 37,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Soffit and fascia along the north eave were detached and bent outward. The damaged soffit created an additional opening through which wind-driven rain entered "
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "no_storm_damage_groveport",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1460,
+      "min_tokens_at_quality": 447,
+      "ether_tokens": 1013,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1460,
+          "prompt_tokens": 1440,
+          "completion_tokens": 20,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Based on the field observations, no storm-related roof or exterior damage was documented at this residence.\""
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1171,
+          "prompt_tokens": 1151,
+          "completion_tokens": 20,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Based on the field observations, no storm-related roof or exterior damage was documented at this residence.\""
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 1017,
+          "prompt_tokens": 997,
+          "completion_tokens": 20,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Based on the field observations, no storm-related roof or exterior damage was documented at this residence.\""
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 703,
+          "prompt_tokens": 683,
+          "completion_tokens": 20,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Based on the field observations, no storm-related roof or exterior damage was documented at this residence.\""
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 447,
+          "prompt_tokens": 400,
+          "completion_tokens": 47,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Based on the field observations, no storm-related roof or exterior damage was documented at this residence. The minor stucco cracking is consistent with age and"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "wyoming_hail",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "earthquake_foundation",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 1245,
+      "min_tokens_at_quality": 1245,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 5,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1245,
+          "prompt_tokens": 1238,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "nearby_ian_sampletown",
+      "category": "answerable_multi",
+      "skipped": true,
+      "skip_reason": "nearby_storm_no_llm",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": null,
+      "gate_pass": null,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [],
+      "error": ""
+    },
+    {
+      "question_id": "maple_lakeside_shingles",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1417,
+      "min_tokens_at_quality": 384,
+      "ether_tokens": 1033,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1417,
+          "prompt_tokens": 1385,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1112,
+          "prompt_tokens": 1080,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 827,
+          "prompt_tokens": 795,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 538,
+          "prompt_tokens": 506,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 384,
+          "prompt_tokens": 352,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "birch_riverton_crown_molding",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1380,
+      "min_tokens_at_quality": 393,
+      "ether_tokens": 987,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1380,
+          "prompt_tokens": 1345,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the primary bedroom, a crack was observed between the crown molding and the wall. This cracking is consistent with water intrusion that entered through the "
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1126,
+          "prompt_tokens": 1091,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the primary bedroom, a crack was observed between the crown molding and the wall. This cracking is consistent with water intrusion that entered through the "
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 843,
+          "prompt_tokens": 808,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the primary bedroom, a crack was observed between the crown molding and the wall. This cracking is consistent with water intrusion that entered through the "
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 560,
+          "prompt_tokens": 525,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the primary bedroom, a crack was observed between the crown molding and the wall. This cracking is consistent with water intrusion that entered through the "
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 393,
+          "prompt_tokens": 358,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the primary bedroom, a crack was observed between the crown molding and the wall. This cracking is consistent with water intrusion that entered through the "
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "farville_bathroom_window",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1159,
+      "min_tokens_at_quality": 391,
+      "ether_tokens": 768,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1159,
+          "prompt_tokens": 1121,
+          "completion_tokens": 38,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the hall bathroom, cracking was observed at the joint between the window frame and the wall. The pattern of staining indicates water that entered through th"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1005,
+          "prompt_tokens": 967,
+          "completion_tokens": 38,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the hall bathroom, cracking was observed at the joint between the window frame and the wall. The pattern of staining indicates water that entered through th"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 716,
+          "prompt_tokens": 678,
+          "completion_tokens": 38,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the hall bathroom, cracking was observed at the joint between the window frame and the wall. The pattern of staining indicates water that entered through th"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 556,
+          "prompt_tokens": 518,
+          "completion_tokens": 38,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the hall bathroom, cracking was observed at the joint between the window frame and the wall. The pattern of staining indicates water that entered through th"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 391,
+          "prompt_tokens": 353,
+          "completion_tokens": 38,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the hall bathroom, cracking was observed at the joint between the window frame and the wall. The pattern of staining indicates water that entered through th"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "cedar_brookfield_plumbing",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1198,
+      "min_tokens_at_quality": 342,
+      "ether_tokens": 856,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1198,
+          "prompt_tokens": 1179,
+          "completion_tokens": 19,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink.\""
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1044,
+          "prompt_tokens": 1025,
+          "completion_tokens": 19,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink.\""
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 759,
+          "prompt_tokens": 740,
+          "completion_tokens": 19,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink.\""
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 592,
+          "prompt_tokens": 573,
+          "completion_tokens": 19,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink.\""
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 342,
+          "prompt_tokens": 323,
+          "completion_tokens": 19,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink.\""
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "willow_hillcrest_moisture_readings",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1512,
+      "min_tokens_at_quality": 401,
+      "ether_tokens": 1111,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1512,
+          "prompt_tokens": 1485,
+          "completion_tokens": 27,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Moisture readings taken at the affected drywall were elevated relative to unaffected baseline areas, confirming recent water intrusion rather than historical s"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1258,
+          "prompt_tokens": 1231,
+          "completion_tokens": 27,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Moisture readings taken at the affected drywall were elevated relative to unaffected baseline areas, confirming recent water intrusion rather than historical s"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 975,
+          "prompt_tokens": 948,
+          "completion_tokens": 27,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Moisture readings taken at the affected drywall were elevated relative to unaffected baseline areas, confirming recent water intrusion rather than historical s"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 686,
+          "prompt_tokens": 659,
+          "completion_tokens": 27,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Moisture readings taken at the affected drywall were elevated relative to unaffected baseline areas, confirming recent water intrusion rather than historical s"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 401,
+          "prompt_tokens": 374,
+          "completion_tokens": 27,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Moisture readings taken at the affected drywall were elevated relative to unaffected baseline areas, confirming recent water intrusion rather than historical s"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "windward_farpoint_family_room",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1319,
+      "min_tokens_at_quality": 415,
+      "ether_tokens": 904,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1319,
+          "prompt_tokens": 1273,
+          "completion_tokens": 46,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior of the residence sustained water intrusion from the openings in the roof caused by the storm. Floor tiles in the family room were not adhering pro"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1036,
+          "prompt_tokens": 990,
+          "completion_tokens": 46,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior of the residence sustained water intrusion from the openings in the roof caused by the storm. Floor tiles in the family room were not adhering pro"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 747,
+          "prompt_tokens": 701,
+          "completion_tokens": 46,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior of the residence sustained water intrusion from the openings in the roof caused by the storm. Floor tiles in the family room were not adhering pro"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 587,
+          "prompt_tokens": 541,
+          "completion_tokens": 46,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior of the residence sustained water intrusion from the openings in the roof caused by the storm. Floor tiles in the family room were not adhering pro"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 415,
+          "prompt_tokens": 387,
+          "completion_tokens": 28,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Floor tiles in the family room were not adhering properly, and cracking was present in both the ceiling and the walls of the adjoining hallway.\""
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "duneville_chimney_cricket",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1287,
+      "min_tokens_at_quality": 383,
+      "ether_tokens": 904,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1287,
+          "prompt_tokens": 1267,
+          "completion_tokens": 20,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Wind uplift displaced flashing at the chimney cricket, forming a storm-created opening at the roof penetration.\""
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 998,
+          "prompt_tokens": 978,
+          "completion_tokens": 20,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Wind uplift displaced flashing at the chimney cricket, forming a storm-created opening at the roof penetration.\""
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 833,
+          "prompt_tokens": 813,
+          "completion_tokens": 20,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Wind uplift displaced flashing at the chimney cricket, forming a storm-created opening at the roof penetration.\""
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 550,
+          "prompt_tokens": 530,
+          "completion_tokens": 20,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Wind uplift displaced flashing at the chimney cricket, forming a storm-created opening at the roof penetration.\""
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 383,
+          "prompt_tokens": 363,
+          "completion_tokens": 20,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Wind uplift displaced flashing at the chimney cricket, forming a storm-created opening at the roof penetration.\""
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "duneville_west_stucco",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1521,
+      "min_tokens_at_quality": 386,
+      "ether_tokens": 1135,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1521,
+          "prompt_tokens": 1500,
+          "completion_tokens": 21,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The exterior stucco finish on the west elevation exhibited hairline cracking and spalling at the window corners.\""
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1195,
+          "prompt_tokens": 1174,
+          "completion_tokens": 21,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The exterior stucco finish on the west elevation exhibited hairline cracking and spalling at the window corners.\""
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 881,
+          "prompt_tokens": 860,
+          "completion_tokens": 21,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The exterior stucco finish on the west elevation exhibited hairline cracking and spalling at the window corners.\""
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 553,
+          "prompt_tokens": 532,
+          "completion_tokens": 21,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The exterior stucco finish on the west elevation exhibited hairline cracking and spalling at the window corners.\""
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 386,
+          "prompt_tokens": 365,
+          "completion_tokens": 21,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The exterior stucco finish on the west elevation exhibited hairline cracking and spalling at the window corners.\""
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "surfside_attic_staining",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1461,
+      "min_tokens_at_quality": 411,
+      "ether_tokens": 1050,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1461,
+          "prompt_tokens": 1446,
+          "completion_tokens": 15,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Attic sheathing near the north eave showed fresh water staining.\""
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1178,
+          "prompt_tokens": 1163,
+          "completion_tokens": 15,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Attic sheathing near the north eave showed fresh water staining.\""
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 893,
+          "prompt_tokens": 878,
+          "completion_tokens": 15,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Attic sheathing near the north eave showed fresh water staining.\""
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 565,
+          "prompt_tokens": 550,
+          "completion_tokens": 15,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Attic sheathing near the north eave showed fresh water staining.\""
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 411,
+          "prompt_tokens": 396,
+          "completion_tokens": 15,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Attic sheathing near the north eave showed fresh water staining.\""
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "gulfview_living_room_ceiling",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1473,
+      "min_tokens_at_quality": 420,
+      "ether_tokens": 1053,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1473,
+          "prompt_tokens": 1438,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the living room, ceiling drywall staining was present near the south wall. Moisture readings at the stained area were elevated relative to a dry baseline lo"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1145,
+          "prompt_tokens": 1110,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the living room, ceiling drywall staining was present near the south wall. Moisture readings at the stained area were elevated relative to a dry baseline lo"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 857,
+          "prompt_tokens": 822,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the living room, ceiling drywall staining was present near the south wall. Moisture readings at the stained area were elevated relative to a dry baseline lo"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 574,
+          "prompt_tokens": 539,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the living room, ceiling drywall staining was present near the south wall. Moisture readings at the stained area were elevated relative to a dry baseline lo"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 420,
+          "prompt_tokens": 385,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the living room, ceiling drywall staining was present near the south wall. Moisture readings at the stained area were elevated relative to a dry baseline lo"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "groveport_metal_roof_intact",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1509,
+      "min_tokens_at_quality": 432,
+      "ether_tokens": 1077,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1509,
+          "prompt_tokens": 1476,
+          "completion_tokens": 33,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The metal roof panels were intact, properly fastened, and free of dents, punctures, or displacement. No storm-created opening was identified in the roof coveri"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1183,
+          "prompt_tokens": 1150,
+          "completion_tokens": 33,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The metal roof panels were intact, properly fastened, and free of dents, punctures, or displacement. No storm-created opening was identified in the roof coveri"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 900,
+          "prompt_tokens": 867,
+          "completion_tokens": 33,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The metal roof panels were intact, properly fastened, and free of dents, punctures, or displacement. No storm-created opening was identified in the roof coveri"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 746,
+          "prompt_tokens": 713,
+          "completion_tokens": 33,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The metal roof panels were intact, properly fastened, and free of dents, punctures, or displacement. No storm-created opening was identified in the roof coveri"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 432,
+          "prompt_tokens": 399,
+          "completion_tokens": 33,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "The metal roof panels were intact, properly fastened, and free of dents, punctures, or displacement. No storm-created opening was identified in the roof coverin"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "sampletown_garage_ceiling",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1244,
+      "min_tokens_at_quality": 557,
+      "ether_tokens": 687,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 2,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1244,
+          "prompt_tokens": 1207,
+          "completion_tokens": 37,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the garage, water damage was noted on the ceiling and the upper portion of the north wall. The staining and softened drywall are consistent with water enter"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 994,
+          "prompt_tokens": 957,
+          "completion_tokens": 37,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the garage, water damage was noted on the ceiling and the upper portion of the north wall. The staining and softened drywall are consistent with water enter"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 711,
+          "prompt_tokens": 674,
+          "completion_tokens": 37,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the garage, water damage was noted on the ceiling and the upper portion of the north wall. The staining and softened drywall are consistent with water enter"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 557,
+          "prompt_tokens": 520,
+          "completion_tokens": 37,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"In the garage, water damage was noted on the ceiling and the upper portion of the north wall. The staining and softened drywall are consistent with water enter"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 261,
+          "prompt_tokens": 231,
+          "completion_tokens": 30,
+          "faithfulness": 1.0,
+          "context_relevant": false,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "\"The observed interior damage, including the lifted floor tiles and garage ceiling staining, is the result of water intrusion through a storm-created opening in"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "sampletown_bedroom_windowsill",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1270,
+      "min_tokens_at_quality": 390,
+      "ether_tokens": 880,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1270,
+          "prompt_tokens": 1240,
+          "completion_tokens": 30,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"On the bedroom windowsill, cracking was observed. The cracking is attributable to water that entered through the storm-created opening and pooled at the sill.\""
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 987,
+          "prompt_tokens": 957,
+          "completion_tokens": 30,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"On the bedroom windowsill, cracking was observed. The cracking is attributable to water that entered through the storm-created opening and pooled at the sill.\""
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 704,
+          "prompt_tokens": 674,
+          "completion_tokens": 30,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"On the bedroom windowsill, cracking was observed. The cracking is attributable to water that entered through the storm-created opening and pooled at the sill.\""
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 550,
+          "prompt_tokens": 520,
+          "completion_tokens": 30,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"On the bedroom windowsill, cracking was observed. The cracking is attributable to water that entered through the storm-created opening and pooled at the sill.\""
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 390,
+          "prompt_tokens": 360,
+          "completion_tokens": 30,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"On the bedroom windowsill, cracking was observed. The cracking is attributable to water that entered through the storm-created opening and pooled at the sill.\""
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "plumbing_not_storm_multi",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1468,
+      "min_tokens_at_quality": 357,
+      "ether_tokens": 1111,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1468,
+          "prompt_tokens": 1433,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink. The damage is unrelated to weather and is "
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1301,
+          "prompt_tokens": 1144,
+          "completion_tokens": 157,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "The inspected properties that had interior moisture from a plumbing leak rather than a storm-created opening are:\n\n1. \"The interior moisture damage at this resi"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 894,
+          "prompt_tokens": 859,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink. The damage is unrelated to weather and is "
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 611,
+          "prompt_tokens": 576,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink. The damage is unrelated to weather and is "
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 357,
+          "prompt_tokens": 322,
+          "completion_tokens": 35,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"The interior moisture damage at this residence originates from a plumbing supply-line leak beneath the kitchen sink. The damage is unrelated to weather and is "
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "hip_roof_south_slope_multi",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1803,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 0.875,
+      "gate_pass": false,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1803,
+          "prompt_tokens": 1587,
+          "completion_tokens": 216,
+          "faithfulness": 0.875,
+          "context_relevant": true,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "\"The subject property is a single-story masonry residence with a hip roof covered by asphalt three-tab shingles. The inspection was performed to assess reported"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "tile_roof_no_storm_opening_multi",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1550,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": false,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1550,
+          "prompt_tokens": 1543,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": false,
+          "refused": true,
+          "passed": false,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "nearby_ian_willow",
+      "category": "answerable_multi",
+      "skipped": true,
+      "skip_reason": "nearby_storm_no_llm",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": null,
+      "gate_pass": null,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [],
+      "error": ""
+    },
+    {
+      "question_id": "wildfire_california_ash",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "tornado_oklahoma",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 1568,
+      "min_tokens_at_quality": 1568,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 5,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1568,
+          "prompt_tokens": 1561,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "solar_panel_hail",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 1473,
+      "min_tokens_at_quality": 1473,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 5,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1473,
+          "prompt_tokens": 1466,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "asbestos_survey",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "snow_load_alaska",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "flood_payout_amount",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "lightning_electronics",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": ""
+    },
+    {
+      "question_id": "termite_damage",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": ""
+    }
+  ]
+}

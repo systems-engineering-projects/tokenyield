@@ -8,33 +8,40 @@ We call them **ether tokens** — tokens meant to answer the question that disap
 
 ## Why this is different
 
-
 | Tool                              | Tells you                                                               |
 | --------------------------------- | ----------------------------------------------------------------------- |
 | Langfuse / Helicone / OpenLLMetry | what you **spent** (tokens, cost, latency)                              |
 | **tokenyield**                    | what you **wasted** — spend a quality-equivalent pipeline wouldn't need |
 
-
-The key idea is *waste at held quality*. Cutting tokens is trivial if you don't care about the answer. `tokenyield` only counts a token as "ether" if removing its cause — a duplicate call, an oversized context chunk, an extra retrieval loop, an over-powered model — leaves answer quality unchanged. That quality floor is what makes the number trustworthy.
-
-## What it looks for (v1 targets)
-
-- **Duplicate / near-duplicate calls** a cache would eliminate
-- **Oversized context** — chunks retrieved but never used in the answer
-- **Over-retrieval loops** — agents calling the retriever more than the answer needed
-- **Model over-provisioning** — calls a cheaper model could have handled at equal quality
-
-
+The key idea is *waste at held quality*. Cutting tokens is trivial if you don't care about the answer. `tokenyield` only counts a token as "ether" if removing its cause leaves answer quality unchanged. That quality floor is what makes the number trustworthy.
 
 ## Status
 
-Pre-alpha, building in public. Not yet functional — the name is reserved and the tool is under construction. Follow along or ⭐ to track progress.
+Pre-alpha. The **measurement harness works** for dogfooding against TrueAI / Verbiage as the test subject (`VERBIAGE_ROOT` lab wiring). A later phase will expose a project-agnostic API.
+
+**v0 ether:** on each answerable gold question, drop lowest-ranked context until the NLI faithfulness gate fails (`faithfulness == 1.0`). Suite `ether_tokens` = sum of `(baseline_tokens − min_tokens_at_quality)`.
+
+## Quick start
 
 ```bash
-pip install tokenyield  # stub for now
+cd /path/to/verbiage && make eval-up
+
+cd /path/to/tokenyield
+pip install -e .   # prefer Verbiage's venv so eval deps resolve
+
+export VERBIAGE_ROOT=/path/to/verbiage
+"$VERBIAGE_ROOT"/.venv/bin/python -m tokenyield.measure --limit 1
 ```
 
+Full step-by-step, fill-in worksheets, and the loop to near-zero ether → **[docs/measure-runbook.md](docs/measure-runbook.md)**  
+Auto-written run log → **[docs/results.md](docs/results.md)**  
+Blank hand-fill charts → **[docs/experiment-log.md](docs/experiment-log.md)**
+## What it looks for (v1 targets)
 
+- **Duplicate / near-duplicate calls** a cache would eliminate
+- **Oversized context** — chunks retrieved but never used *(v0 ablation)*
+- **Over-retrieval loops** — agents calling the retriever more than needed
+- **Model over-provisioning** — calls a cheaper model could have handled at equal quality
 
 ## License
 

@@ -1,0 +1,137 @@
+{
+  "created_at": "2026-07-21T13:21:29.447537+00:00",
+  "verbiage_root": "/Users/rebeccaclarke/a_new_projects_folder/verbiage",
+  "limit": null,
+  "question_ids": [
+    "sample_road_roof"
+  ],
+  "ether_tokens": 923,
+  "baseline_tokens_answerable": 1314,
+  "min_tokens_at_quality_sum": 391,
+  "n_questions": 1,
+  "n_answerable_measured": 1,
+  "gate_failures": [],
+  "skipped": [],
+  "usage": {
+    "n_calls": 5,
+    "prompt_tokens": 3918,
+    "completion_tokens": 160,
+    "total_tokens": 4078,
+    "estimated_cost_usd": 0.000684,
+    "calls": [
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1282,
+        "completion_tokens": 32,
+        "total_tokens": 1314,
+        "estimated_cost_usd": 0.00021149999999999996,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 956,
+        "completion_tokens": 32,
+        "total_tokens": 988,
+        "estimated_cost_usd": 0.0001626,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 802,
+        "completion_tokens": 32,
+        "total_tokens": 834,
+        "estimated_cost_usd": 0.0001395,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 519,
+        "completion_tokens": 32,
+        "total_tokens": 551,
+        "estimated_cost_usd": 9.705e-05,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 359,
+        "completion_tokens": 32,
+        "total_tokens": 391,
+        "estimated_cost_usd": 7.305e-05,
+        "label": ""
+      }
+    ]
+  },
+  "questions": [
+    {
+      "question_id": "sample_road_roof",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1314,
+      "min_tokens_at_quality": 391,
+      "ether_tokens": 923,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1314,
+          "prompt_tokens": 1282,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 988,
+          "prompt_tokens": 956,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 834,
+          "prompt_tokens": 802,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 551,
+          "prompt_tokens": 519,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 391,
+          "prompt_tokens": 359,
+          "completion_tokens": 32,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "\"Several shingles were missing or creased on the windward slope. The damage created an opening through which wind-driven rain entered the roof assembly during t"
+        }
+      ],
+      "error": ""
+    }
+  ]
+}

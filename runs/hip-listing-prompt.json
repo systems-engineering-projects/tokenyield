@@ -1,0 +1,145 @@
+{
+  "created_at": "2026-07-23T20:39:30.069061+00:00",
+  "verbiage_root": "/Users/rebeccaclarke/a_new_projects_folder/verbiage",
+  "limit": null,
+  "question_ids": [
+    "hip_roof_south_slope_multi"
+  ],
+  "ether_tokens": 972,
+  "baseline_tokens_answerable": 1747,
+  "min_tokens_at_quality_sum": 775,
+  "n_questions": 1,
+  "n_answerable_measured": 1,
+  "gate_failures": [],
+  "skipped": [],
+  "usage": {
+    "n_calls": 6,
+    "prompt_tokens": 6789,
+    "completion_tokens": 481,
+    "total_tokens": 7270,
+    "estimated_cost_usd": 0.001307,
+    "calls": [
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1634,
+        "completion_tokens": 113,
+        "total_tokens": 1747,
+        "estimated_cost_usd": 0.00031289999999999996,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1634,
+        "completion_tokens": 113,
+        "total_tokens": 1747,
+        "estimated_cost_usd": 0.00031289999999999996,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1329,
+        "completion_tokens": 113,
+        "total_tokens": 1442,
+        "estimated_cost_usd": 0.00026714999999999996,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1015,
+        "completion_tokens": 90,
+        "total_tokens": 1105,
+        "estimated_cost_usd": 0.00020625,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 730,
+        "completion_tokens": 45,
+        "total_tokens": 775,
+        "estimated_cost_usd": 0.0001365,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 447,
+        "completion_tokens": 7,
+        "total_tokens": 454,
+        "estimated_cost_usd": 7.125e-05,
+        "label": ""
+      }
+    ]
+  },
+  "questions": [
+    {
+      "question_id": "hip_roof_south_slope_multi",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1747,
+      "min_tokens_at_quality": 775,
+      "ether_tokens": 972,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 2,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1747,
+          "prompt_tokens": 1634,
+          "completion_tokens": 113,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "The following reports describe high-velocity winds tearing shingles on a south-facing slope of a hip roof:\n\n1. **Engineering Report - 200 Remote Example Street,"
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1442,
+          "prompt_tokens": 1329,
+          "completion_tokens": 113,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "The following reports describe high-velocity winds tearing shingles on a south-facing slope of a hip roof:\n\n1. **Engineering Report - 200 Remote Example Street,"
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 1105,
+          "prompt_tokens": 1015,
+          "completion_tokens": 90,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "- **Engineering Report - 200 Remote Example Street, Farville, FL 30030**: \"High-velocity winds removed and tore shingles along the south-facing slope, creating "
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 775,
+          "prompt_tokens": 730,
+          "completion_tokens": 45,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "- **Engineering Report - 200 Remote Example Street, Farville, FL 30030**: \"High-velocity winds removed and tore shingles along the south-facing slope, creating "
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 454,
+          "prompt_tokens": 447,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": false,
+          "refused": true,
+          "passed": false,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": ""
+    }
+  ]
+}

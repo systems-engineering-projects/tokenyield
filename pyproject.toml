@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tokenyield"
-version = "0.0.1"
-description = "Token yield tooling (pre-alpha stub)."
+version = "0.0.2"
+description = "Measure ether tokens — LLM spend that does not improve answer quality."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -18,9 +18,19 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only",
 ]
 
+[project.scripts]
+tokenyield-measure = "tokenyield.measure:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
 [project.urls]
 Homepage = "https://github.com/rclarke009/tokenyield"
 Repository = "https://github.com/rclarke009/tokenyield"
 
 [tool.setuptools.packages.find]
 include = ["tokenyield*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

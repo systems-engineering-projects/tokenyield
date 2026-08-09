@@ -1,0 +1,145 @@
+{
+  "created_at": "2026-07-23T20:38:33.987023+00:00",
+  "verbiage_root": "/Users/rebeccaclarke/a_new_projects_folder/verbiage",
+  "limit": null,
+  "question_ids": [
+    "tile_roof_no_storm_opening_multi"
+  ],
+  "ether_tokens": 1077,
+  "baseline_tokens_answerable": 1499,
+  "min_tokens_at_quality_sum": 422,
+  "n_questions": 1,
+  "n_answerable_measured": 1,
+  "gate_failures": [],
+  "skipped": [],
+  "usage": {
+    "n_calls": 6,
+    "prompt_tokens": 5787,
+    "completion_tokens": 518,
+    "total_tokens": 6305,
+    "estimated_cost_usd": 0.001179,
+    "calls": [
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1590,
+        "completion_tokens": 7,
+        "total_tokens": 1597,
+        "estimated_cost_usd": 0.0002427,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1372,
+        "completion_tokens": 127,
+        "total_tokens": 1499,
+        "estimated_cost_usd": 0.000282,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 1058,
+        "completion_tokens": 127,
+        "total_tokens": 1185,
+        "estimated_cost_usd": 0.0002349,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 775,
+        "completion_tokens": 103,
+        "total_tokens": 878,
+        "estimated_cost_usd": 0.00017805000000000002,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 621,
+        "completion_tokens": 103,
+        "total_tokens": 724,
+        "estimated_cost_usd": 0.00015495,
+        "label": ""
+      },
+      {
+        "model": "gpt-4o-mini",
+        "prompt_tokens": 371,
+        "completion_tokens": 51,
+        "total_tokens": 422,
+        "estimated_cost_usd": 8.625e-05,
+        "label": ""
+      }
+    ]
+  },
+  "questions": [
+    {
+      "question_id": "tile_roof_no_storm_opening_multi",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1499,
+      "min_tokens_at_quality": 422,
+      "ether_tokens": 1077,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 5,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 5,
+          "total_tokens": 1499,
+          "prompt_tokens": 1372,
+          "completion_tokens": 127,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "The following reports match your query regarding tile-roof properties with intact roof tiles and no storm-created opening:\n\n1. **Engineering Report - 300 Cedar "
+        },
+        {
+          "n_chunks": 4,
+          "total_tokens": 1185,
+          "prompt_tokens": 1058,
+          "completion_tokens": 127,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "The following reports match your query regarding tile-roof properties with intact roof tiles and no storm-created opening:\n\n1. **Engineering Report - 300 Cedar "
+        },
+        {
+          "n_chunks": 3,
+          "total_tokens": 878,
+          "prompt_tokens": 775,
+          "completion_tokens": 103,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "- **Engineering Report - 300 Cedar Lane, Brookfield, FL 30003**: \"The roof tiles were intact and properly seated, with no displaced or missing tiles observed. N"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 724,
+          "prompt_tokens": 621,
+          "completion_tokens": 103,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "- **Engineering Report - 300 Cedar Lane, Brookfield, FL 30003**: \"The roof tiles were intact and properly seated, with no displaced or missing tiles observed. N"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 422,
+          "prompt_tokens": 371,
+          "completion_tokens": 51,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "- **Engineering Report - 300 Cedar Lane, Brookfield, FL 30003**: \"The roof tiles were intact and properly seated, with no displaced or missing tiles observed. N"
+        }
+      ],
+      "error": ""
+    }
+  ]
+}
