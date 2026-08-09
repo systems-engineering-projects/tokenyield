@@ -1,5 +1,8 @@
 """CLI: measure ether tokens on TrueAI/Verbiage (dogfood harness).
 
+Setup (clone Verbiage, VERBIAGE_ROOT, eval DB): docs/verbiage-prerequisites.md
+Measure loop: docs/measure-runbook.md
+
   export VERBIAGE_ROOT=/path/to/verbiage
   # In Verbiage: make eval-up
   python -m tokenyield.measure

@@ -21,21 +21,32 @@ Pre-alpha. The **measurement harness works** for dogfooding against TrueAI / Ver
 
 **v0 ether:** on each answerable gold question, drop lowest-ranked context until the NLI faithfulness gate fails (`faithfulness == 1.0`). Suite `ether_tokens` = sum of `(baseline_tokens − min_tokens_at_quality)`.
 
-## Quick start
+## Running it today (needs Verbiage)
+
+TokenYield does not run standalone yet — it measures a **Verbiage** checkout (RAG app + gold eval suite). Start here:
+
+1. **[docs/verbiage-prerequisites.md](docs/verbiage-prerequisites.md)** — clone Verbiage, Docker eval DB, `VERBIAGE_ROOT`, first smoke measure
+2. **[docs/measure-runbook.md](docs/measure-runbook.md)** — baseline, one-change trials, drive ether toward zero
+
+**Smoke measure** (after prerequisites):
 
 ```bash
-cd /path/to/verbiage && make eval-up
-
-cd /path/to/tokenyield
-pip install -e .   # prefer Verbiage's venv so eval deps resolve
-
 export VERBIAGE_ROOT=/path/to/verbiage
+cd "$VERBIAGE_ROOT" && make eval-up
+
 "$VERBIAGE_ROOT"/.venv/bin/python -m tokenyield.measure --limit 1
 ```
 
-Full step-by-step, fill-in worksheets, and the loop to near-zero ether → **[docs/measure-runbook.md](docs/measure-runbook.md)**  
-Auto-written run log → **[docs/results.md](docs/results.md)**  
-Blank hand-fill charts → **[docs/experiment-log.md](docs/experiment-log.md)**
+**Docs map**
+
+| Doc | Purpose |
+|-----|---------|
+| [verbiage-prerequisites.md](docs/verbiage-prerequisites.md) | Where to get Verbiage and how to wire it up |
+| [measure-runbook.md](docs/measure-runbook.md) | Full measure loop and CLI reference |
+| [results.md](docs/results.md) | Auto-written run log |
+| [experiment-log.md](docs/experiment-log.md) | Blank campaign worksheets |
+
+Fresh-machine feedback welcome — setup docs mirror local testing; [open an issue](https://github.com/rclarke009/tokenyield/issues) if a step fails on a clean clone.
 ## What it looks for (v1 targets)
 
 - **Duplicate / near-duplicate calls** a cache would eliminate

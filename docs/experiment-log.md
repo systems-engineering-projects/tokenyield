@@ -1,7 +1,8 @@
 # Experiment log
 
-Fill-in charts for a TokenYield measure session on Verbiage / TrueAI.  
-Companion: [measure-runbook.md](measure-runbook.md).
+Fill-in charts for a TokenYield measure session on Verbiage / TrueAI.
+
+**Setup:** [verbiage-prerequisites.md](verbiage-prerequisites.md) · **Loop:** [measure-runbook.md](measure-runbook.md)
 
 Copy this file (or duplicate the tables below) per campaign. One change per trial.
 

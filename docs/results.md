@@ -1,7 +1,7 @@
 # Measure results
 
 Auto-appended by `python -m tokenyield.measure` after each run.
-Blank campaign worksheets (hand-fill) → [experiment-log.md](experiment-log.md).
+Setup → [verbiage-prerequisites.md](verbiage-prerequisites.md). Blank campaign worksheets → [experiment-log.md](experiment-log.md).
 
 Timestamps are UTC (`…Z`). Compare against when you edited Verbiage to see if a change was before or after a run.
 

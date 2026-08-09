@@ -4,6 +4,8 @@ Drive suite **`ether_tokens` toward near zero** on TrueAI / Verbiage without fai
 
 This is the dogfood path. TokenYield wraps Verbiage’s eval gold set, real OpenAI usage, and `NliJudge`. Generic multi-project APIs are out of scope here.
 
+**Not set up yet?** Do **[verbiage-prerequisites.md](verbiage-prerequisites.md)** first (clone Verbiage, Docker eval DB, `VERBIAGE_ROOT`, smoke `--limit 1`). This runbook assumes that wiring is done.
+
 ## Mental model
 
 ```
@@ -22,13 +24,15 @@ ether_tokens = sum over answerable gold questions of
 
 ## Prerequisites (fill in)
 
+Setup steps → **[verbiage-prerequisites.md](verbiage-prerequisites.md)**.
+
 | Blank | You fill in | Example / check |
 |-------|-------------|-----------------|
 | `VERBIAGE_ROOT` | ________________________ | `/path/to/verbiage` |
 | Eval DB up on `:5433` | yes / no | `cd "$VERBIAGE_ROOT" && make eval-up` |
 | `OPENAI_API_KEY` in Verbiage `.env` | yes / no | loaded by adapter |
-| TokenYield install | ________________________ | `pip install -e .` from this repo |
-| Python used for measure | ________________________ | prefer `"$VERBIAGE_ROOT"/.venv/bin/python` |
+| TokenYield install | ________________________ | `"$VERBIAGE_ROOT"/.venv/bin/pip install -e /path/to/tokenyield` |
+| Python used for measure | ________________________ | `"$VERBIAGE_ROOT"/.venv/bin/python` |
 | Model (optional) | ________________________ | `LLM_OPENAI_MODEL` default `gpt-4o-mini` |
 
 Copy blanks into [experiment-log.md](experiment-log.md) when you start a session.
@@ -191,5 +195,6 @@ flowchart TD
 
 | File | Role |
 |------|------|
+| [verbiage-prerequisites.md](verbiage-prerequisites.md) | Clone Verbiage, eval DB, `VERBIAGE_ROOT`, first smoke measure |
 | [results.md](results.md) | Auto-appended after each measure run (`--change` / `--no-docs` to label or skip) |
 | [experiment-log.md](experiment-log.md) | Blank hand-fill campaign charts (baseline + target-app change summaries + trials + “what worked” + stop checklist) |
