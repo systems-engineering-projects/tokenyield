@@ -5,9 +5,13 @@
 
 ## Phase 0 — Decide the wedge (before writing code)
 - [ ] Name the single headline number the tool outputs (e.g. "estimated $/month wasted" or "% of spend that's avoidable"). Write it in one sentence.
+Ether Tokens: The number of tokens you can cut without sacrificing answer quality.
 - [ ] List the 3–4 waste types you'll detect first: repeated/near-duplicate queries (cache misses), oversized context, over-retrieval loops (too many retrieve calls per turn), calls a cheaper model could have handled.
-- [ ] Pick your first test pipeline — your Phonemenal project. You need real traces to build against.
+My project probably could cache a few requests - so anything with 'shingle damage' or 'tile damage' or a few others could pull a standard answer. I'm not sure about whether it might have oversized context nor whether i have checked for that yet.   I don't have any loops yet, so over-retrieval loops isn't a problem, but if i implement changes to get better answers, that could become an issue.  i should explore models of various size/ability.
+- [ ] Pick your first test pipeline — 
+I'll test using Verbiage/TrueAI.  I was going to observe and improve the retrieval and generation anyway.
 - [ ] Write a one-paragraph README-style description of what the tool does and who it's for. This doubles as your first post.
+This tool's purpose is to 
 
 ## Phase 1 — Build the thermometer (minimum useful tool)
 - [ ] Wrap or hook LLM calls to capture per-call: prompt, response, token counts, model, latency, cost. (A lightweight wrapper/decorator or callback around the client is enough — don't over-engineer.)
