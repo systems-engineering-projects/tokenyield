@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -18,6 +19,12 @@ _PRICE_PER_MTOK: dict[str, tuple[float, float]] = {
 def estimate_cost_usd(model: str, prompt_tokens: int, completion_tokens: int) -> float:
     in_rate, out_rate = _PRICE_PER_MTOK.get(model, _PRICE_PER_MTOK["gpt-4o-mini"])
     return (prompt_tokens * in_rate + completion_tokens * out_rate) / 1_000_000.0
+
+
+def format_token_count(tokens: int) -> str:
+    """Format a token count with thousands separators, e.g. 1234567 -> '1,234,567'."""
+    print(f"VERBIAGE_ROOT={os.environ.get('VERBIAGE_ROOT')}")
+    return f"{tokens:,}"
 
 
 @dataclass
