@@ -1,8 +1,8 @@
-"""TrueAI / Verbiage adapter: dogfood harness, not the public tokenyield API.
+"""TrueAI / Verbiage adapter: first Pipeline + QualityGate for the ether harness.
 
 Requires VERBIAGE_ROOT (or --verbiage-root). Loads Verbiage's eval corpus, wraps
-OpenAI usage from app.llm_client, reuses NliJudge, and ablates context to estimate
-ether tokens.
+OpenAI usage from app.llm_client, and reuses NliJudge. Ablation lives in
+tokenyield.harness.
 """
 
 from __future__ import annotations
@@ -11,19 +11,12 @@ import asyncio
 import os
 import sys
 import time
-from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
-from tokenyield.ether import (
-    FAST_MIN_FAITHFULNESS,
-    compute_ether_tokens,
-    cost_usd_for_usage,
-    costs_from_ablation_steps,
-    min_tokens_at_quality_from_ablation,
-    passes_quality,
-    summarize_suite,
-)
+from tokenyield.ether import FAST_MIN_FAITHFULNESS, passes_quality
+from tokenyield.harness import run_suite as harness_run_suite
+from tokenyield.types import Chunk, GateResult, Generation, GoldQuestion, SkipQuestion
 from tokenyield.usage import UsageLedger
 
 DEFAULT_EVAL_DB_URL = "postgresql://postgres:postgres@localhost:5433/verbiage_eval"
@@ -173,41 +166,7 @@ def open_eval_connection():
     return conn
 
 
-@dataclass
-class AblationStep:
-    n_chunks: int
-    total_tokens: int
-    prompt_tokens: int
-    completion_tokens: int
-    faithfulness: float
-    context_relevant: bool
-    refused: bool
-    passed: bool
-    answer_preview: str = ""
-
-
-@dataclass
-class QuestionMeasure:
-    question_id: str
-    category: str
-    skipped: bool = False
-    skip_reason: str = ""
-    baseline_tokens: int = 0
-    min_tokens_at_quality: int = 0
-    ether_tokens: int = 0
-    baseline_cost_usd: float = 0.0
-    min_cost_at_quality_usd: float = 0.0
-    ether_cost_usd: float = 0.0
-    baseline_faithfulness: float | None = None
-    gate_pass: bool | None = None
-    n_chunks_baseline: int = 0
-    n_chunks_min: int = 0
-    steps: list[AblationStep] = field(default_factory=list)
-    error: str = ""
-
-    def to_dict(self) -> dict[str, Any]:
-        d = asdict(self)
-        return d
+_NO_CONTEXT_ANSWER = "I don't have relevant context to answer that question."
 
 
 def _pricing_model() -> str:
@@ -238,295 +197,237 @@ def _passes_quality(
     )
 
 
-async def _generate_and_judge(
-    question: str,
-    top_chunks: list,
-    *,
-    nli_judge,
-    must_mention: list[str],
-    category: str,
-    ledger: UsageLedger,
-) -> tuple[str, list[str], str, bool, float, bool, dict[str, int | float]]:
-    """Generate from a chunk prefix; return answer, blocks, context, refused, faith, ctx_ok, usage."""
-    from app import llm_client
-    from app.main import _ask_prompt_from_chunks
-    from judges import FaithfulnessResult, is_refusal, split_claims
+def _raw_chunks(chunks: Sequence[Chunk]) -> list:
+    raws = []
+    for chunk in chunks:
+        raws.append(chunk.raw if chunk.raw is not None else chunk)
+    return raws
 
-    start = len(ledger.calls)
-    prompt = _ask_prompt_from_chunks(question, top_chunks)
-    if prompt is None:
-        usage = ledger.totals_since(start)
-        return (
-            "I don't have relevant context to answer that question.",
-            [],
-            "",
-            True,
-            1.0,
-            True,
-            usage,
+
+def _wrap_chunks(top_chunks: list) -> list[Chunk]:
+    wrapped: list[Chunk] = []
+    for chunk in top_chunks:
+        text = getattr(chunk, "text", None)
+        if text is None:
+            text = str(chunk)
+        chunk_id = getattr(chunk, "id", None)
+        if chunk_id is None:
+            chunk_id = getattr(chunk, "chunk_id", "")
+        score = getattr(chunk, "score", None)
+        score_f = float(score) if isinstance(score, (int, float)) and not isinstance(score, bool) else None
+        wrapped.append(
+            Chunk(text=str(text), id=str(chunk_id or ""), score=score_f, raw=chunk)
         )
-
-    answer = await llm_client.answer_with_context(prompt, temperature=0.0)
-    blocks = _blocks_from_chunks(top_chunks)
-    context_str = prompt.split("Context:\n", 1)[-1].rsplit("\n\nQuestion:", 1)[0]
-    refused = is_refusal(answer)
-    usage = ledger.totals_since(start)
-
-    # Mirror runner.QAResult.context_relevant against the blocks the model saw.
-    if must_mention:
-        blob = " ".join(blocks).lower()
-        context_relevant = all(term.lower() in blob for term in must_mention)
-    else:
-        context_relevant = True
-
-    if category == "unanswerable":
-        faithfulness = 1.0 if refused else 0.0
-        return answer, blocks, context_str, refused, faithfulness, True, usage
-
-    if refused:
-        return answer, blocks, context_str, True, 1.0, context_relevant, usage
-
-    claims = split_claims(answer)
-    premises = blocks + ([context_str] if context_str else [])
-    verdicts = nli_judge.judge(premises, claims)
-    fr = FaithfulnessResult(
-        question_id="",
-        category=category,
-        answer=answer,
-        refused=False,
-        context_relevant=context_relevant,
-        verdicts=verdicts,
-    )
-    return answer, blocks, context_str, False, fr.faithfulness, context_relevant, usage
+    return wrapped
 
 
-async def measure_question(
-    conn,
-    q: dict,
-    *,
-    embedder,
-    nli_judge,
-    ledger: UsageLedger,
-) -> QuestionMeasure:
-    """Baseline + drop-lowest-chunk ablation → ether tokens for one gold question."""
-    from app.ask_router import resolve_ask_route, retrieve_nearby_storm_chunks
-    from app.main import _retrieve_for_ask
-    from app.models import AskRequest, ClaimContext
-
-    qid = q["id"]
-    category = q["category"]
-    question = q["question"]
-    must_mention = q.get("must_mention", [])
-
-    claim_ctx_raw = q.get("claim_context")
-    claim_context = ClaimContext(**claim_ctx_raw) if claim_ctx_raw else None
-    req = AskRequest(
-        question=question,
-        query_mode=q.get("query_mode", "auto"),
-        claim_context=claim_context,
+def _gold_question(raw: dict) -> GoldQuestion:
+    meta: dict[str, Any] = {"query_mode": raw.get("query_mode", "auto")}
+    if raw.get("claim_context") is not None:
+        meta["claim_context"] = raw["claim_context"]
+    must = raw.get("must_mention") or ()
+    return GoldQuestion(
+        id=raw["id"],
+        question=raw["question"],
+        category=raw.get("category", "answerable"),
+        must_mention=tuple(must),
+        meta=meta,
     )
 
-    route = resolve_ask_route(question, req.query_mode, req.claim_context)
-    if route == "nearby_storm":
-        # No LLM generation — nothing to meter as ether for v0.
-        _answer, _chunks = await retrieve_nearby_storm_chunks(conn, req)
-        return QuestionMeasure(
-            question_id=qid,
-            category=category,
-            skipped=True,
-            skip_reason="nearby_storm_no_llm",
+
+class VerbiagePipeline:
+    """Verbiage retrieval, rewrite-once probe, and one-shot generation."""
+
+    def __init__(self, conn, embedder, ledger: UsageLedger) -> None:
+        self.conn = conn
+        self.embedder = embedder
+        self.ledger = ledger
+
+    def retrieve(self, question: GoldQuestion) -> list[Chunk]:
+        return asyncio.run(self._retrieve(question))
+
+    def generate(self, question: GoldQuestion, chunks: Sequence[Chunk]) -> Generation:
+        return asyncio.run(self._generate(question, chunks))
+
+    async def _retrieve(self, question: GoldQuestion) -> list[Chunk]:
+        from app.ask_router import resolve_ask_route, retrieve_nearby_storm_chunks
+        from app.corrective import is_soft_refuse, rewrite_query_for_retry
+        from app.main import _ask_prompt_from_chunks, _retrieve_for_ask
+        from app.models import AskRequest, ClaimContext
+
+        claim_ctx_raw = question.meta.get("claim_context")
+        claim_context = ClaimContext(**claim_ctx_raw) if claim_ctx_raw else None
+        query_mode = question.meta.get("query_mode", "auto")
+        req = AskRequest(
+            question=question.question,
+            query_mode=query_mode,
+            claim_context=claim_context,
         )
 
-    if category == "unanswerable":
-        # Still run once for spend visibility; ether not counted in suite sum.
-        vec = (await embedder.embed_many([question]))[0]
-        top_chunks = await _retrieve_for_ask(conn, req, vec, embedder.model, "eval", None)
-        answer, _blocks, _ctx, refused, faith, ctx_ok, usage = await _generate_and_judge(
-            question,
-            top_chunks,
-            nli_judge=nli_judge,
-            must_mention=must_mention,
-            category=category,
-            ledger=ledger,
-        )
-        passed = _passes_quality(
-            category=category, refused=refused, faithfulness=faith, context_relevant=ctx_ok
-        )
-        prompt_tok = int(usage["prompt_tokens"])
-        completion_tok = int(usage["completion_tokens"])
-        call_cost = cost_usd_for_usage(
-            _pricing_model(),
-            prompt_tokens=prompt_tok,
-            completion_tokens=completion_tok,
-        )
-        return QuestionMeasure(
-            question_id=qid,
-            category=category,
-            skipped=True,
-            skip_reason="unanswerable_no_ether",
-            baseline_tokens=int(usage["total_tokens"]),
-            min_tokens_at_quality=int(usage["total_tokens"]) if passed else 0,
-            ether_tokens=0,
-            baseline_cost_usd=round(call_cost, 6),
-            min_cost_at_quality_usd=round(call_cost, 6) if passed else 0.0,
-            ether_cost_usd=0.0,
-            baseline_faithfulness=faith,
-            gate_pass=passed,
-            n_chunks_baseline=len(top_chunks),
-            n_chunks_min=len(top_chunks) if passed else 0,
-            steps=[
-                AblationStep(
-                    n_chunks=len(top_chunks),
-                    total_tokens=int(usage["total_tokens"]),
-                    prompt_tokens=prompt_tok,
-                    completion_tokens=completion_tok,
-                    faithfulness=faith,
-                    context_relevant=ctx_ok,
-                    refused=refused,
-                    passed=passed,
-                    answer_preview=answer[:160],
-                )
-            ],
-        )
+        route = resolve_ask_route(question.question, req.query_mode, req.claim_context)
+        if route == "nearby_storm":
+            # No LLM generation — nothing to meter as ether for v0.
+            await retrieve_nearby_storm_chunks(self.conn, req)
+            raise SkipQuestion("nearby_storm_no_llm")
 
-    try:
-        vec = (await embedder.embed_many([question]))[0]
-        top_chunks = await _retrieve_for_ask(conn, req, vec, embedder.model, "eval", None)
-    except Exception as e:
-        return QuestionMeasure(question_id=qid, category=category, error=str(e))
+        if question.category == "unanswerable":
+            vec = (await self.embedder.embed_many([question.question]))[0]
+            top_chunks = await _retrieve_for_ask(
+                self.conn, req, vec, self.embedder.model, "eval", None
+            )
+            return _wrap_chunks(top_chunks)
 
-    if not top_chunks:
-        return QuestionMeasure(
-            question_id=qid,
-            category=category,
-            skipped=True,
-            skip_reason="no_chunks_retrieved",
+        vec = (await self.embedder.embed_many([question.question]))[0]
+        top_chunks = await _retrieve_for_ask(
+            self.conn, req, vec, self.embedder.model, "eval", None
         )
+        if not top_chunks:
+            return []
 
-    # Mirror production rewrite-once: soft refuse → reformulate → re-retrieve once.
-    from app.corrective import is_soft_refuse, rewrite_query_for_retry
-    from app.main import _ask_prompt_from_chunks
+        # Mirror production rewrite-once: soft refuse → reformulate → re-retrieve once.
+        probe = await self._generate(question, _wrap_chunks(top_chunks))
+        if is_soft_refuse(probe.answer):
+            rewritten = rewrite_query_for_retry(question.question)
+            if rewritten:
+                try:
+                    vec2 = (await self.embedder.embed_many([rewritten]))[0]
+                    req2 = AskRequest(
+                        question=rewritten,
+                        query_mode=query_mode,
+                        claim_context=claim_context,
+                    )
+                    top2 = await _retrieve_for_ask(
+                        self.conn, req2, vec2, self.embedder.model, "eval", None
+                    )
+                    # Second prompt still asks the original question (production behavior).
+                    if top2 and _ask_prompt_from_chunks(question.question, top2) is not None:
+                        top_chunks = top2
+                except Exception:
+                    pass
+        return _wrap_chunks(top_chunks)
 
-    probe_answer, _b, _c, _ref, _f, _ctx, _u = await _generate_and_judge(
-        question,
-        top_chunks,
-        nli_judge=nli_judge,
-        must_mention=must_mention,
-        category=category,
-        ledger=ledger,
-    )
-    if is_soft_refuse(probe_answer):
-        rewritten = rewrite_query_for_retry(question)
-        if rewritten:
-            try:
-                vec2 = (await embedder.embed_many([rewritten]))[0]
-                req2 = AskRequest(
-                    question=rewritten,
-                    query_mode=q.get("query_mode", "auto"),
-                    claim_context=claim_context,
-                )
-                top2 = await _retrieve_for_ask(
-                    conn, req2, vec2, embedder.model, "eval", None
-                )
-                # Second prompt still asks the original question (production behavior).
-                if top2 and _ask_prompt_from_chunks(question, top2) is not None:
-                    top_chunks = top2
-            except Exception:
-                pass
+    async def _generate(self, question: GoldQuestion, chunks: Sequence[Chunk]) -> Generation:
+        from app import llm_client
+        from app.main import _ask_prompt_from_chunks
 
-    steps: list[AblationStep] = []
-    baseline_tokens = 0
-    baseline_faith = 0.0
-    baseline_pass = False
-    ablation_outcomes: list[tuple[int, bool]] = []
-
-    # Drop lowest-ranked chunks (from the end) until quality fails.
-    for n in range(len(top_chunks), 0, -1):
-        subset = top_chunks[:n]
-        answer, _blocks, _ctx, refused, faith, ctx_ok, usage = await _generate_and_judge(
-            question,
-            subset,
-            nli_judge=nli_judge,
-            must_mention=must_mention,
-            category=category,
-            ledger=ledger,
-        )
-        tokens = int(usage["total_tokens"])
-        passed = _passes_quality(
-            category=category, refused=refused, faithfulness=faith, context_relevant=ctx_ok
-        )
-        steps.append(
-            AblationStep(
-                n_chunks=n,
-                total_tokens=tokens,
+        raws = _raw_chunks(chunks)
+        start = len(self.ledger.calls)
+        prompt = _ask_prompt_from_chunks(question.question, raws)
+        model = _pricing_model()
+        if prompt is None:
+            usage = self.ledger.totals_since(start)
+            return Generation(
+                answer=_NO_CONTEXT_ANSWER,
                 prompt_tokens=int(usage["prompt_tokens"]),
                 completion_tokens=int(usage["completion_tokens"]),
-                faithfulness=faith,
-                context_relevant=ctx_ok,
-                refused=refused,
-                passed=passed,
-                answer_preview=(answer or "")[:160],
+                total_tokens=int(usage["total_tokens"]),
+                model=model,
             )
-        )
-        ablation_outcomes.append((tokens, passed))
-        if n == len(top_chunks):
-            baseline_tokens = tokens
-            baseline_faith = faith
-            baseline_pass = passed
-        if not passed:
-            # Further cuts only remove more context; stop once quality breaks.
-            break
 
-    min_tokens = min_tokens_at_quality_from_ablation(ablation_outcomes)
-    ether = compute_ether_tokens(baseline_tokens, min_tokens)
-    model = _pricing_model()
-    baseline_cost, min_cost, ether_cost = costs_from_ablation_steps(model, steps)
-    if min_tokens is None:
-        # Baseline itself failed the gate — ether undefined; report 0 with gate_pass=False.
-        return QuestionMeasure(
-            question_id=qid,
-            category=category,
-            baseline_tokens=baseline_tokens,
-            min_tokens_at_quality=0,
-            ether_tokens=0,
-            baseline_cost_usd=round(baseline_cost, 6),
-            min_cost_at_quality_usd=0.0,
-            ether_cost_usd=0.0,
-            baseline_faithfulness=baseline_faith,
-            gate_pass=False,
-            n_chunks_baseline=len(top_chunks),
-            n_chunks_min=0,
-            steps=steps,
+        answer = await llm_client.answer_with_context(prompt, temperature=0.0)
+        usage = self.ledger.totals_since(start)
+        return Generation(
+            answer=answer,
+            prompt_tokens=int(usage["prompt_tokens"]),
+            completion_tokens=int(usage["completion_tokens"]),
+            total_tokens=int(usage["total_tokens"]),
+            model=model,
         )
 
-    min_n = 0
-    for step in steps:
-        if step.passed:
-            min_n = step.n_chunks
+
+class VerbiageNliGate:
+    """NLI faithfulness == 1.0, plus the same refusal and must-mention checks as before."""
+
+    name = "verbiage-nli-faithfulness>=1.0"
+
+    def __init__(self, nli_judge) -> None:
+        self.nli_judge = nli_judge
+
+    def evaluate(
+        self,
+        question: GoldQuestion,
+        generation: Generation,
+        chunks: Sequence[Chunk],
+    ) -> GateResult:
+        from app.main import _ask_prompt_from_chunks
+        from judges import FaithfulnessResult, is_refusal, split_claims
+
+        raws = _raw_chunks(chunks)
+        prompt = _ask_prompt_from_chunks(question.question, raws)
+        if prompt is None:
+            refused = True
+            faithfulness = 1.0
+            context_relevant = True
+            return self._result(
+                question,
+                refused=refused,
+                faithfulness=faithfulness,
+                context_relevant=context_relevant,
+            )
+
+        blocks = _blocks_from_chunks(raws)
+        context_str = prompt.split("Context:\n", 1)[-1].rsplit("\n\nQuestion:", 1)[0]
+        refused = is_refusal(generation.answer)
+        if question.must_mention:
+            blob = " ".join(blocks).lower()
+            context_relevant = all(term.lower() in blob for term in question.must_mention)
         else:
-            break
+            context_relevant = True
 
-    return QuestionMeasure(
-        question_id=qid,
-        category=category,
-        baseline_tokens=baseline_tokens,
-        min_tokens_at_quality=min_tokens,
-        ether_tokens=ether,
-        baseline_cost_usd=round(baseline_cost, 6),
-        min_cost_at_quality_usd=round(min_cost or 0.0, 6),
-        ether_cost_usd=round(ether_cost, 6),
-        baseline_faithfulness=baseline_faith,
-        gate_pass=baseline_pass,
-        n_chunks_baseline=len(top_chunks),
-        n_chunks_min=min_n,
-        steps=steps,
-    )
+        if question.category == "unanswerable":
+            faithfulness = 1.0 if refused else 0.0
+            return self._result(
+                question,
+                refused=refused,
+                faithfulness=faithfulness,
+                context_relevant=True,
+            )
 
+        if refused:
+            return self._result(
+                question,
+                refused=True,
+                faithfulness=1.0,
+                context_relevant=context_relevant,
+            )
 
-def measure_question_sync(conn, q: dict, *, embedder, nli_judge, ledger: UsageLedger) -> QuestionMeasure:
-    return asyncio.run(
-        measure_question(conn, q, embedder=embedder, nli_judge=nli_judge, ledger=ledger)
-    )
+        claims = split_claims(generation.answer)
+        premises = blocks + ([context_str] if context_str else [])
+        verdicts = self.nli_judge.judge(premises, claims)
+        fr = FaithfulnessResult(
+            question_id="",
+            category=question.category,
+            answer=generation.answer,
+            refused=False,
+            context_relevant=context_relevant,
+            verdicts=verdicts,
+        )
+        return self._result(
+            question,
+            refused=False,
+            faithfulness=fr.faithfulness,
+            context_relevant=context_relevant,
+        )
+
+    def _result(
+        self,
+        question: GoldQuestion,
+        *,
+        refused: bool,
+        faithfulness: float,
+        context_relevant: bool,
+    ) -> GateResult:
+        return GateResult(
+            passed=_passes_quality(
+                category=question.category,
+                refused=refused,
+                faithfulness=faithfulness,
+                context_relevant=context_relevant,
+            ),
+            faithfulness=faithfulness,
+            context_relevant=context_relevant,
+            refused=refused,
+        )
 
 
 def run_suite(
@@ -552,26 +453,17 @@ def run_suite(
     conn = open_eval_connection()
     embedder = CachedEmbedder()
     nli_judge = NliJudge()
-    results: list[QuestionMeasure] = []
-
+    pipeline = VerbiagePipeline(conn, embedder, ledger)
+    gate = VerbiageNliGate(nli_judge)
+    questions = [_gold_question(q) for q in gold]
     try:
-        for q in gold:
-            print(f"MYDEBUG → measuring {q['id']} ({q['category']})", flush=True)
-            qm = measure_question_sync(
-                conn, q, embedder=embedder, nli_judge=nli_judge, ledger=ledger
-            )
-            results.append(qm)
-            print(
-                f"MYDEBUG → {q['id']}: ether={qm.ether_tokens} "
-                f"baseline={qm.baseline_tokens} min={qm.min_tokens_at_quality} "
-                f"gate={qm.gate_pass} skip={qm.skipped}",
-                flush=True,
-            )
+        return harness_run_suite(
+            pipeline,
+            gate,
+            questions,
+            ledger=ledger,
+            pricing_model=_pricing_model(),
+        )
     finally:
         conn.close()
 
-    return summarize_suite(
-        results,
-        ledger.snapshot(),
-        pricing_model=_pricing_model(),
-    )
