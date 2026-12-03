@@ -94,3 +94,9 @@ Live runs spend real OpenAI money. Use `--limit 1` while debugging, and pass `--
 - Don't change `ether.py` semantics casually. Committed `runs/*.json` and `docs/results.md` numbers depend on it.
 - When you add a model, update the price table in `usage.py`.
 - Campaign rule from the runbook: change one Verbiage setting per trial. Keep it only if `ether_tokens` drops and `gate_failures` stays empty.
+
+## Code Review Rules
+
+- Every new function needs a test.
+- Never print or log environment variables or secrets.
+- Flag any change to public function signatures.
