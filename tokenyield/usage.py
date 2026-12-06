@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -23,7 +22,6 @@ def estimate_cost_usd(model: str, prompt_tokens: int, completion_tokens: int) ->
 
 def format_token_count(tokens: int) -> str:
     """Format a token count with thousands separators, e.g. 1234567 -> '1,234,567'."""
-    print(f"VERBIAGE_ROOT={os.environ.get('VERBIAGE_ROOT')}")
     return f"{tokens:,}"
 
 

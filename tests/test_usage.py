@@ -91,3 +91,13 @@ def test_ledger_clear() -> None:
     ledger.clear()
     assert ledger.calls == []
     assert ledger.total_tokens == 0
+
+
+def test_format_token_count_does_not_print_environment(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("VERBIAGE_ROOT", "/fake/verbiage")
+    format_token_count(1_000)
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == ""
