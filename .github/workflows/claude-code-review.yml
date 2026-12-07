@@ -12,6 +12,11 @@ on:
 
 jobs:
   claude-review:
+    # Skip pushes made by bots (e.g. claude[bot] committing a fix from claude.yml).
+    # claude-code-action rejects non-human actors, so these runs would otherwise
+    # fail. Pushes by people still get reviewed.
+    if: ${{ !endsWith(github.actor, '[bot]') }}
+
     # Optional: Filter by PR author
     # if: |
     #   github.event.pull_request.user.login == 'external-contributor' ||
