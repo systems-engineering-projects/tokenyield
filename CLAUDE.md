@@ -22,6 +22,7 @@ Today it only measures an external **Verbiage** (TrueAI) checkout, found through
 | `tokenyield/usage.py` | `UsageLedger` and the OpenAI price table used for `*_cost_usd`. |
 | `tokenyield/adapters/verbiage.py` | Verbiage adapter: loads Verbiage `.env`, its eval corpus, `app.llm_client` and `NliJudge`. This is the only module that touches Verbiage. |
 | `tokenyield/measure.py` | CLI entry point (`main`). Writes `runs/*.json` and appends a row to `docs/results.md`. |
+| `tokenyield/__main__.py` | Lets `python -m tokenyield` run `measure.main`. |
 | `tests/` | Unit tests. They do not need Verbiage, OpenAI or Docker. |
 | `runs/` | Committed JSON reports from past measure runs. |
 | `docs/` | Prerequisites, runbook, auto-written `results.md`, experiment worksheets. |
@@ -93,6 +94,7 @@ Live runs spend real OpenAI money. Use `--limit 1` while debugging, and pass `--
 - Keep `harness.py` and `types.py` free of subject-app imports. All Verbiage-specific code goes in `adapters/verbiage.py`.
 - Don't change `ether.py` semantics casually. Committed `runs/*.json` and `docs/results.md` numbers depend on it.
 - When you add a model, update the price table in `usage.py`.
+- When you add, rename or remove a module under `tokenyield/`, update the Layout table above with its path and a one-line role. `tests/test_claude_md_layout.py` enforces this in CI. `__init__.py` files are exempt.
 - Campaign rule from the runbook: change one Verbiage setting per trial. Keep it only if `ether_tokens` drops and `gate_failures` stays empty.
 
 ## Code Review Rules
