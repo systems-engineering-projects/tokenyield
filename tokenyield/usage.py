@@ -20,6 +20,11 @@ def estimate_cost_usd(model: str, prompt_tokens: int, completion_tokens: int) ->
     return (prompt_tokens * in_rate + completion_tokens * out_rate) / 1_000_000.0
 
 
+def format_token_count(tokens: int) -> str:
+    """Format a token count with thousands separators, e.g. 1234567 -> '1,234,567'."""
+    return f"{tokens:,}"
+
+
 @dataclass
 class CallRecord:
     model: str
