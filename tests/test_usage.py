@@ -101,3 +101,26 @@ def test_format_token_count_does_not_print_environment(
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == ""
+
+
+@pytest.mark.parametrize("model", ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini", "gpt-4.1"])
+def test_has_price_true_for_priced_models(model: str) -> None:
+    from tokenyield.usage import has_price
+
+    assert has_price(model) is True
+
+
+@pytest.mark.parametrize("model", ["totally-unknown-model", "", "GPT-4O-MINI"])
+def test_has_price_false_for_models_without_a_price(model: str) -> None:
+    from tokenyield.usage import has_price
+
+    assert has_price(model) is False
+
+
+def test_estimate_cost_still_falls_back_for_unpriced_model() -> None:
+    from tokenyield.usage import has_price
+
+    assert not has_price("totally-unknown-model")
+    assert estimate_cost_usd("totally-unknown-model", 1000, 500) == estimate_cost_usd(
+        "gpt-4o-mini", 1000, 500
+    )
