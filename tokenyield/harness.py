@@ -156,9 +156,11 @@ def _measure_chunks(
             model,
             prompt_tokens=int(generation.prompt_tokens),
             completion_tokens=int(generation.completion_tokens),
+            total_tokens=int(generation.total_tokens),
         )
         passed = bool(result.passed)
-        total = int(generation.total_tokens)
+        # Ether is measured in prompt (context) tokens, the part ablation removes.
+        total = int(generation.prompt_tokens)
         return QuestionMeasure(
             question_id=q.id,
             category=q.category,
@@ -199,7 +201,8 @@ def _measure_chunks(
         subset = chunk_list[:n]
         generation = pipeline.generate(q, subset)
         result = gate.evaluate(q, generation, subset)
-        tokens = int(generation.total_tokens)
+        # Prompt tokens, not total: reasoning length varies per call and would add noise.
+        tokens = int(generation.prompt_tokens)
         passed = bool(result.passed)
         steps.append(_step(n, generation, result))
         ablation_outcomes.append((tokens, passed))

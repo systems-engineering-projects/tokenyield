@@ -30,6 +30,24 @@ def estimate_cost_usd(model: str, prompt_tokens: int, completion_tokens: int) ->
     return (prompt_tokens * in_rate + completion_tokens * out_rate) / 1_000_000.0
 
 
+def billed_output_tokens(prompt_tokens: int, completion_tokens: int, total_tokens: int) -> int:
+    """Output tokens the provider bills: ``max(completion, total - prompt)``.
+
+    xAI reports reasoning tokens in ``total_tokens`` but not in ``completion_tokens``;
+    OpenAI already counts them in ``completion_tokens``. ``total - prompt`` covers both
+    without counting reasoning twice. A missing or too-small total never lowers the count.
+    """
+    return max(completion_tokens, total_tokens - prompt_tokens)
+
+
+def _reasoning_tokens(usage: dict[str, Any]) -> int:
+    """Reported reasoning tokens, for visibility only; 0 when the provider gives none."""
+    details = usage.get("completion_tokens_details")
+    if not isinstance(details, dict):
+        return 0
+    return int(details.get("reasoning_tokens") or 0)
+
+
 def format_token_count(tokens: int) -> str:
     """Format a token count with thousands separators, e.g. 1234567 -> '1,234,567'."""
     return f"{tokens:,}"
@@ -43,6 +61,7 @@ class CallRecord:
     total_tokens: int
     estimated_cost_usd: float
     label: str = ""
+    reasoning_tokens: int = 0
 
     @classmethod
     def from_usage(
@@ -60,8 +79,11 @@ class CallRecord:
             prompt_tokens=prompt,
             completion_tokens=completion,
             total_tokens=total,
-            estimated_cost_usd=estimate_cost_usd(model, prompt, completion),
+            estimated_cost_usd=estimate_cost_usd(
+                model, prompt, billed_output_tokens(prompt, completion, total)
+            ),
             label=label,
+            reasoning_tokens=_reasoning_tokens(usage),
         )
 
 
@@ -97,6 +119,10 @@ class UsageLedger:
         return sum(c.completion_tokens for c in self.calls)
 
     @property
+    def reasoning_tokens(self) -> int:
+        return sum(c.reasoning_tokens for c in self.calls)
+
+    @property
     def total_tokens(self) -> int:
         return sum(c.total_tokens for c in self.calls)
 
@@ -109,6 +135,7 @@ class UsageLedger:
             "n_calls": len(self.calls),
             "prompt_tokens": self.prompt_tokens,
             "completion_tokens": self.completion_tokens,
+            "reasoning_tokens": self.reasoning_tokens,
             "total_tokens": self.total_tokens,
             "estimated_cost_usd": round(self.estimated_cost_usd, 6),
             "calls": [asdict(c) for c in self.calls],
@@ -118,12 +145,14 @@ class UsageLedger:
         slice_ = self.calls[start_index:]
         prompt = sum(c.prompt_tokens for c in slice_)
         completion = sum(c.completion_tokens for c in slice_)
+        reasoning = sum(c.reasoning_tokens for c in slice_)
         total = sum(c.total_tokens for c in slice_)
         cost = sum(c.estimated_cost_usd for c in slice_)
         return {
             "n_calls": len(slice_),
             "prompt_tokens": prompt,
             "completion_tokens": completion,
+            "reasoning_tokens": reasoning,
             "total_tokens": total,
             "estimated_cost_usd": round(cost, 6),
         }

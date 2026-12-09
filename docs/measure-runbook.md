@@ -15,9 +15,9 @@ ether_tokens = sum over answerable gold questions of
 
 | Term | Meaning |
 |------|---------|
-| Baseline | Full retrieval + generate as Verbiage does today |
+| Baseline | Full retrieval + generate as Verbiage does today; `baseline_tokens` is its prompt tokens |
 | Ablation | Drop lowest-ranked chunks one at a time until quality fails |
-| `min_tokens_at_quality` | Token total of the last config that still passes the gate |
+| `min_tokens_at_quality` | Prompt (context) tokens of the last config that still passes the gate |
 | Quality floor | Faithfulness `== 1.0` (NLI) + `must_mention` / refusal rules |
 
 **Near zero** means little *removable* context spend at held quality — not “few total tokens.”
@@ -82,6 +82,8 @@ Confirm exit code `0` or inspect gate failures before a full run.
 ### 4. Full baseline
 
 Runs from before 2026-12-09 aren't comparable with later ones. The adapter now counts tokens differently, searches with Verbiage's normalized question, and prices the model Verbiage really calls. Start a new baseline instead of comparing with older rows.
+
+The same goes for runs before the reasoning-token change (after 2026-12-09). Earlier costs left out Grok's reasoning tokens (about 25% too low), and `ether_tokens` counted total tokens instead of prompt tokens.
 
 ```bash
 "$VERBIAGE_ROOT"/.venv/bin/python -m tokenyield.measure --change "baseline (no RAG change)"
@@ -157,12 +159,12 @@ answerable (ether sum):    <int>
 gate failures:             <list or none>
 errors:                    <list or none>
 skipped:                   <list or none>
-all LLM calls:             N calls / T tokens / $X.XXXX
+all LLM calls:             N calls / T tokens (R reasoning) / $X.XXXX
 report:                    <path>
 docs:                      <path to docs/results.md>
 ```
 
-Costs use the price table in `tokenyield/usage.py` for `pricing_model`, the model Verbiage calls: Grok when `XAI_API_KEY` is set, otherwise OpenAI. A model with no price stops the run before anything is spent. Tokens are counted from each chat response's `usage`; if an answer comes back without usage (for example a fallback to a local model), that question is recorded as an error. `ether_cost_usd` is baseline answerable spend minus min-at-quality spend. `all LLM calls` still includes ablation + probe calls for the measure run itself.
+Costs use the price table in `tokenyield/usage.py` for `pricing_model`, the model Verbiage calls: Grok when `XAI_API_KEY` is set, otherwise OpenAI. A model with no price stops the run before anything is spent. Tokens are counted from each chat response's `usage`. Output is priced as `max(completion, total − prompt)`, so Grok's reasoning tokens, which appear only in `total_tokens`, are billed at the output rate without double-counting OpenAI's; `reasoning_tokens` is recorded when the provider reports it. If an answer comes back without usage (for example a fallback to a local model), that question is recorded as an error. `ether_cost_usd` is baseline answerable spend minus min-at-quality spend. `all LLM calls` still includes ablation + probe calls for the measure run itself.
 
 | Exit code | Meaning |
 |-----------|---------|

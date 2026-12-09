@@ -479,7 +479,7 @@ def test_generation_tokens_reach_the_question_steps(env: Env, tmp_path: Path) ->
 
     step = _q(report)["steps"][0]
     assert (step["prompt_tokens"], step["completion_tokens"], step["total_tokens"]) == (100, 20, 120)
-    assert _q(report)["baseline_tokens"] == 120
+    assert _q(report)["baseline_tokens"] == 100
 
 
 def test_embedding_requests_pass_through_and_are_not_counted(env: Env, tmp_path: Path) -> None:

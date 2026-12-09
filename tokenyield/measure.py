@@ -275,7 +275,8 @@ def main(argv: list[str] | None = None) -> int:
     usage = report["usage"]
     print(
         f"all LLM calls:             {usage['n_calls']} calls / "
-        f"{usage['total_tokens']} tokens / ${usage['estimated_cost_usd']:.4f}"
+        f"{usage['total_tokens']} tokens ({usage.get('reasoning_tokens', 0)} reasoning) / "
+        f"${usage['estimated_cost_usd']:.4f}"
     )
     print(f"report:                    {out}")
     if docs_path is not None:
