@@ -97,6 +97,26 @@ Live runs spend real OpenAI money. Use `--limit 1` while debugging, and pass `--
 - When you add, rename or remove a module under `tokenyield/`, update the Layout table above with its path and a one-line role. `tests/test_claude_md_layout.py` enforces this in CI. `__init__.py` files are exempt.
 - Campaign rule from the runbook: change one Verbiage setting per trial. Keep it only if `ether_tokens` drops and `gate_failures` stays empty.
 
+## Plan, test, code, review
+
+For any new feature or behavior change, unless the user says to skip it:
+
+1. Write a plan file and get the user's approval.
+2. Run the `test-writer` agent with the plan's full path.
+3. Show the user its full Tests table in the chat, then stop. Write no feature code until they approve it.
+4. Commit only the test files, on a feature branch. These tests are meant to fail, so use `git commit --no-verify` for this commit only. Don't push until step 5 passes.
+5. Write the code until the tests pass. Don't change the approved tests, and don't special-case their inputs to get a pass. Stop and ask the user if:
+   - the same test still fails after 3 attempts to fix it,
+   - a fix breaks a test that was passing, and one more attempt doesn't resolve it, or
+   - a test or the plan looks wrong.
+
+   When you stop, show which tests pass and fail, what you tried, and what you think the cause is. Leave the code as it is.
+6. Run the `code-reviewer` agent with the plan's path and the test commit's hash.
+7. Paste its completed table into the plan unchanged, and show the user the table and findings in the chat.
+8. Fix what the user agrees to, then rerun the review. After 2 reruns, stop and show the user what is left. Only High and Medium findings need to be fixed before a PR.
+
+The agents are in `~/.claude/agents/`. They read this repo's test commands, review rules and "never run" list from `.claude/subagent-details.md`.
+
 ## Code Review Rules
 
 - Every new function needs a test.
