@@ -216,10 +216,15 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     # Import adapter only after we know the path; setup mutates sys.path / env.
-    from tokenyield.adapters.verbiage import run_suite, setup_verbiage
+    from tokenyield.adapters.verbiage import VerbiageSetupError, run_suite, setup_verbiage
 
     setup_verbiage(root)
-    report = run_suite(limit=args.limit, question_ids=args.question_ids)
+    try:
+        report = run_suite(limit=args.limit, question_ids=args.question_ids)
+    except VerbiageSetupError as exc:
+        # Raised before anything is spent; no report is written.
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
     out = args.out
     if out is None:

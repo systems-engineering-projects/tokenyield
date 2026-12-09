@@ -19,7 +19,7 @@ Today it only measures an external **Verbiage** (TrueAI) checkout, found through
 | `tokenyield/types.py` | Adapter contracts (`Chunk`, `GoldQuestion`, `Generation`, `GateResult`, `Pipeline`, `QualityGate`, `SkipQuestion`). Must not import the subject app. |
 | `tokenyield/harness.py` | Generic drop-lowest-chunk ablation loop and `run_suite`. Must not import Verbiage. |
 | `tokenyield/ether.py` | Ether math, quality pass rules, cost summaries. Pure functions. |
-| `tokenyield/usage.py` | `UsageLedger` and the OpenAI price table used for `*_cost_usd`. |
+| `tokenyield/usage.py` | `UsageLedger`, `has_price` and the LLM price table used for `*_cost_usd`. |
 | `tokenyield/adapters/verbiage.py` | Verbiage adapter: loads Verbiage `.env`, its eval corpus, `app.llm_client` and `NliJudge`. This is the only module that touches Verbiage. |
 | `tokenyield/measure.py` | CLI entry point (`main`). Writes `runs/*.json` and appends a row to `docs/results.md`. |
 | `tokenyield/__main__.py` | Lets `python -m tokenyield` run `measure.main`. |
@@ -59,7 +59,7 @@ The only runtime dependency is the standard library. `pytest` is the only dev de
 
 Full guides: `docs/verbiage-prerequisites.md` (first-time setup) and `docs/measure-runbook.md` (baseline/trial loop).
 
-Requirements: a Verbiage checkout with its own `.venv`, Docker running, and `OPENAI_API_KEY` in Verbiage's `.env`. Install tokenyield **into Verbiage's venv** so Verbiage's dependencies resolve:
+Requirements: a Verbiage checkout with its own `.venv`, Docker running, and an LLM key in Verbiage's `.env`: `XAI_API_KEY` (Grok, used first when set) or `OPENAI_API_KEY`. Install tokenyield **into Verbiage's venv** so Verbiage's dependencies resolve:
 
 ```bash
 export VERBIAGE_ROOT=/path/to/verbiage
@@ -83,11 +83,11 @@ cd "$VERBIAGE_ROOT" && make eval-down        # teardown
 | `--change TEXT` | Label for the `docs/results.md` row |
 | `--no-docs` | Don't append to `docs/results.md` |
 | `EVAL_DATABASE_URL` | Default `postgresql://postgres:postgres@localhost:5433/verbiage_eval` |
-| `LLM_OPENAI_MODEL` | Model and pricing key (default `gpt-4o-mini`) |
+| `LLM_XAI_MODEL` / `LLM_OPENAI_MODEL` | Verbiage's model, used as the pricing key: Grok (default `grok-4.6`) when `XAI_API_KEY` is set, otherwise OpenAI (default `gpt-4o-mini`) |
 
-Exit codes: `0` gate green, `1` at least one gate failure or errored question (the report is still written), `2` missing or invalid `VERBIAGE_ROOT`.
+Exit codes: `0` gate green, `1` at least one gate failure or errored question (the report is still written), `2` missing or invalid `VERBIAGE_ROOT`, or a Verbiage setup the adapter can't measure (no remote LLM, a model with no price, or a Verbiage function the adapter needs is gone). Exit `2` is decided before anything is spent, and no report is written.
 
-Live runs spend real OpenAI money. Use `--limit 1` while debugging, and pass `--no-docs` for throwaway runs so they don't add rows to `docs/results.md`.
+Live runs spend real LLM money. Use `--limit 1` while debugging, and pass `--no-docs` for throwaway runs so they don't add rows to `docs/results.md`.
 
 ## Conventions
 

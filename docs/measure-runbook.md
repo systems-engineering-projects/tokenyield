@@ -30,10 +30,10 @@ Setup steps → **[verbiage-prerequisites.md](verbiage-prerequisites.md)**.
 |-------|-------------|-----------------|
 | `VERBIAGE_ROOT` | ________________________ | `/path/to/verbiage` |
 | Eval DB up on `:5433` | yes / no | `cd "$VERBIAGE_ROOT" && make eval-up` |
-| `OPENAI_API_KEY` in Verbiage `.env` | yes / no | loaded by adapter |
+| LLM key in Verbiage `.env` | xAI / OpenAI | `XAI_API_KEY` (Grok) is used first when set, else `OPENAI_API_KEY` |
 | TokenYield install | ________________________ | `"$VERBIAGE_ROOT"/.venv/bin/pip install -e /path/to/tokenyield` |
 | Python used for measure | ________________________ | `"$VERBIAGE_ROOT"/.venv/bin/python` |
-| Model (optional) | ________________________ | `LLM_OPENAI_MODEL` default `gpt-4o-mini` |
+| Model (optional) | ________________________ | `LLM_XAI_MODEL` (default `grok-4.6`) or `LLM_OPENAI_MODEL` (default `gpt-4o-mini`); must be in the price table |
 
 Copy blanks into [experiment-log.md](experiment-log.md) when you start a session.
 
@@ -56,6 +56,12 @@ cd /path/to/tokenyield
 "$VERBIAGE_ROOT"/.venv/bin/pip install -e /path/to/tokenyield
 ```
 
+Check which copy of tokenyield Verbiage's Python will run. It must be the checkout you mean to measure with:
+
+```bash
+"$VERBIAGE_ROOT"/.venv/bin/python -c "import tokenyield; print(tokenyield.__file__)"
+```
+
 ### 2. Start Verbiage eval stack
 
 ```bash
@@ -74,6 +80,8 @@ export VERBIAGE_ROOT=/path/to/verbiage
 Confirm exit code `0` or inspect gate failures before a full run.
 
 ### 4. Full baseline
+
+Runs from before 2026-12-09 aren't comparable with later ones. The adapter now counts tokens differently, searches with Verbiage's normalized question, and prices the model Verbiage really calls. Start a new baseline instead of comparing with older rows.
 
 ```bash
 "$VERBIAGE_ROOT"/.venv/bin/python -m tokenyield.measure --change "baseline (no RAG change)"
@@ -154,13 +162,13 @@ report:                    <path>
 docs:                      <path to docs/results.md>
 ```
 
-Costs use the OpenAI price table in `tokenyield/usage.py` for `pricing_model` (Verbiage `LLM_OPENAI_MODEL`). `ether_cost_usd` is baseline answerable spend minus min-at-quality spend. `all LLM calls` still includes ablation + probe calls for the measure run itself.
+Costs use the price table in `tokenyield/usage.py` for `pricing_model`, the model Verbiage calls: Grok when `XAI_API_KEY` is set, otherwise OpenAI. A model with no price stops the run before anything is spent. Tokens are counted from each chat response's `usage`; if an answer comes back without usage (for example a fallback to a local model), that question is recorded as an error. `ether_cost_usd` is baseline answerable spend minus min-at-quality spend. `all LLM calls` still includes ablation + probe calls for the measure run itself.
 
 | Exit code | Meaning |
 |-----------|---------|
 | `0` | No gate failures and no errored questions |
 | `1` | At least one `gate_pass` is false (including an unanswerable question that was not refused), or at least one question errored. The report is still written. |
-| `2` | Missing or invalid `VERBIAGE_ROOT` |
+| `2` | Missing or invalid `VERBIAGE_ROOT`, or a Verbiage setup the adapter can't measure: no remote LLM, a model with no price, or a Verbiage function the adapter needs is gone. Nothing is spent and no report is written. |
 
 ## How to read the number
 

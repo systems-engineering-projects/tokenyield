@@ -41,9 +41,9 @@ TokenYield does **not** ship its own test corpus or quality judge yet. It wraps 
 | **Git** | Clone both repos |
 | **Python 3.10+** | Both projects |
 | **Docker** (running) | Verbiage’s eval database (`make eval-up` → Postgres on port **5433**) |
-| **OpenAI API key** | Measure runs use real LLM + embedding calls (default model `gpt-4o-mini`) |
+| **LLM API key** | Measure runs use real LLM + embedding calls. Verbiage uses xAI's Grok (`XAI_API_KEY`) when set, otherwise OpenAI (`OPENAI_API_KEY`) |
 
-Optional: Ollama instead of OpenAI for Verbiage’s own `make eval` — but TokenYield’s measure path expects OpenAI usage accounting today. Use **`OPENAI_API_KEY`** for the steps below.
+Ollama works for Verbiage’s own `make eval`, but TokenYield can’t count tokens for a local model: the measure stops with exit code `2` if no remote LLM key is set.
 
 ---
 
@@ -201,7 +201,10 @@ Full baseline + improvement loop → **[measure-runbook.md](measure-runbook.md)*
 | `verbiage root not found` | Path wrong or repo not cloned |
 | Docker / `make eval-up` fails | Start Docker Desktop; check nothing else uses port 5433 |
 | `connection refused` on 5433 | Run `make eval-up` in Verbiage before measuring |
-| OpenAI auth errors | Set `OPENAI_API_KEY` in Verbiage `.env` |
+| LLM auth errors | Check `XAI_API_KEY` or `OPENAI_API_KEY` in Verbiage `.env` |
+| Exit code `2` with `No price for model` | Add the model to the price table in `tokenyield/usage.py` |
+| Exit code `2` with `Verbiage no longer has …` | Verbiage changed; the adapter in `tokenyield/adapters/verbiage.py` needs updating |
+| Results look like an old version of the code | Check which tokenyield Verbiage’s Python imports: `"$VERBIAGE_ROOT"/.venv/bin/python -c "import tokenyield; print(tokenyield.__file__)"` |
 | `ModuleNotFoundError` for eval deps | Install TokenYield with **Verbiage’s** `.venv/bin/pip`, not system pip |
 | Measure is slow / costly | Use `--limit 1` or `--question-id <id>` while debugging |
 
