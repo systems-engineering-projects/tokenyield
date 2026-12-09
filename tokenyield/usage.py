@@ -6,13 +6,23 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 
-# USD per 1M tokens. Keys match common OpenAI model ids; unknown models use gpt-4o-mini rates.
+# USD per 1M tokens (input, output). Keys are exact model ids. estimate_cost_usd prices
+# unknown models at gpt-4o-mini rates; check has_price first where that would mislead.
 _PRICE_PER_MTOK: dict[str, tuple[float, float]] = {
     "gpt-4o-mini": (0.15, 0.60),
     "gpt-4o": (2.50, 10.00),
     "gpt-4.1-mini": (0.40, 1.60),
     "gpt-4.1": (2.00, 8.00),
+    # xAI model pages (docs.grok.com), 2026-12-09; prices confirmed by the user. Prompts
+    # of 200k tokens or more cost double; Verbiage caps context far below that.
+    "grok-4.6": (2.00, 6.00),
+    "grok-4.7": (2.00, 6.00),
 }
+
+
+def has_price(model: str) -> bool:
+    """True when the price table has an exact entry for ``model``."""
+    return model in _PRICE_PER_MTOK
 
 
 def estimate_cost_usd(model: str, prompt_tokens: int, completion_tokens: int) -> float:

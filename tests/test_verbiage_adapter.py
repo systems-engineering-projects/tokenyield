@@ -680,3 +680,97 @@ def test_cli_with_supported_setup_runs_and_exits_zero(
     assert out.is_file()
     assert "gpt-4.1" in text
     assert API_KEY not in text
+
+
+# ---------------------------------------------------------------------------
+# Added after review (code-reviewer findings 2 and 3, approved by the user)
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("module", "attr"),
+    [
+        ("runner", "load_gold_questions"),
+        ("runner", "_included_blocks"),
+        ("judges", "NliJudge"),
+        ("judges", "FaithfulnessResult"),
+        ("judges", "is_refusal"),
+        ("judges", "split_claims"),
+        ("embedding_cache", "CachedEmbedder"),
+        ("seed", "seed_corpus_sync"),
+        ("app.db", "create_db"),
+        ("app.monitoring.ask_run_log", "RetrieveOutcome"),
+    ],
+)
+def test_missing_eval_helper_stops_with_exit_2_naming_it(
+    module: str,
+    attr: str,
+    env: Env,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.delattr(env.modules[module], attr)
+
+    code, text, out = _cli(env, tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert attr in text
+    _assert_stopped_before_spending(env, out, text)
+
+
+def test_retrieve_outcome_without_chunks_stops_with_exit_2(
+    env: Env, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    @dataclass
+    class OutcomeWithoutChunks:
+        passages: list
+
+    monkeypatch.setattr(env.modules["app.monitoring.ask_run_log"], "RetrieveOutcome", OutcomeWithoutChunks)
+
+    code, text, out = _cli(env, tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert "chunks" in text
+    _assert_stopped_before_spending(env, out, text)
+
+
+def test_usage_wrapper_counts_only_successful_chat_responses(env: Env) -> None:
+    import asyncio
+
+    from tokenyield.usage import UsageLedger
+
+    ledger = UsageLedger()
+    verbiage.install_chat_usage_hook(ledger, model="gpt-4.1", chat_url=CHAT_URL)
+    client = env.modules["app.llm_client"].get_async_client()
+
+    async def calls() -> None:
+        # A non-chat URL passes through and is answered, but not counted.
+        embed = await client.post(EMBED_URL, json={"input": ["x"]})
+        assert embed.json()["data"][0]["embedding"] == [0.1]
+        # A failed chat response is not counted.
+        env.chat_script = [FakeResp(500, text="down")]
+        failed = await client.post(CHAT_URL, json={"model": "gpt-4.1", "messages": []})
+        assert failed.status_code == 500
+        # A successful chat response is counted once, under the given model.
+        await client.post(CHAT_URL, json={"model": "gpt-4.1", "messages": []})
+
+    asyncio.run(calls())
+
+    assert env.embed_posts and len(env.chat_posts) == 2
+    assert [(c.model, c.total_tokens) for c in ledger.calls] == [("gpt-4.1", 120)]
+
+
+def test_installing_the_usage_hook_twice_counts_each_call_once(env: Env) -> None:
+    import asyncio
+
+    from tokenyield.usage import UsageLedger
+
+    ledger = UsageLedger()
+    verbiage.install_chat_usage_hook(ledger, model="gpt-4.1", chat_url=CHAT_URL)
+    verbiage.install_chat_usage_hook(ledger, model="gpt-4.1", chat_url=CHAT_URL)
+    client = env.modules["app.llm_client"].get_async_client()
+
+    asyncio.run(client.post(CHAT_URL, json={"model": "gpt-4.1", "messages": []}))
+
+    assert len(ledger.calls) == 1

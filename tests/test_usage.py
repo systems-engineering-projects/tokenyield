@@ -124,3 +124,13 @@ def test_estimate_cost_still_falls_back_for_unpriced_model() -> None:
     assert estimate_cost_usd("totally-unknown-model", 1000, 500) == estimate_cost_usd(
         "gpt-4o-mini", 1000, 500
     )
+
+
+@pytest.mark.parametrize("model", ["grok-4.6", "grok-4.7"])
+def test_grok_prices_match_the_confirmed_rates(model: str) -> None:
+    """Added after review: $2.00 input and $6.00 output per 1M tokens, confirmed by the user."""
+    from tokenyield.usage import has_price
+
+    assert has_price(model)
+    assert estimate_cost_usd(model, 1_000_000, 0) == 2.00
+    assert estimate_cost_usd(model, 0, 1_000_000) == 6.00

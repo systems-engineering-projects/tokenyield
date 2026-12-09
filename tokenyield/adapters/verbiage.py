@@ -1,13 +1,14 @@
 """TrueAI / Verbiage adapter: first Pipeline + QualityGate for the ether harness.
 
-Requires VERBIAGE_ROOT (or --verbiage-root). Loads Verbiage's eval corpus, wraps
-OpenAI usage from app.llm_client, and reuses NliJudge. Ablation lives in
+Requires VERBIAGE_ROOT (or --verbiage-root). Loads Verbiage's eval corpus, records
+chat token usage from app.llm_client's HTTP client, and reuses NliJudge. Ablation lives in
 tokenyield.harness.
 """
 
 from __future__ import annotations
 
 import asyncio
+import importlib
 import os
 import sys
 import time
@@ -17,7 +18,7 @@ from typing import Any, Sequence
 from tokenyield.ether import FAST_MIN_FAITHFULNESS, passes_quality
 from tokenyield.harness import run_suite as harness_run_suite
 from tokenyield.types import Chunk, GateResult, Generation, GoldQuestion, SkipQuestion
-from tokenyield.usage import UsageLedger
+from tokenyield.usage import UsageLedger, has_price
 
 DEFAULT_EVAL_DB_URL = "postgresql://postgres:postgres@localhost:5433/verbiage_eval"
 
@@ -59,81 +60,117 @@ def setup_verbiage(root: Path) -> Path:
     return root
 
 
-def install_openai_usage_hook(ledger: UsageLedger) -> None:
-    """Replace app.llm_client._answer_openai so each call records OpenAI usage."""
-    import asyncio as _asyncio
-    import random
+class VerbiageSetupError(RuntimeError):
+    """Verbiage can't be measured as set up. Raised before any LLM call or DB connection."""
 
-    import httpx
 
-    from app import llm_client as lc
-    from app.config import LLM_MAX_ATTEMPTS, LLM_OPENAI_MODEL, LLM_TIMEOUT_SECONDS, OPENAI_API_KEY
-    from app.errors import LLMRateLimitedError, LLMServiceError, LLMUpstreamTimeoutError
-    from app.http_client import get_async_client
-    from app.monitoring.metrics import record_upstream_timeout
+# Everything the adapter calls in Verbiage. Checked before a run so a Verbiage change
+# stops the run with a clear message instead of failing (or miscounting) per question.
+_REQUIRED_VERBIAGE_NAMES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("app.llm_client", ("remote_chat", "answer_with_context", "get_async_client")),
+    ("app.main", ("_retrieve_for_ask", "_ask_prompt_from_chunks")),
+    ("app.retrieval", ("normalize_retrieval_query",)),
+    ("app.ask_router", ("resolve_ask_route", "retrieve_nearby_storm_chunks")),
+    ("app.corrective", ("is_soft_refuse", "rewrite_query_for_retry")),
+    ("app.models", ("AskRequest", "ClaimContext")),
+    ("app.db", ("create_db",)),
+    ("app.monitoring.ask_run_log", ("RetrieveOutcome",)),
+    # Verbiage's eval helpers in tests/eval, put on sys.path by setup_verbiage.
+    ("runner", ("load_gold_questions", "_included_blocks")),
+    ("judges", ("NliJudge", "FaithfulnessResult", "is_refusal", "split_claims")),
+    ("embedding_cache", ("CachedEmbedder",)),
+    ("seed", ("seed_corpus_sync",)),
+)
 
-    async def _answer_openai_tracked(prompt: str, temperature: float | None = None) -> str:
-        last_exc: BaseException | None = None
-        for attempt in range(LLM_MAX_ATTEMPTS):
-            try:
-                payload: dict[str, Any] = {
-                    "model": LLM_OPENAI_MODEL,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "stream": False,
-                }
-                if temperature is not None:
-                    payload["temperature"] = temperature
-                client = get_async_client()
-                resp = await client.post(
-                    lc.OPENAI_CHAT_URL,
-                    headers={
-                        "Content-Type": "application/json",
-                        "Authorization": f"Bearer {OPENAI_API_KEY}",
-                    },
-                    json=payload,
-                    timeout=LLM_TIMEOUT_SECONDS,
+
+def check_verbiage_setup() -> tuple[str, str]:
+    """Return ``(model, chat_url)`` of the LLM Verbiage will call, or raise VerbiageSetupError.
+
+    Messages name modules, functions and models only, never key values.
+    """
+    for module_name, names in _REQUIRED_VERBIAGE_NAMES:
+        try:
+            module = importlib.import_module(module_name)
+        except ImportError as exc:
+            raise VerbiageSetupError(
+                f"Verbiage module {module_name} could not be imported ({exc}). "
+                "The adapter may need updating for this Verbiage version."
+            ) from exc
+        for name in names:
+            if not hasattr(module, name):
+                raise VerbiageSetupError(
+                    f"Verbiage no longer has {module_name}.{name}. "
+                    "The adapter needs updating for this Verbiage version."
                 )
-                if resp.status_code == 429:
-                    raise LLMRateLimitedError("OpenAI rate limited")
-                if resp.status_code >= 400:
-                    raise LLMServiceError(
-                        f"OpenAI API error {resp.status_code}: {resp.text[:200]}"
-                    )
-                data = resp.json()
-                usage = data.get("usage") or {}
-                ledger.record_usage(LLM_OPENAI_MODEL, usage)
-                choice = (data.get("choices") or [None])[0]
-                if not choice:
-                    raise LLMServiceError("OpenAI response had no choices")
-                msg = choice.get("message") or {}
-                return (msg.get("content") or "").strip()
-            except httpx.TimeoutException:
-                last_exc = LLMUpstreamTimeoutError("OpenAI request timed out")
-                if attempt < LLM_MAX_ATTEMPTS - 1:
-                    delay = 1.0 * (2**attempt)
-                    jitter = random.uniform(0, delay * 0.5)
-                    await _asyncio.sleep(delay + jitter)
-                else:
-                    record_upstream_timeout("llm_openai")
-                    raise last_exc
-                continue
-            except (LLMRateLimitedError, LLMUpstreamTimeoutError) as e:
-                last_exc = e
-                if attempt < LLM_MAX_ATTEMPTS - 1:
-                    delay = 1.0 * (2**attempt)
-                    jitter = random.uniform(0, delay * 0.5)
-                    await _asyncio.sleep(delay + jitter)
-                else:
-                    raise
-                continue
-            except LLMServiceError:
-                raise
-            break
-        if last_exc:
-            raise last_exc
-        raise RuntimeError("OpenAI LLM retries exhausted")
 
-    lc._answer_openai = _answer_openai_tracked  # type: ignore[assignment]
+    from app.monitoring.ask_run_log import RetrieveOutcome
+
+    if "chunks" not in getattr(RetrieveOutcome, "__dataclass_fields__", {}) and not hasattr(
+        RetrieveOutcome, "chunks"
+    ):
+        raise VerbiageSetupError(
+            "Verbiage's RetrieveOutcome no longer has a chunks field. "
+            "The adapter needs updating for this Verbiage version."
+        )
+
+    from app import llm_client
+
+    remote = llm_client.remote_chat()
+    if not remote:
+        raise VerbiageSetupError(
+            "Verbiage has no remote LLM set up (XAI_API_KEY or OPENAI_API_KEY in its .env). "
+            "tokenyield can't count tokens for a local model."
+        )
+    _provider, _api_key, model, chat_url = remote
+    if not has_price(str(model)):
+        raise VerbiageSetupError(
+            f"No price for model {model!r} in tokenyield/usage.py. "
+            "Add it to the price table before measuring."
+        )
+    return str(model), str(chat_url)
+
+
+class _UsageRecordingClient:
+    """Wraps Verbiage's shared HTTP client and records `usage` from chat responses.
+
+    Verbiage's own request, retry and error code runs unchanged. Only successful
+    responses to ``chat_url`` are recorded; other requests, such as embeddings, pass
+    through uncounted.
+    """
+
+    def __init__(self, client: Any, ledger: UsageLedger, model: str, chat_url: str) -> None:
+        self._client = client
+        self._ledger = ledger
+        self._model = model
+        self._chat_url = chat_url
+
+    async def post(self, url: Any, *args: Any, **kwargs: Any) -> Any:
+        resp = await self._client.post(url, *args, **kwargs)
+        if str(url) == self._chat_url and 200 <= int(getattr(resp, "status_code", 0)) < 300:
+            try:
+                data = resp.json()
+            except Exception:
+                data = None
+            usage = data.get("usage") if isinstance(data, dict) else None
+            if usage:
+                self._ledger.record_usage(self._model, usage)
+        return resp
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._client, name)
+
+
+def install_chat_usage_hook(ledger: UsageLedger, *, model: str, chat_url: str) -> None:
+    """Route app.llm_client's HTTP client through a wrapper that records chat usage."""
+    from app import llm_client as lc
+
+    original = getattr(lc.get_async_client, "_tokenyield_original", lc.get_async_client)
+
+    def get_async_client() -> _UsageRecordingClient:
+        return _UsageRecordingClient(original(), ledger, model, chat_url)
+
+    get_async_client._tokenyield_original = original  # type: ignore[attr-defined]
+    lc.get_async_client = get_async_client
 
 
 def _connect_eval_db(url: str):
@@ -167,12 +204,6 @@ def open_eval_connection():
 
 
 _NO_CONTEXT_ANSWER = "I don't have relevant context to answer that question."
-
-
-def _pricing_model() -> str:
-    from app.config import LLM_OPENAI_MODEL
-
-    return str(LLM_OPENAI_MODEL)
 
 
 def _blocks_from_chunks(top_chunks: list) -> list[str]:
@@ -238,10 +269,11 @@ def _gold_question(raw: dict) -> GoldQuestion:
 class VerbiagePipeline:
     """Verbiage retrieval, rewrite-once probe, and one-shot generation."""
 
-    def __init__(self, conn, embedder, ledger: UsageLedger) -> None:
+    def __init__(self, conn, embedder, ledger: UsageLedger, model: str) -> None:
         self.conn = conn
         self.embedder = embedder
         self.ledger = ledger
+        self.model = model
 
     def retrieve(self, question: GoldQuestion) -> list[Chunk]:
         return asyncio.run(self._retrieve(question))
@@ -254,6 +286,7 @@ class VerbiagePipeline:
         from app.corrective import is_soft_refuse, rewrite_query_for_retry
         from app.main import _ask_prompt_from_chunks, _retrieve_for_ask
         from app.models import AskRequest, ClaimContext
+        from app.retrieval import normalize_retrieval_query
 
         claim_ctx_raw = question.meta.get("claim_context")
         claim_context = ClaimContext(**claim_ctx_raw) if claim_ctx_raw else None
@@ -270,17 +303,17 @@ class VerbiagePipeline:
             await retrieve_nearby_storm_chunks(self.conn, req)
             raise SkipQuestion("nearby_storm_no_llm")
 
-        if question.category == "unanswerable":
-            vec = (await self.embedder.embed_many([question.question]))[0]
-            top_chunks = await _retrieve_for_ask(
-                self.conn, req, vec, self.embedder.model, "eval", None
-            )
-            return _wrap_chunks(top_chunks)
-
-        vec = (await self.embedder.embed_many([question.question]))[0]
-        top_chunks = await _retrieve_for_ask(
-            self.conn, req, vec, self.embedder.model, "eval", None
+        # Search with the normalized question, as Verbiage does; prompts keep the original.
+        retrieval_q = normalize_retrieval_query(question.question)
+        retrieval_req = req.model_copy(update={"question": retrieval_q})
+        vec = (await self.embedder.embed_many([retrieval_q]))[0]
+        outcome = await _retrieve_for_ask(
+            self.conn, retrieval_req, vec, self.embedder.model, "eval", None
         )
+        top_chunks = list(outcome.chunks)
+
+        if question.category == "unanswerable":
+            return _wrap_chunks(top_chunks)
         if not top_chunks:
             return []
 
@@ -289,21 +322,18 @@ class VerbiagePipeline:
         if is_soft_refuse(probe.answer):
             rewritten = rewrite_query_for_retry(question.question)
             if rewritten:
-                try:
-                    vec2 = (await self.embedder.embed_many([rewritten]))[0]
-                    req2 = AskRequest(
-                        question=rewritten,
-                        query_mode=query_mode,
-                        claim_context=claim_context,
-                    )
-                    top2 = await _retrieve_for_ask(
-                        self.conn, req2, vec2, self.embedder.model, "eval", None
-                    )
-                    # Second prompt still asks the original question (production behavior).
-                    if top2 and _ask_prompt_from_chunks(question.question, top2) is not None:
-                        top_chunks = top2
-                except Exception:
-                    pass
+                # A failure here propagates, so the question is recorded as an error
+                # instead of silently measuring the first set of passages.
+                retry_q = normalize_retrieval_query(rewritten)
+                retry_req = req.model_copy(update={"question": retry_q})
+                retry_vec = (await self.embedder.embed_many([retry_q]))[0]
+                retry_outcome = await _retrieve_for_ask(
+                    self.conn, retry_req, retry_vec, self.embedder.model, "eval", None
+                )
+                top2 = list(retry_outcome.chunks)
+                # Second prompt still asks the original question (production behavior).
+                if top2 and _ask_prompt_from_chunks(question.question, top2) is not None:
+                    top_chunks = top2
         return _wrap_chunks(top_chunks)
 
     async def _generate(self, question: GoldQuestion, chunks: Sequence[Chunk]) -> Generation:
@@ -313,7 +343,7 @@ class VerbiagePipeline:
         raws = _raw_chunks(chunks)
         start = len(self.ledger.calls)
         prompt = _ask_prompt_from_chunks(question.question, raws)
-        model = _pricing_model()
+        model = self.model
         if prompt is None:
             usage = self.ledger.totals_since(start)
             return Generation(
@@ -326,6 +356,11 @@ class VerbiagePipeline:
 
         answer = await llm_client.answer_with_context(prompt, temperature=0.0)
         usage = self.ledger.totals_since(start)
+        if usage["n_calls"] == 0 or usage["total_tokens"] <= 0:
+            # e.g. a fallback to a local model, or a response without usage.
+            raise RuntimeError(
+                "the LLM answered but no token usage was recorded, so this call can't be measured"
+            )
         return Generation(
             answer=answer,
             prompt_tokens=int(usage["prompt_tokens"]),
@@ -435,13 +470,19 @@ def run_suite(
     limit: int | None = None,
     question_ids: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Run ether measurement over the Verbiage gold set. Caller must have setup_verbiage()."""
+    """Run ether measurement over the Verbiage gold set. Caller must have setup_verbiage().
+
+    Raises VerbiageSetupError before any LLM call or DB connection if Verbiage can't be
+    measured as set up.
+    """
+    model, chat_url = check_verbiage_setup()
+
     from embedding_cache import CachedEmbedder
     from judges import NliJudge
     from runner import load_gold_questions
 
     ledger = UsageLedger()
-    install_openai_usage_hook(ledger)
+    install_chat_usage_hook(ledger, model=model, chat_url=chat_url)
 
     gold = load_gold_questions()
     if question_ids:
@@ -453,7 +494,7 @@ def run_suite(
     conn = open_eval_connection()
     embedder = CachedEmbedder()
     nli_judge = NliJudge()
-    pipeline = VerbiagePipeline(conn, embedder, ledger)
+    pipeline = VerbiagePipeline(conn, embedder, ledger, model)
     gate = VerbiageNliGate(nli_judge)
     questions = [_gold_question(q) for q in gold]
     try:
@@ -462,7 +503,7 @@ def run_suite(
             gate,
             questions,
             ledger=ledger,
-            pricing_model=_pricing_model(),
+            pricing_model=model,
         )
     finally:
         conn.close()
