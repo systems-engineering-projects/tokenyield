@@ -22,6 +22,7 @@ SUITE_REPORT_KEYS = frozenset(
         "n_questions",
         "n_answerable_measured",
         "gate_failures",
+        "errors",
         "skipped",
         "usage",
         "questions",
@@ -166,9 +167,14 @@ def summarize_suite(
     *,
     pricing_model: str = "",
 ) -> dict[str, Any]:
-    """Aggregate per-question measures into the suite report shape."""
+    """Aggregate per-question measures into the suite report shape.
+
+    Token and cost sums cover answerable questions only. `gate_failures` also covers
+    unanswerable questions (reported as skipped) that the subject failed to refuse.
+    """
     answerable = [r for r in results if not r.skipped and not r.error]
-    gate_failures = [r.question_id for r in answerable if r.gate_pass is False]
+    gate_failures = [r.question_id for r in results if not r.error and r.gate_pass is False]
+    errors = [r.question_id for r in results if r.error]
     skipped = [r.question_id for r in results if r.skipped]
     return {
         "ether_tokens": sum(r.ether_tokens for r in answerable),
@@ -185,6 +191,7 @@ def summarize_suite(
         "n_questions": len(results),
         "n_answerable_measured": len(answerable),
         "gate_failures": gate_failures,
+        "errors": errors,
         "skipped": skipped,
         "usage": usage,
         "questions": [r.to_dict() for r in results],

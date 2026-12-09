@@ -85,6 +85,11 @@ def _step(n_chunks: int, generation: Generation, result: GateResult) -> Ablation
     )
 
 
+def _error_text(exc: Exception) -> str:
+    """Never empty: an empty `error` would make the question count as measured."""
+    return str(exc) or type(exc).__name__
+
+
 def _price_model(pricing_model: str, generation: Generation) -> str:
     return pricing_model or generation.model
 
@@ -96,7 +101,11 @@ def measure_question(
     *,
     pricing_model: str = "",
 ) -> QuestionMeasure:
-    """Baseline + drop-lowest-chunk ablation → ether tokens for one question."""
+    """Baseline + drop-lowest-chunk ablation → ether tokens for one question.
+
+    Exceptions from the pipeline or gate are recorded in `error`, so one bad call
+    does not lose the rest of a paid run.
+    """
     gate_name = _gate_name(gate)
     try:
         chunks: Sequence[Chunk] = pipeline.retrieve(q)
@@ -112,11 +121,31 @@ def measure_question(
         return QuestionMeasure(
             question_id=q.id,
             category=q.category,
-            error=str(exc),
+            error=_error_text(exc),
             gate_name=gate_name,
         )
 
-    chunk_list = list(chunks)
+    try:
+        return _measure_chunks(pipeline, gate, q, list(chunks), pricing_model=pricing_model)
+    except Exception as exc:
+        return QuestionMeasure(
+            question_id=q.id,
+            category=q.category,
+            error=_error_text(exc),
+            gate_name=gate_name,
+        )
+
+
+def _measure_chunks(
+    pipeline: Pipeline,
+    gate: QualityGate,
+    q: GoldQuestion,
+    chunk_list: list[Chunk],
+    *,
+    pricing_model: str,
+) -> QuestionMeasure:
+    """Generate, gate and ablate one question's retrieved chunks."""
+    gate_name = _gate_name(gate)
 
     if q.category == "unanswerable":
         # One generate for spend visibility. Ether is not counted in the suite sum.

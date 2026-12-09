@@ -102,7 +102,9 @@ A results row is appended automatically. In the campaign [experiment-log.md](exp
 
 ### 7. Keep or revert
 
-Keep the change only if **`ether_tokens` went down** and **`gate_failures` stayed empty**. Otherwise revert and try a different single change.
+Keep the change only if **`ether_tokens` went down** and both **`gate_failures` and `errors` stayed empty**. Otherwise revert and try a different single change.
+
+Errored questions are left out of `ether_tokens`, so they can make it look lower. `gate_failures` also lists unanswerable questions that Verbiage answered instead of refusing. Reports without an `errors` field are from before this change and list only answerable questions there.
 
 ### 8. Repeat until near zero
 
@@ -145,6 +147,7 @@ pricing_model:             <model id>
 questions measured:        <int>
 answerable (ether sum):    <int>
 gate failures:             <list or none>
+errors:                    <list or none>
 skipped:                   <list or none>
 all LLM calls:             N calls / T tokens / $X.XXXX
 report:                    <path>
@@ -155,8 +158,8 @@ Costs use the OpenAI price table in `tokenyield/usage.py` for `pricing_model` (V
 
 | Exit code | Meaning |
 |-----------|---------|
-| `0` | No gate failures on measured answerable questions |
-| `1` | At least one `gate_pass` is false |
+| `0` | No gate failures and no errored questions |
+| `1` | At least one `gate_pass` is false (including an unanswerable question that was not refused), or at least one question errored. The report is still written. |
 | `2` | Missing or invalid `VERBIAGE_ROOT` |
 
 ## How to read the number

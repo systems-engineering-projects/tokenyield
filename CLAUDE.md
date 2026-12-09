@@ -85,7 +85,7 @@ cd "$VERBIAGE_ROOT" && make eval-down        # teardown
 | `EVAL_DATABASE_URL` | Default `postgresql://postgres:postgres@localhost:5433/verbiage_eval` |
 | `LLM_OPENAI_MODEL` | Model and pricing key (default `gpt-4o-mini`) |
 
-Exit codes: `0` gate green, `1` at least one gate failure, `2` missing or invalid `VERBIAGE_ROOT`.
+Exit codes: `0` gate green, `1` at least one gate failure or errored question (the report is still written), `2` missing or invalid `VERBIAGE_ROOT`.
 
 Live runs spend real OpenAI money. Use `--limit 1` while debugging, and pass `--no-docs` for throwaway runs so they don't add rows to `docs/results.md`.
 
@@ -95,7 +95,7 @@ Live runs spend real OpenAI money. Use `--limit 1` while debugging, and pass `--
 - Don't change `ether.py` semantics casually. Committed `runs/*.json` and `docs/results.md` numbers depend on it.
 - When you add a model, update the price table in `usage.py`.
 - When you add, rename or remove a module under `tokenyield/`, update the Layout table above with its path and a one-line role. `tests/test_claude_md_layout.py` enforces this in CI. `__init__.py` files are exempt.
-- Campaign rule from the runbook: change one Verbiage setting per trial. Keep it only if `ether_tokens` drops and `gate_failures` stays empty.
+- Campaign rule from the runbook: change one Verbiage setting per trial. Keep it only if `ether_tokens` drops and both `gate_failures` and `errors` stay empty.
 
 ## Plan, test, code, review
 
