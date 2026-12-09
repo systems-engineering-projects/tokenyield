@@ -73,8 +73,8 @@ def test_stops_at_first_failing_prefix_and_computes_ether() -> None:
 
     assert [n for _qid, n in pipeline.generated] == [4, 3, 2, 1]
     assert measure.ether_tokens == 200
-    assert measure.baseline_tokens == 400
-    assert measure.min_tokens_at_quality == 200
+    assert measure.baseline_tokens == 390
+    assert measure.min_tokens_at_quality == 190
     assert measure.n_chunks_min == 2
     assert measure.gate_pass is True
     assert [step.passed for step in measure.steps] == [True, True, True, False]
@@ -111,7 +111,7 @@ def test_unanswerable_skips_after_one_generate() -> None:
     assert row["skipped"] is True
     assert row["skip_reason"] == "unanswerable_no_ether"
     assert row["ether_tokens"] == 0
-    assert row["baseline_tokens"] == 300
+    assert row["baseline_tokens"] == 290
     assert report["ether_tokens"] == 0
     assert report["skipped"] == ["u1"]
     assert report["n_answerable_measured"] == 0
@@ -217,3 +217,98 @@ def test_unanswerable_that_fails_the_gate_is_a_gate_failure() -> None:
     assert report["ether_tokens"] == 0
     assert report["baseline_tokens_answerable"] == 0
     assert report["n_answerable_measured"] == 0
+
+
+class ReasoningPipeline:
+    """Grok-shaped usage: total_tokens = prompt + completion + reasoning."""
+
+    def __init__(self, reasoning_for: dict[int, int]) -> None:
+        self.reasoning_for = reasoning_for
+
+    def retrieve(self, question: GoldQuestion) -> list[Chunk]:
+        return _chunks(int(question.meta.get("n_chunks", 3)))
+
+    def generate(self, question: GoldQuestion, chunks: list[Chunk]) -> Generation:
+        n = len(chunks)
+        prompt = n * 1000
+        completion = 100
+        reasoning = self.reasoning_for.get(n, 0)
+        return Generation(
+            answer="grounded answer",
+            prompt_tokens=prompt,
+            completion_tokens=completion,
+            total_tokens=prompt + completion + reasoning,
+            model="grok-4.7",
+        )
+
+
+def test_ether_counts_prompt_tokens_not_total_tokens() -> None:
+    measure = measure_question(
+        ReasoningPipeline({3: 500, 2: 900, 1: 50}),
+        FakeGate(min_chunks=2),
+        _question("r1", n_chunks=3),
+        pricing_model="grok-4.7",
+    )
+
+    assert measure.baseline_tokens == 3000
+    assert measure.min_tokens_at_quality == 2000
+    assert measure.ether_tokens == 1000
+
+
+def test_ether_does_not_change_when_only_reasoning_changes() -> None:
+    quiet = measure_question(
+        ReasoningPipeline({}), FakeGate(min_chunks=2), _question("r", n_chunks=3), pricing_model="grok-4.7"
+    )
+    noisy = measure_question(
+        ReasoningPipeline({3: 700, 2: 40, 1: 2000}),
+        FakeGate(min_chunks=2),
+        _question("r", n_chunks=3),
+        pricing_model="grok-4.7",
+    )
+
+    assert quiet.ether_tokens == noisy.ether_tokens == 1000
+    assert quiet.baseline_tokens == noisy.baseline_tokens
+    assert quiet.min_tokens_at_quality == noisy.min_tokens_at_quality
+
+
+def test_steps_still_report_prompt_completion_and_total_tokens() -> None:
+    measure = measure_question(
+        ReasoningPipeline({3: 500}), FakeGate(min_chunks=3), _question("r", n_chunks=3), pricing_model="grok-4.7"
+    )
+    step = measure.steps[0]
+
+    assert (step.prompt_tokens, step.completion_tokens, step.total_tokens) == (3000, 100, 3600)
+
+
+def test_question_costs_include_reasoning_tokens() -> None:
+    from tokenyield.usage import estimate_cost_usd
+
+    measure = measure_question(
+        ReasoningPipeline({3: 500, 2: 300, 1: 0}),
+        FakeGate(min_chunks=2),
+        _question("r", n_chunks=3),
+        pricing_model="grok-4.7",
+    )
+
+    # Billed output is total - prompt = completion + reasoning.
+    baseline = estimate_cost_usd("grok-4.7", 3000, 600)
+    minimum = estimate_cost_usd("grok-4.7", 2000, 400)
+    assert measure.baseline_cost_usd == round(baseline, 6)
+    assert measure.min_cost_at_quality_usd == round(minimum, 6)
+    assert measure.ether_cost_usd == round(baseline - minimum, 6)
+
+
+def test_unanswerable_baseline_tokens_are_prompt_tokens_and_cost_includes_reasoning() -> None:
+    from tokenyield.usage import estimate_cost_usd
+
+    report = run_suite(
+        ReasoningPipeline({3: 500}),
+        FakeGate(min_chunks=1),
+        [_question("u", category="unanswerable", n_chunks=3)],
+        pricing_model="grok-4.7",
+    )
+    row = report["questions"][0]
+
+    assert row["baseline_tokens"] == 3000
+    assert row["min_tokens_at_quality"] == 3000
+    assert row["baseline_cost_usd"] == round(estimate_cost_usd("grok-4.7", 3000, 600), 6)

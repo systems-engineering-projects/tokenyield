@@ -146,3 +146,44 @@ def test_ablation_all_passing_uses_smallest() -> None:
     steps = [(800, True), (600, True), (400, True)]
     assert min_tokens_at_quality_from_ablation(steps) == 400
     assert compute_ether_tokens(800, 400) == 400
+
+
+def test_cost_usd_for_usage_without_total_tokens_is_unchanged() -> None:
+    from tokenyield.ether import cost_usd_for_usage
+
+    cost = cost_usd_for_usage("grok-4.7", prompt_tokens=2056, completion_tokens=251)
+
+    assert cost == estimate_cost_usd("grok-4.7", 2056, 251)
+
+
+def test_cost_usd_for_usage_with_total_tokens_prices_reasoning_as_output() -> None:
+    from tokenyield.ether import cost_usd_for_usage
+
+    cost = cost_usd_for_usage(
+        "grok-4.7", prompt_tokens=2056, completion_tokens=251, total_tokens=2541
+    )
+
+    assert cost == estimate_cost_usd("grok-4.7", 2056, 485)
+
+
+def test_cost_usd_for_usage_with_plain_total_tokens_matches_old_cost() -> None:
+    from tokenyield.ether import cost_usd_for_usage
+
+    cost = cost_usd_for_usage(
+        "gpt-4o-mini", prompt_tokens=100, completion_tokens=50, total_tokens=150
+    )
+
+    assert cost == estimate_cost_usd("gpt-4o-mini", 100, 50)
+
+
+def test_costs_from_ablation_steps_prices_each_steps_reasoning() -> None:
+    steps = [
+        SimpleNamespace(prompt_tokens=2000, completion_tokens=100, total_tokens=2600, passed=True),
+        SimpleNamespace(prompt_tokens=1000, completion_tokens=100, total_tokens=1300, passed=True),
+        SimpleNamespace(prompt_tokens=500, completion_tokens=100, total_tokens=900, passed=False),
+    ]
+    baseline, minimum, ether = costs_from_ablation_steps("grok-4.7", steps)
+
+    assert baseline == estimate_cost_usd("grok-4.7", 2000, 600)
+    assert minimum == estimate_cost_usd("grok-4.7", 1000, 300)
+    assert ether == round(baseline - minimum, 6)
