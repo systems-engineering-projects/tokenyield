@@ -165,7 +165,7 @@ export VERBIAGE_ROOT=~/projects/verbiage
 **What to expect:**
 
 - Exit code **`0`** — gate passed for that question
-- Exit code **`1`** — quality gate failed (inspect `gate_failures` in stdout)
+- Exit code **`1`** — quality gate failed or a question errored (inspect `gate failures` and `errors` in stdout; error messages are in the JSON report)
 - Exit code **`2`** — `VERBIAGE_ROOT` missing or invalid
 - A JSON report under `tokenyield/runs/`
 - A new row in `tokenyield/docs/results.md` (unless you pass `--no-docs`)

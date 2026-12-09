@@ -115,6 +115,8 @@ def test_summarize_suite_excludes_skipped_from_ether_sum() -> None:
     assert report["baseline_cost_usd_answerable"] == 0.04
     assert report["n_answerable_measured"] == 1
     assert report["skipped"] == ["skip_me"]
+    assert report["errors"] == ["err"]
+    assert report["gate_failures"] == []
     assert report["n_questions"] == 3
 
 

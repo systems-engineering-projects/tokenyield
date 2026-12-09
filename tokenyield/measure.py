@@ -121,7 +121,10 @@ def format_results_row(
         limit=payload.get("limit"),
         question_ids=payload.get("question_ids"),
     )
-    notes_cell = notes.strip() if notes and notes.strip() else BLANK
+    note_parts = [notes.strip()] if notes and notes.strip() else []
+    if payload.get("errors"):
+        note_parts.append("errors: " + ", ".join(str(e) for e in payload["errors"]))
+    notes_cell = "; ".join(note_parts) or BLANK
     cells = [
         format_run_datetime(payload.get("created_at")),
         change_cell,
@@ -262,6 +265,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"questions measured:        {report['n_questions']}")
     print(f"answerable (ether sum):    {report['n_answerable_measured']}")
     print(f"gate failures:             {report['gate_failures'] or 'none'}")
+    print(f"errors:                    {report['errors'] or 'none'}")
     print(f"skipped:                   {report['skipped'] or 'none'}")
     usage = report["usage"]
     print(
@@ -271,8 +275,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"report:                    {out}")
     if docs_path is not None:
         print(f"docs:                      {docs_path}")
-    # Measurement succeeded even when the subject fails its own faithfulness bar.
-    return 0
+    # The report is already written; a non-zero exit only says not to trust it as green.
+    return 1 if report["gate_failures"] or report["errors"] else 0
 
 
 if __name__ == "__main__":

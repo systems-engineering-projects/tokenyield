@@ -111,3 +111,16 @@ def test_append_results_row_appends_without_duplicating_header(tmp_path: Path) -
     assert row1 in text
     assert row2 in text
     assert text.index(row1) < text.index(row2)
+
+
+def test_format_results_row_lists_errors_in_notes(tmp_path: Path) -> None:
+    results = tmp_path / "docs" / "results.md"
+    report = tmp_path / "runs" / "x.json"
+
+    row = format_results_row(_payload(errors=["q1", "q2"]), report, results_path=results)
+    assert row.endswith("| errors: q1, q2 |")
+
+    row = format_results_row(
+        _payload(errors=["q1"]), report, notes="rerun this", results_path=results
+    )
+    assert row.endswith("| rerun this; errors: q1 |")

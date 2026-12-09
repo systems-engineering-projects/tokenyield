@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from tokenyield.harness import measure_question, run_suite
 from tokenyield.types import Chunk, GateResult, Generation, GoldQuestion, SkipQuestion
 
@@ -27,6 +29,8 @@ class FakePipeline:
     def generate(self, question: GoldQuestion, chunks: list[Chunk]) -> Generation:
         n = len(chunks)
         self.generated.append((question.id, n))
+        if question.meta.get("generate_error_at") == n:
+            raise question.meta["exc"]
         total = _TOKENS.get(n, n * 10)
         completion = 10 if total >= 10 else total
         return Generation(
@@ -45,6 +49,8 @@ class FakeGate:
         self.min_chunks = min_chunks
 
     def evaluate(self, question: GoldQuestion, generation: Generation, chunks: list[Chunk]) -> GateResult:
+        if question.meta.get("gate_error"):
+            raise RuntimeError(str(question.meta["gate_error"]))
         passed = len(chunks) >= self.min_chunks
         return GateResult(
             passed=passed,
@@ -154,3 +160,60 @@ def test_retrieve_error_is_recorded() -> None:
     assert report["n_questions"] == 2
     assert report["ether_tokens"] == 100
     assert report["n_answerable_measured"] == 1
+    assert report["errors"] == ["bad"]
+
+
+@pytest.mark.parametrize(
+    "meta",
+    [
+        pytest.param({"generate_error_at": 3, "exc": RuntimeError("boom")}, id="baseline-generate"),
+        pytest.param({"generate_error_at": 2, "exc": RuntimeError("boom")}, id="mid-ablation"),
+        pytest.param({"gate_error": "boom"}, id="gate"),
+        pytest.param(
+            {"category": "unanswerable", "generate_error_at": 3, "exc": RuntimeError("boom")},
+            id="unanswerable-generate",
+        ),
+        pytest.param({"category": "unanswerable", "gate_error": "boom"}, id="unanswerable-gate"),
+    ],
+)
+def test_generate_or_gate_error_does_not_stop_the_suite(meta: dict) -> None:
+    questions = [
+        _question("before", n_chunks=2),
+        _question("bad", n_chunks=3, **meta),
+        _question("after", n_chunks=2),
+    ]
+    report = run_suite(FakePipeline(), FakeGate(min_chunks=1), questions, pricing_model="gpt-4o-mini")
+
+    assert report["questions"][1]["error"] == "boom"
+    assert report["errors"] == ["bad"]
+    assert report["gate_failures"] == []
+    assert report["skipped"] == []
+    assert report["n_questions"] == 3
+    assert report["n_answerable_measured"] == 2
+    assert report["ether_tokens"] == 200
+
+
+def test_error_without_a_message_is_still_an_error() -> None:
+    question = _question("timeout", n_chunks=3, generate_error_at=3, exc=TimeoutError())
+    report = run_suite(FakePipeline(), FakeGate(min_chunks=1), [question])
+
+    assert report["questions"][0]["error"] == "TimeoutError"
+    assert report["errors"] == ["timeout"]
+    assert report["n_answerable_measured"] == 0
+
+
+def test_keyboard_interrupt_still_stops_the_suite() -> None:
+    question = _question("stop", n_chunks=3, generate_error_at=3, exc=KeyboardInterrupt())
+    with pytest.raises(KeyboardInterrupt):
+        run_suite(FakePipeline(), FakeGate(min_chunks=1), [question])
+
+
+def test_unanswerable_that_fails_the_gate_is_a_gate_failure() -> None:
+    question = _question("u1", category="unanswerable", n_chunks=3)
+    report = run_suite(FakePipeline(), FakeGate(min_chunks=99), [question])
+
+    assert report["gate_failures"] == ["u1"]
+    assert report["skipped"] == ["u1"]
+    assert report["ether_tokens"] == 0
+    assert report["baseline_tokens_answerable"] == 0
+    assert report["n_answerable_measured"] == 0
