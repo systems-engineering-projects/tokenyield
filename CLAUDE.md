@@ -10,6 +10,8 @@ Guidance for Claude Code working in this repo.
 ether_tokens = Σ max(0, baseline_tokens − min_tokens_at_quality)
 ```
 
+Token counts here are **prompt (context) tokens**, the part ablation removes. Output and reasoning tokens vary from call to call, so they're left out of `ether_tokens`. Costs (`*_cost_usd`) include every billed token: input, output and reasoning. Grok reports reasoning only in `total_tokens`, so output is priced as `max(completion, total − prompt)`.
+
 Today it only measures an external **Verbiage** (TrueAI) checkout, found through `VERBIAGE_ROOT`. A project-agnostic API is in progress.
 
 ## Layout

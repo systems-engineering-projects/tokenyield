@@ -59,3 +59,30 @@ def test_main_exit_code_and_summary(
 
 def test_main_returns_2_without_verbiage_root() -> None:
     assert measure.main(["--verbiage-root", ""]) == 2
+
+
+def test_main_prints_reasoning_tokens_on_the_all_llm_calls_line(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    usage = {
+        "n_calls": 4,
+        "prompt_tokens": 7381,
+        "completion_tokens": 647,
+        "reasoning_tokens": 899,
+        "total_tokens": 8927,
+        "estimated_cost_usd": 0.024038,
+        "calls": [],
+    }
+    report = summarize_suite([OK], usage)
+    monkeypatch.setattr(verbiage, "setup_verbiage", lambda root: None)
+    monkeypatch.setattr(verbiage, "run_suite", lambda **kwargs: report)
+
+    code = measure.main(
+        ["--verbiage-root", str(tmp_path), "--out", str(tmp_path / "r.json"), "--no-docs"]
+    )
+
+    assert code == 0
+    lines = dict(line.split(":", 1) for line in capsys.readouterr().out.splitlines() if ":" in line)
+    assert lines["all LLM calls"].strip() == "4 calls / 8927 tokens (899 reasoning) / $0.0240"

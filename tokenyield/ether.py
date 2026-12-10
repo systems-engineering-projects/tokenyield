@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Protocol, Sequence
 
-from tokenyield.usage import estimate_cost_usd
+from tokenyield.usage import billed_output_tokens, estimate_cost_usd
 
 
 FAST_MIN_FAITHFULNESS = 1.0
@@ -109,9 +109,26 @@ def cost_usd_for_usage(
     *,
     prompt_tokens: int,
     completion_tokens: int,
+    total_tokens: int | None = None,
 ) -> float:
-    """USD for one generation using the model price table."""
+    """USD for one generation using the model price table.
+
+    With ``total_tokens``, output is priced with ``billed_output_tokens`` so reasoning
+    tokens reported only in the total are billed. Without it, the price is as before.
+    """
+    if total_tokens is not None:
+        completion_tokens = billed_output_tokens(prompt_tokens, completion_tokens, total_tokens)
     return estimate_cost_usd(model, prompt_tokens, completion_tokens)
+
+
+def _step_cost_usd(model: str, step: Any) -> float:
+    total = getattr(step, "total_tokens", None)
+    return cost_usd_for_usage(
+        model,
+        prompt_tokens=int(step.prompt_tokens),
+        completion_tokens=int(step.completion_tokens),
+        total_tokens=None if total is None else int(total),
+    )
 
 
 def costs_from_ablation_steps(
@@ -120,26 +137,19 @@ def costs_from_ablation_steps(
 ) -> tuple[float, float | None, float]:
     """Baseline / min-at-quality / ether USD from ablation steps with prompt/completion.
 
-    Each step needs ``prompt_tokens``, ``completion_tokens``, and ``passed``.
+    Each step needs ``prompt_tokens``, ``completion_tokens``, and ``passed``; a step's
+    ``total_tokens``, when present, also prices reasoning tokens.
     Walks until the first failure (same rule as ``min_tokens_at_quality_from_ablation``).
     Returns ``(baseline_cost, min_cost_or_None, ether_cost)``.
     """
     if not steps:
         return 0.0, None, 0.0
     first = steps[0]
-    baseline_cost = cost_usd_for_usage(
-        model,
-        prompt_tokens=int(first.prompt_tokens),
-        completion_tokens=int(first.completion_tokens),
-    )
+    baseline_cost = _step_cost_usd(model, first)
     min_cost: float | None = None
     for step in steps:
         if step.passed:
-            min_cost = cost_usd_for_usage(
-                model,
-                prompt_tokens=int(step.prompt_tokens),
-                completion_tokens=int(step.completion_tokens),
-            )
+            min_cost = _step_cost_usd(model, step)
         else:
             break
     ether_cost = compute_ether_cost_usd(baseline_cost, min_cost)
