@@ -57,6 +57,8 @@ PYTHONPATH=/Users/rebeccaclarke/a_new_projects_folder/tokenyield_claude_version 
 | All LLM calls (calls / tokens / reasoning / $) | 108 / 254565 / 28569 / $0.6585 |
 | Notes | 42 questions, 28 answerable measured. Exit 1 because of the 2 gate failures. **harborline_lexical_rescue** (new in Verbiage `f292525`): faithfulness 1.0 with 1 chunk, but the gate scored the answer as a refusal. **sampletown_garage_ceiling**: faithfulness 1.0 with 3 chunks, but the context was not judged relevant (it also failed in campaign 1's trial 2). Largest ether per question: duneville_west_stucco 691, hail_tile_gulfview 652, sample_road_roof 643, no_storm_damage_groveport 643, floor_tiles_storm 634. 5 answerable questions have 0 ether. |
 
+**Adapter fix after this baseline:** `harborline_lexical_rescue` is a Verbiage retrieval probe (`expect_lexical_rescue: true`), not a user question, and Verbiage's own faithfulness eval excludes it. Its answer quoted Harborline correctly, then said the context had "no information about" the other probe terms, which `is_refusal` matches. tokenyield now skips these rows (`lexical_rescue_probe`). Expect the next full run to show 1 gate failure, 15 skipped, and answerable baseline tokens 1,701 lower, with `ether_tokens` unchanged (this row contributed 0). Compare trials against that run, not this baseline.
+
 ---
 
 ## B. Trials
