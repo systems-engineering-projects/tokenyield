@@ -14,3 +14,6 @@ runs/*.log
 .coverage
 htmlcov/
 .claude/expected-files/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md

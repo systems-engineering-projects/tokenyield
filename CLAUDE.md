@@ -117,7 +117,7 @@ For any new feature or behavior change, unless the user says to skip it:
 7. Paste its completed table into the plan unchanged. Show the user the approval card, then the table and findings under `### Details`.
 8. Fix what the user agrees to, then rerun the review. After 2 reruns, stop and show the user what is left. Only High and Medium findings need to be fixed before a PR.
 
-The agents are in `~/.claude/agents/`. They read this repo's test commands, review rules and "never run" list from `.claude/subagent-details.md`.
+The agents are in `.claude/agents/`, and `.claude/README.md` gives a tour of the setup. Two hooks back the workflow: `tests_only.py` limits the test-writer to test files, and the `require_tests.py` Stop hook won't let Claude finish when Python source changed but no test did (say `No test needed:` plus the reason to skip it). The agents read this repo's test commands, review rules and "never run" list from `.claude/subagent-details.md`.
 
 ## Approval card
 

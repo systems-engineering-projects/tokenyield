@@ -7,6 +7,10 @@
       "Read(./**/.env)",
       "Read(./**/.env.*)",
       "Read(./**/*.pem)"
+    ],
+    "allow": [
+      "Bash(.venv/bin/python -m pytest *)",
+      "Bash(python3 -m pytest *)"
     ]
   },
   "hooks": {
@@ -21,6 +25,16 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-scope.py\" --hook"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/require_tests.py\""
           }
         ]
       }
