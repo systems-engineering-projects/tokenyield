@@ -98,7 +98,7 @@ TokenYield’s adapter loads this file when `VERBIAGE_ROOT` points here. You do 
 
 ```bash
 cd ~/projects
-git clone https://github.com/rclarke009/tokenyield.git
+git clone https://github.com/systems-engineering-projects/tokenyield.git
 ```
 
 ### Step 5 — Install TokenYield into Verbiage’s venv
@@ -220,4 +220,4 @@ The eval corpus uses **fake** addresses (e.g. “100 Harbor Example Road, Sample
 
 Pre-alpha — these steps mirror my local dogfood setup; I haven’t recently run a full fresh-machine walkthrough, so gaps are possible.
 
-If something doesn’t match your environment (Docker, Python, paths), please [open an issue](https://github.com/rclarke009/tokenyield/issues) or send feedback. That’s especially helpful on a clean clone.
+If something doesn’t match your environment (Docker, Python, paths), please [open an issue](https://github.com/systems-engineering-projects/tokenyield/issues) or send feedback. That’s especially helpful on a clean clone.
