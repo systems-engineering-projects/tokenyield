@@ -103,9 +103,9 @@ Live runs spend real LLM money. Use `--limit 1` while debugging, and pass `--no-
 
 For any new feature or behavior change, unless the user says to skip it:
 
-1. Write a plan file and get the user's approval.
+1. Write a plan file and get the user's approval. The plan lists every file it will change under `## Files`, one path or glob per bullet (`*` stays in one folder, `**` crosses folders, a trailing `/` means a whole folder). After approval, run `python3 .claude/hooks/check-scope.py --from-plan <plan path>`.
 2. Run the `test-writer` agent with the plan's full path.
-3. Show the user its full Tests table in the chat, then stop. Write no feature code until they approve it.
+3. Show the user the approval card, then its full Tests table under `### Details`, then stop. Write no feature code until they approve it.
 4. Commit only the test files, on a feature branch. These tests are meant to fail, so use `git commit --no-verify` for this commit only. Don't push until step 5 passes.
 5. Write the code until the tests pass. Don't change the approved tests, and don't special-case their inputs to get a pass. Stop and ask the user if:
    - the same test still fails after 3 attempts to fix it,
@@ -114,10 +114,28 @@ For any new feature or behavior change, unless the user says to skip it:
 
    When you stop, show which tests pass and fail, what you tried, and what you think the cause is. Leave the code as it is.
 6. Run the `code-reviewer` agent with the plan's path and the test commit's hash.
-7. Paste its completed table into the plan unchanged, and show the user the table and findings in the chat.
+7. Paste its completed table into the plan unchanged. Show the user the approval card, then the table and findings under `### Details`.
 8. Fix what the user agrees to, then rerun the review. After 2 reruns, stop and show the user what is left. Only High and Medium findings need to be fixed before a PR.
 
 The agents are in `~/.claude/agents/`. They read this repo's test commands, review rules and "never run" list from `.claude/subagent-details.md`.
+
+## Approval card
+
+Every message that stops to wait for the user's OK starts with this card. Put the full tables and reports after it, under `### Details`.
+
+```
+<🤔|✅> Approving: <one sentence>
+Files:     <n> changed — ✅ match plan | ⚠️ extra: <paths>
+Tests:     <N pass, M fail> (expected: <…>) ✅ | ⚠️
+Surprises: none | <each thing that went differently from the plan>
+Cost/risk: $0, local only | pushes to GitHub | live run ~$<X>
+```
+
+- Copy the Files line from `python3 .claude/hooks/check-scope.py`. Don't write it by hand.
+- 🤔 marks a judgment call: approving a plan that has options, changing an approved test, a live measure run (it spends money), pushing, or opening a PR. ✅ marks a confirmation.
+- ⚠️ marks any line that differs from the plan.
+- Surprises lists every way the work left the plan, such as an approved test edited, an agent skipping its instructions, or extra files. Never write "none" if a line shows ⚠️.
+- A PreToolUse hook blocks `gh pr create` when files changed that aren't on the plan's list. If that happens, show the card with ⚠️ on the Files line. Add a file to the list only after the user approves it.
 
 ## Code Review Rules
 
