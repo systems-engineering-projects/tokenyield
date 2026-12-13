@@ -6,6 +6,7 @@ exit code: 2 blocks the edit, 0 lets it through.
 """
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -144,3 +145,106 @@ def test_test_writer_frontmatter_matches_all_edit_tools():
     frontmatter = agent.read_text().split("---")[1]
     assert 'matcher: "Edit|Write|MultiEdit|NotebookEdit"' in frontmatter
     assert "tests_only.py" in frontmatter
+
+
+@pytest.fixture(autouse=True)
+def _no_inherited_project_dir(monkeypatch):
+    """Keep the tests above independent of the session running pytest."""
+    monkeypatch.delenv("CLAUDE_PROJECT_DIR", raising=False)
+
+
+def run_in_project(path, project, via="env", tool="Edit") -> subprocess.CompletedProcess:
+    """Run the hook with the project folder given by env var or by the payload's cwd."""
+    payload = {"tool_name": tool, "tool_input": {"file_path": path}}
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDE_PROJECT_DIR"}
+    if via == "env":
+        env["CLAUDE_PROJECT_DIR"] = project
+    else:
+        payload["cwd"] = project
+    assert SCRIPT.exists(), f"hook script missing: {SCRIPT}"
+    return subprocess.run(
+        [sys.executable, str(SCRIPT)],
+        input=json.dumps(payload),
+        capture_output=True,
+        text=True,
+        timeout=10,
+        env=env,
+    )
+
+
+PROJECT_UNDER_TEST_DIR = "/home/me/test/proj"
+
+
+@pytest.mark.parametrize("via", ["env", "cwd"])
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/home/me/test/proj/tokenyield/ether.py",
+        "/home/me/test/proj/CLAUDE.md",
+        "tokenyield/ether.py",
+    ],
+)
+def test_test_folder_above_the_project_does_not_allow_source_edits(path, via):
+    result = run_in_project(path, PROJECT_UNDER_TEST_DIR, via)
+    assert result.returncode == 2
+    assert result.stderr.strip() != ""
+
+
+@pytest.mark.parametrize("via", ["env", "cwd"])
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/home/me/test/proj/tests/test_ether.py",
+        "/home/me/test/proj/tokenyield/test_ether.py",
+        "/home/me/test/proj/conftest.py",
+        "tests/test_ether.py",
+    ],
+)
+def test_test_paths_inside_the_project_are_allowed(path, via):
+    result = run_in_project(path, PROJECT_UNDER_TEST_DIR, via)
+    assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/other/tests/test_x.py",
+        "/home/me/test/proj-other/tests/test_x.py",
+    ],
+)
+def test_test_files_outside_the_project_are_blocked(path):
+    assert run_in_project(path, PROJECT_UNDER_TEST_DIR).returncode == 2
+
+
+def test_plan_file_outside_the_project_is_allowed():
+    result = run_in_project("/home/me/.claude/plans/my-plan.md", PROJECT_UNDER_TEST_DIR)
+    assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/home/me/plans/proj/CLAUDE.md",
+        "/home/me/test/proj/docs/plans/notes/readme.md",
+    ],
+)
+def test_markdown_merely_below_a_plans_folder_is_blocked(path):
+    assert run_in_project(path, PROJECT_UNDER_TEST_DIR).returncode == 2
+
+
+def test_env_project_dir_wins_over_payload_cwd():
+    payload = {
+        "tool_name": "Edit",
+        "tool_input": {"file_path": "/home/me/test/proj/tokenyield/ether.py"},
+        "cwd": "/home/me/test/proj/tests",
+    }
+    env = dict(os.environ, CLAUDE_PROJECT_DIR=PROJECT_UNDER_TEST_DIR)
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT)],
+        input=json.dumps(payload),
+        capture_output=True,
+        text=True,
+        timeout=10,
+        env=env,
+    )
+    assert result.returncode == 2
