@@ -164,6 +164,8 @@ report:                    <path>
 docs:                      <path to docs/results.md>
 ```
 
+A question is skipped, with no LLM call, when Verbiage routes it to the nearby-storm path (`nearby_storm_no_llm`) or when its gold row is a retrieval probe marked `expect_lexical_rescue` (`lexical_rescue_probe`), which Verbiage's own faithfulness eval does not grade.
+
 Costs use the price table in `tokenyield/usage.py` for `pricing_model`, the model Verbiage calls: Grok when `XAI_API_KEY` is set, otherwise OpenAI. A model with no price stops the run before anything is spent. Tokens are counted from each chat response's `usage`. Output is priced as `max(completion, total − prompt)`, so Grok's reasoning tokens, which appear only in `total_tokens`, are billed at the output rate without double-counting OpenAI's; `reasoning_tokens` is recorded when the provider reports it. If an answer comes back without usage (for example a fallback to a local model), that question is recorded as an error. `ether_cost_usd` is baseline answerable spend minus min-at-quality spend. `all LLM calls` still includes ablation + probe calls for the measure run itself.
 
 | Exit code | Meaning |

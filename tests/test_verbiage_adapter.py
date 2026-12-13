@@ -582,6 +582,53 @@ def test_nearby_storm_question_is_skipped_without_llm_call(env: Env, tmp_path: P
     assert _q(report, "s1")["skip_reason"] == "nearby_storm_no_llm"
 
 
+def test_gold_question_keeps_lexical_rescue_flag_in_meta() -> None:
+    raw = {"id": "p1", "question": "A or B", "expect_lexical_rescue": True}
+
+    assert verbiage._gold_question(raw).meta["expect_lexical_rescue"] is True
+
+
+@pytest.mark.parametrize("extra", [{}, {"expect_lexical_rescue": False}])
+def test_gold_question_leaves_flag_out_when_absent_or_false(extra: dict) -> None:
+    raw = {"id": "p1", "question": "A or B", **extra}
+
+    assert "expect_lexical_rescue" not in verbiage._gold_question(raw).meta
+
+
+def test_lexical_rescue_probe_is_skipped_before_retrieval_or_llm(env: Env, tmp_path: Path) -> None:
+    env.gold = [
+        {
+            "id": "probe",
+            "question": "Harborline or crypto",
+            "category": "answerable",
+            "expect_lexical_rescue": True,
+        }
+    ]
+
+    report = _run(env, tmp_path)
+
+    assert report["errors"] == []
+    assert _q(report, "probe")["skip_reason"] == "lexical_rescue_probe"
+    assert env.chat_posts == []
+    assert env.embed_posts == []
+    assert env.retrieve_calls == []
+
+
+def test_unflagged_question_still_runs_next_to_a_lexical_rescue_probe(env: Env, tmp_path: Path) -> None:
+    env.gold = [
+        {"id": "probe", "question": "A or B", "category": "answerable", "expect_lexical_rescue": True},
+        {"id": "q1", "question": "What is X?", "category": "answerable"},
+    ]
+
+    report = _run(env, tmp_path)
+
+    assert report["errors"] == []
+    assert _q(report, "probe")["skip_reason"] == "lexical_rescue_probe"
+    assert _q(report, "q1")["skipped"] is False
+    assert _q(report, "q1")["n_chunks_baseline"] == 2
+    assert len(env.chat_posts) >= 1
+
+
 # ---------------------------------------------------------------------------
 # C. Right model and price; stop before spending
 # ---------------------------------------------------------------------------

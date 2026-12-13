@@ -256,6 +256,9 @@ def _gold_question(raw: dict) -> GoldQuestion:
     meta: dict[str, Any] = {"query_mode": raw.get("query_mode", "auto")}
     if raw.get("claim_context") is not None:
         meta["claim_context"] = raw["claim_context"]
+    if raw.get("expect_lexical_rescue"):
+        # Verbiage marks retrieval probes this way; its faithfulness eval skips them.
+        meta["expect_lexical_rescue"] = True
     must = raw.get("must_mention") or ()
     return GoldQuestion(
         id=raw["id"],
@@ -282,6 +285,11 @@ class VerbiagePipeline:
         return asyncio.run(self._generate(question, chunks))
 
     async def _retrieve(self, question: GoldQuestion) -> list[Chunk]:
+        if question.meta.get("expect_lexical_rescue"):
+            # A retrieval probe, not a user question: Verbiage does not grade its
+            # answer, so skip it before any retrieval or LLM spend.
+            raise SkipQuestion("lexical_rescue_probe")
+
         from app.ask_router import resolve_ask_route, retrieve_nearby_storm_chunks
         from app.corrective import is_soft_refuse, rewrite_query_for_retry
         from app.main import _ask_prompt_from_chunks, _retrieve_for_ask
