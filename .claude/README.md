@@ -30,7 +30,7 @@ Every pause for approval opens with a five-line "approval card" (see `CLAUDE.md`
 | `hooks/guard_bash.py` | `PreToolUse` on Bash: blocks commands that touch secret files, recursive deletes, `git clean -f` and force-pushes. | Enforced |
 | `hooks/check-scope.py` | Fills the approval card's `Files:` line. As a `PreToolUse` hook, it blocks `gh pr create` when the branch touches files the plan didn't list. | Enforced |
 | `hooks/require_tests.py` | `Stop` hook: Claude can't finish while Python source changed and no test did. The only way out is a visible `No test needed: <reason>`. | Enforced |
-| `hooks/tests_only.py` | Runs only inside the test-writer (registered in its frontmatter): blocks Edit, Write, MultiEdit and NotebookEdit outside test files and the plan, including `..` escapes. | Enforced |
+| `hooks/tests_only.py` | Runs only inside the test-writer (registered in its frontmatter): blocks Edit, Write, MultiEdit and NotebookEdit outside the project's test files and the plan. Paths are judged relative to the project folder, and `..` escapes are blocked. | Enforced |
 | `expected-files/` | Per-branch file lists from plans. Gitignored. | — |
 
 Every hook has unit tests in `../tests/` (`test_guard_bash.py`, `test_check_scope.py`, `test_require_tests_hook.py`, `test_tests_only_hook.py`), and those tests run in CI.
