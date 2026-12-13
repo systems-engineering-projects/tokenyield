@@ -25,8 +25,8 @@ Pre-alpha. The **measurement harness works** for dogfooding against TrueAI / Ver
 
 TokenYield does not run standalone yet — it measures a **Verbiage** checkout (RAG app + gold eval suite). Start here:
 
-1. **[docs/verbiage-prerequisites.md](docs/verbiage-prerequisites.md)** — clone Verbiage, Docker eval DB, `VERBIAGE_ROOT`, first smoke measure
-2. **[docs/measure-runbook.md](docs/measure-runbook.md)** — baseline, one-change trials, drive ether toward zero
+1. **[docs/verbiage-prerequisites.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/docs/verbiage-prerequisites.md)** — clone Verbiage, Docker eval DB, `VERBIAGE_ROOT`, first smoke measure
+2. **[docs/measure-runbook.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/docs/measure-runbook.md)** — baseline, one-change trials, drive ether toward zero
 
 **Smoke measure** (after prerequisites):
 
@@ -41,10 +41,10 @@ cd "$VERBIAGE_ROOT" && make eval-up
 
 | Doc | Purpose |
 |-----|---------|
-| [verbiage-prerequisites.md](docs/verbiage-prerequisites.md) | Where to get Verbiage and how to wire it up |
-| [measure-runbook.md](docs/measure-runbook.md) | Full measure loop and CLI reference |
-| [results.md](docs/results.md) | Auto-written run log |
-| [experiment-log.md](docs/experiment-log.md) | Blank campaign worksheets |
+| [verbiage-prerequisites.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/docs/verbiage-prerequisites.md) | Where to get Verbiage and how to wire it up |
+| [measure-runbook.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/docs/measure-runbook.md) | Full measure loop and CLI reference |
+| [results.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/docs/results.md) | Auto-written run log |
+| [experiment-log.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/docs/experiment-log.md) | Blank campaign worksheets |
 
 Fresh-machine feedback welcome — setup docs mirror local testing; [open an issue](https://github.com/systems-engineering-projects/tokenyield/issues) if a step fails on a clean clone.
 ## What it looks for (v1 targets)
