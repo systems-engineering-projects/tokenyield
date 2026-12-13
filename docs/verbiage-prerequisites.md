@@ -61,9 +61,11 @@ projects/
 
 ```bash
 cd ~/projects   # or wherever you keep code
-git clone https://github.com/rclarke009/verbiage.git
+git clone https://github.com/systems-engineering-projects/rag-document-analysis-backend.git verbiage
 cd verbiage
 ```
+
+[rag-document-analysis-backend](https://github.com/systems-engineering-projects/rag-document-analysis-backend) is the public version of Verbiage (TrueAI). Cloning it into a folder named `verbiage` keeps the paths on this page, and `VERBIAGE_ROOT`, the same.
 
 **What you get:** a FastAPI RAG app plus a frozen **faithfulness eval suite** (gold questions, synthetic storm-report corpus, NLI judge).
 

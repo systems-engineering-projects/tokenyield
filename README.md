@@ -25,7 +25,7 @@ Pre-alpha. The **measurement harness works** for dogfooding against TrueAI / Ver
 
 TokenYield does not run standalone yet — it measures a **Verbiage** checkout (RAG app + gold eval suite). Start here:
 
-1. **[docs/verbiage-prerequisites.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/docs/verbiage-prerequisites.md)** — clone Verbiage, Docker eval DB, `VERBIAGE_ROOT`, first smoke measure
+1. **[docs/verbiage-prerequisites.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/docs/verbiage-prerequisites.md)** — clone Verbiage ([rag-document-analysis-backend](https://github.com/systems-engineering-projects/rag-document-analysis-backend)), Docker eval DB, `VERBIAGE_ROOT`, first smoke measure
 2. **[docs/measure-runbook.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/docs/measure-runbook.md)** — baseline, one-change trials, drive ether toward zero
 
 **Smoke measure** (after prerequisites):
