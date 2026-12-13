@@ -108,3 +108,39 @@ def test_missing_or_empty_file_path_is_allowed(payload):
 @pytest.mark.parametrize("stdin", ["not json", "", "{"])
 def test_bad_json_is_allowed(stdin):
     assert run_raw(stdin).returncode == 0
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "tests/../tokenyield/ether.py",
+        "/repo/tests/../tokenyield/ether.py",
+        "plans/../CLAUDE.md",
+        "/Users/x/.claude/plans/../../repo/CLAUDE.md",
+        "../tests/test_outside_project.py",
+    ],
+)
+def test_dotdot_paths_cannot_escape_the_allow_list(path):
+    result = run_path(path, "Edit")
+    assert result.returncode == 2
+    assert result.stderr.strip() != ""
+
+
+@pytest.mark.parametrize("tool", ["MultiEdit", "NotebookEdit"])
+def test_other_edit_tools_are_checked(tool):
+    assert run_path("/repo/tokenyield/ether.py", tool).returncode == 2
+    assert run_path("/repo/tests/test_ether.py", tool).returncode == 0
+
+
+def test_notebook_path_is_checked():
+    payload = {"tool_name": "NotebookEdit", "tool_input": {"notebook_path": "/repo/analysis.ipynb"}}
+    assert run_raw(json.dumps(payload)).returncode == 2
+    payload["tool_input"]["notebook_path"] = "/repo/tests/scratch.ipynb"
+    assert run_raw(json.dumps(payload)).returncode == 0
+
+
+def test_test_writer_frontmatter_matches_all_edit_tools():
+    agent = Path(__file__).resolve().parent.parent / ".claude" / "agents" / "test-writer.md"
+    frontmatter = agent.read_text().split("---")[1]
+    assert 'matcher: "Edit|Write|MultiEdit|NotebookEdit"' in frontmatter
+    assert "tests_only.py" in frontmatter

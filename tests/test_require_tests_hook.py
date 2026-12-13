@@ -147,3 +147,29 @@ def test_block_reason_mentions_escape_hatch(repo):
     write(repo, "tokenyield/app.py")
     result = run_hook(repo)
     assert "No test needed:" in json.loads(result.stdout)["reason"]
+
+
+def test_deleting_source_without_test_is_allowed(repo):
+    write(repo, "tokenyield/old.py")
+    sh(repo, "git", "switch", "-q", "main")
+    commit(repo, "add old module on main")
+    sh(repo, "git", "switch", "-q", "-c", "feature/delete")
+    (repo / "tokenyield" / "old.py").unlink()
+    assert_allowed(run_hook(repo))
+
+
+def test_cwd_in_subdirectory_still_filters_ignored_dirs(repo):
+    write(repo, "docs/conf.py")  # untracked, under an ignored folder
+    (repo / "tokenyield").mkdir()
+    assert_allowed(run_hook(repo / "tokenyield"))
+
+
+def test_cwd_in_subdirectory_still_sees_untracked_tests(repo):
+    write(repo, "tokenyield/app.py")
+    write(repo, "tests/test_app.py")
+    assert_allowed(run_hook(repo / "tokenyield"))
+
+
+def test_cwd_in_subdirectory_blocks_and_names_repo_relative_path(repo):
+    write(repo, "tokenyield/app.py")
+    assert_blocked(run_hook(repo / "tokenyield"), "tokenyield/app.py")
