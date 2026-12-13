@@ -24,13 +24,13 @@ Every pause for approval opens with a five-line "approval card" (see `CLAUDE.md`
 |---|---|---|
 | `../CLAUDE.md` | Project facts loaded into every turn: commands, layout, conventions, workflow. Kept under 200 lines. | Advisory |
 | `subagent-details.md` | Test conventions, review rules and the "never run" list. Only the subagents read it, so it costs nothing on ordinary turns. | Advisory |
-| `agents/test-writer.md` | Writes failing tests from an approved plan. | Tool list enforced |
+| `agents/test-writer.md` | Writes failing tests from an approved plan. Its file edits are limited by `hooks/tests_only.py`, but it keeps Bash to run tests. | Partly enforced (see Known limits) |
 | `agents/code-reviewer.md` | Reviews the diff and reports findings. Its tools have no Edit or Write. | Tool list enforced |
 | `settings.json` | Deny rules for secret files, a narrow allow rule for pytest, and hook registration. | Enforced |
 | `hooks/guard_bash.py` | `PreToolUse` on Bash: blocks commands that touch secret files, recursive deletes, `git clean -f` and force-pushes. | Enforced |
 | `hooks/check-scope.py` | Fills the approval card's `Files:` line. As a `PreToolUse` hook, it blocks `gh pr create` when the branch touches files the plan didn't list. | Enforced |
 | `hooks/require_tests.py` | `Stop` hook: Claude can't finish while Python source changed and no test did. The only way out is a visible `No test needed: <reason>`. | Enforced |
-| `hooks/tests_only.py` | Runs only inside the test-writer (registered in its frontmatter): blocks Edit/Write outside test files and the plan. | Enforced |
+| `hooks/tests_only.py` | Runs only inside the test-writer (registered in its frontmatter): blocks Edit, Write, MultiEdit and NotebookEdit outside test files and the plan, including `..` escapes. | Enforced |
 | `expected-files/` | Per-branch file lists from plans. Gitignored. | — |
 
 Every hook has unit tests in `../tests/` (`test_guard_bash.py`, `test_check_scope.py`, `test_require_tests_hook.py`, `test_tests_only_hook.py`), and those tests run in CI.
@@ -40,6 +40,6 @@ Every hook has unit tests in `../tests/` (`test_guard_bash.py`, `test_check_scop
 - **Hooks for rules, prose for guidance.** A sentence in `CLAUDE.md` is a request. A hook that exits 2 is a rule, and a hook's deny holds in every permission mode. So each rule that matters has a hook behind it.
 - **A hook can't start a subagent.** So the test-first workflow uses three layers: the instruction in `CLAUDE.md` (advisory), the approval card stops (where a person checks), and the `require_tests` Stop hook (the enforced backstop).
 - **Hooks fail open on bad input.** Malformed JSON, no git repo, or no main branch lets the action through, so a broken hook never stops normal work. Each one blocks only on the condition it was written for.
-- **Known limits.** `tests_only.py` checks Edit/Write, not files written through Bash. `require_tests.py` checks that *a* test changed, not that it's a good test. The test-writer's plan table and the code-reviewer cover that.
+- **Known limits.** `tests_only.py` checks the file-edit tools, not files written through Bash. `require_tests.py` checks that *a* test changed, not that it's a good test. The test-writer's plan table and the code-reviewer cover that.
 - **Project agents override personal ones.** Because these agents are committed, anyone who clones the repo gets the same workflow, and these copies win over same-named agents in `~/.claude/agents/`.
 - **Live runs cost money.** The "never run" list in `subagent-details.md` keeps the subagents away from `tokenyield.measure`, which calls a paid LLM API. CI never runs it either.

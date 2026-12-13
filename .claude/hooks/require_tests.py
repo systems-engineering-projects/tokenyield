@@ -2,8 +2,9 @@
 """Stop hook: don't let Claude finish when Python source changed but no test did.
 
 Compares the branch with where it left main (committed, staged, unstaged and
-untracked files). If a non-test .py file changed and no test .py file changed,
-it prints {"decision": "block", "reason": ...} so Claude keeps working.
+untracked files, from the repo root; deleted files don't count). If a non-test
+.py file changed and no test .py file changed, it prints
+{"decision": "block", "reason": ...} so Claude keeps working.
 
 Escapes: `stop_hook_active` (Claude was already sent back once), and a final
 message containing "No test needed:" with a reason. Outside a git repo, or with
@@ -41,17 +42,19 @@ def is_test(path: str) -> bool:
 
 
 def changed_files(cwd: str) -> set[str] | None:
-    if git(cwd, "rev-parse", "--is-inside-work-tree") != "true":
+    """Repo-relative paths added or modified on this branch (deletions don't count)."""
+    root = git(cwd, "rev-parse", "--show-toplevel")
+    if not root:
         return None
     base = None
     for branch in BASE_BRANCHES:
-        if git(cwd, "rev-parse", "--verify", "--quiet", branch):
-            base = git(cwd, "merge-base", branch, "HEAD")
+        if git(root, "rev-parse", "--verify", "--quiet", branch):
+            base = git(root, "merge-base", branch, "HEAD")
             break
     if not base:
         return None
-    names = set((git(cwd, "diff", "--name-only", base) or "").splitlines())
-    names |= set((git(cwd, "ls-files", "--others", "--exclude-standard") or "").splitlines())
+    names = set((git(root, "diff", "--name-only", "--diff-filter=d", base) or "").splitlines())
+    names |= set((git(root, "ls-files", "--others", "--exclude-standard") or "").splitlines())
     return {n for n in names if n}
 
 
