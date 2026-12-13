@@ -13,4 +13,4 @@ runs/*.log
 .pytest_cache/
 .coverage
 htmlcov/
-
+.claude/expected-files/
