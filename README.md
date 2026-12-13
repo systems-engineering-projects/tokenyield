@@ -46,7 +46,7 @@ cd "$VERBIAGE_ROOT" && make eval-up
 | [results.md](docs/results.md) | Auto-written run log |
 | [experiment-log.md](docs/experiment-log.md) | Blank campaign worksheets |
 
-Fresh-machine feedback welcome — setup docs mirror local testing; [open an issue](https://github.com/rclarke009/tokenyield/issues) if a step fails on a clean clone.
+Fresh-machine feedback welcome — setup docs mirror local testing; [open an issue](https://github.com/systems-engineering-projects/tokenyield/issues) if a step fails on a clean clone.
 ## What it looks for (v1 targets)
 
 - **Duplicate / near-duplicate calls** a cache would eliminate
