@@ -54,6 +54,10 @@ Fresh-machine feedback welcome — setup docs mirror local testing; [open an iss
 - **Over-retrieval loops** — agents calling the retriever more than needed
 - **Model over-provisioning** — calls a cheaper model could have handled at equal quality
 
+## How it's built with Claude Code
+
+This repo is developed test-first with Claude Code: plan, failing tests from a test-writer subagent, implementation, then a read-only code-reviewer subagent, with hooks enforcing the rules that matter. See [.claude/README.md](https://github.com/systems-engineering-projects/tokenyield/blob/main/.claude/README.md) for the tour.
+
 ## License
 
 MIT

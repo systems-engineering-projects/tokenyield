@@ -7,6 +7,8 @@ __pycache__/
 .venv/
 venv/
 .env
+.env.*
+!.env.example
 *.pem
 .DS_Store
 runs/*.log
@@ -14,3 +16,6 @@ runs/*.log
 .coverage
 htmlcov/
 .claude/expected-files/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
