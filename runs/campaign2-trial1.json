@@ -1,0 +1,2228 @@
+{
+  "created_at": "2026-12-13T17:16:35.461905+00:00",
+  "verbiage_root": "/Users/rebeccaclarke/a_new_projects_folder/verbiage",
+  "limit": null,
+  "question_ids": null,
+  "ether_tokens": 3543,
+  "ether_cost_usd": 0.01184,
+  "baseline_tokens_answerable": 50516,
+  "baseline_cost_usd_answerable": 0.156538,
+  "min_tokens_at_quality_sum": 45140,
+  "min_cost_at_quality_sum_usd": 0.139654,
+  "pricing_model": "grok-4.7",
+  "n_questions": 42,
+  "n_answerable_measured": 27,
+  "gate_failures": [
+    "maple_lakeside_shingles"
+  ],
+  "errors": [],
+  "skipped": [
+    "harborline_lexical_rescue",
+    "wyoming_hail",
+    "earthquake_foundation",
+    "nearby_ian_sampletown",
+    "nearby_ian_willow",
+    "wildfire_california_ash",
+    "tornado_oklahoma",
+    "solar_panel_hail",
+    "asbestos_survey",
+    "snow_load_alaska",
+    "flood_payout_amount",
+    "lightning_electronics",
+    "termite_damage",
+    "window_brand_barrel_tile",
+    "floor_tile_brand_to_buy"
+  ],
+  "usage": {
+    "n_calls": 77,
+    "prompt_tokens": 142196,
+    "completion_tokens": 6730,
+    "reasoning_tokens": 18168,
+    "total_tokens": 167094,
+    "estimated_cost_usd": 0.43378,
+    "calls": [
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2056,
+        "completion_tokens": 183,
+        "total_tokens": 2439,
+        "estimated_cost_usd": 0.00641,
+        "label": "",
+        "reasoning_tokens": 200
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2056,
+        "completion_tokens": 192,
+        "total_tokens": 2474,
+        "estimated_cost_usd": 0.00662,
+        "label": "",
+        "reasoning_tokens": 226
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1724,
+        "completion_tokens": 154,
+        "total_tokens": 2037,
+        "estimated_cost_usd": 0.005326,
+        "label": "",
+        "reasoning_tokens": 159
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1545,
+        "completion_tokens": 75,
+        "total_tokens": 1873,
+        "estimated_cost_usd": 0.005058,
+        "label": "",
+        "reasoning_tokens": 253
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1846,
+        "completion_tokens": 86,
+        "total_tokens": 2122,
+        "estimated_cost_usd": 0.005348,
+        "label": "",
+        "reasoning_tokens": 190
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1846,
+        "completion_tokens": 86,
+        "total_tokens": 2122,
+        "estimated_cost_usd": 0.005348,
+        "label": "",
+        "reasoning_tokens": 190
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1672,
+        "completion_tokens": 51,
+        "total_tokens": 1808,
+        "estimated_cost_usd": 0.00416,
+        "label": "",
+        "reasoning_tokens": 85
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2314,
+        "completion_tokens": 172,
+        "total_tokens": 2896,
+        "estimated_cost_usd": 0.00812,
+        "label": "",
+        "reasoning_tokens": 410
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2314,
+        "completion_tokens": 178,
+        "total_tokens": 2898,
+        "estimated_cost_usd": 0.008132,
+        "label": "",
+        "reasoning_tokens": 406
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2012,
+        "completion_tokens": 196,
+        "total_tokens": 2532,
+        "estimated_cost_usd": 0.007144,
+        "label": "",
+        "reasoning_tokens": 324
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1680,
+        "completion_tokens": 105,
+        "total_tokens": 2080,
+        "estimated_cost_usd": 0.00576,
+        "label": "",
+        "reasoning_tokens": 295
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1629,
+        "completion_tokens": 84,
+        "total_tokens": 1876,
+        "estimated_cost_usd": 0.00474,
+        "label": "",
+        "reasoning_tokens": 163
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1629,
+        "completion_tokens": 131,
+        "total_tokens": 1889,
+        "estimated_cost_usd": 0.004818,
+        "label": "",
+        "reasoning_tokens": 129
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1709,
+        "completion_tokens": 108,
+        "total_tokens": 2009,
+        "estimated_cost_usd": 0.005218,
+        "label": "",
+        "reasoning_tokens": 192
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1709,
+        "completion_tokens": 96,
+        "total_tokens": 2024,
+        "estimated_cost_usd": 0.005308,
+        "label": "",
+        "reasoning_tokens": 219
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1708,
+        "completion_tokens": 27,
+        "total_tokens": 2070,
+        "estimated_cost_usd": 0.005588,
+        "label": "",
+        "reasoning_tokens": 335
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1708,
+        "completion_tokens": 27,
+        "total_tokens": 1976,
+        "estimated_cost_usd": 0.005024,
+        "label": "",
+        "reasoning_tokens": 241
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2046,
+        "completion_tokens": 201,
+        "total_tokens": 2906,
+        "estimated_cost_usd": 0.009252,
+        "label": "",
+        "reasoning_tokens": 659
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2046,
+        "completion_tokens": 165,
+        "total_tokens": 2768,
+        "estimated_cost_usd": 0.008424,
+        "label": "",
+        "reasoning_tokens": 557
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1705,
+        "completion_tokens": 36,
+        "total_tokens": 1983,
+        "estimated_cost_usd": 0.005078,
+        "label": "",
+        "reasoning_tokens": 242
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2051,
+        "completion_tokens": 144,
+        "total_tokens": 2596,
+        "estimated_cost_usd": 0.007372,
+        "label": "",
+        "reasoning_tokens": 401
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2051,
+        "completion_tokens": 158,
+        "total_tokens": 2628,
+        "estimated_cost_usd": 0.007564,
+        "label": "",
+        "reasoning_tokens": 419
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1710,
+        "completion_tokens": 55,
+        "total_tokens": 1994,
+        "estimated_cost_usd": 0.005124,
+        "label": "",
+        "reasoning_tokens": 229
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2044,
+        "completion_tokens": 133,
+        "total_tokens": 2721,
+        "estimated_cost_usd": 0.00815,
+        "label": "",
+        "reasoning_tokens": 544
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2044,
+        "completion_tokens": 133,
+        "total_tokens": 2721,
+        "estimated_cost_usd": 0.00815,
+        "label": "",
+        "reasoning_tokens": 544
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1703,
+        "completion_tokens": 51,
+        "total_tokens": 2114,
+        "estimated_cost_usd": 0.005872,
+        "label": "",
+        "reasoning_tokens": 360
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1708,
+        "completion_tokens": 97,
+        "total_tokens": 1975,
+        "estimated_cost_usd": 0.005018,
+        "label": "",
+        "reasoning_tokens": 170
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1708,
+        "completion_tokens": 97,
+        "total_tokens": 1975,
+        "estimated_cost_usd": 0.005018,
+        "label": "",
+        "reasoning_tokens": 170
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1718,
+        "completion_tokens": 82,
+        "total_tokens": 2139,
+        "estimated_cost_usd": 0.005962,
+        "label": "",
+        "reasoning_tokens": 339
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1718,
+        "completion_tokens": 87,
+        "total_tokens": 1929,
+        "estimated_cost_usd": 0.004702,
+        "label": "",
+        "reasoning_tokens": 124
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2010,
+        "completion_tokens": 7,
+        "total_tokens": 2200,
+        "estimated_cost_usd": 0.00516,
+        "label": "",
+        "reasoning_tokens": 183
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1833,
+        "completion_tokens": 72,
+        "total_tokens": 2003,
+        "estimated_cost_usd": 0.004686,
+        "label": "",
+        "reasoning_tokens": 98
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1833,
+        "completion_tokens": 70,
+        "total_tokens": 2250,
+        "estimated_cost_usd": 0.006168,
+        "label": "",
+        "reasoning_tokens": 347
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1846,
+        "completion_tokens": 62,
+        "total_tokens": 2064,
+        "estimated_cost_usd": 0.005,
+        "label": "",
+        "reasoning_tokens": 156
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1846,
+        "completion_tokens": 78,
+        "total_tokens": 2069,
+        "estimated_cost_usd": 0.00503,
+        "label": "",
+        "reasoning_tokens": 145
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1667,
+        "completion_tokens": 34,
+        "total_tokens": 1996,
+        "estimated_cost_usd": 0.005308,
+        "label": "",
+        "reasoning_tokens": 295
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1855,
+        "completion_tokens": 57,
+        "total_tokens": 2027,
+        "estimated_cost_usd": 0.004742,
+        "label": "",
+        "reasoning_tokens": 115
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1855,
+        "completion_tokens": 57,
+        "total_tokens": 2035,
+        "estimated_cost_usd": 0.00479,
+        "label": "",
+        "reasoning_tokens": 123
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1670,
+        "completion_tokens": 57,
+        "total_tokens": 1859,
+        "estimated_cost_usd": 0.004474,
+        "label": "",
+        "reasoning_tokens": 132
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1629,
+        "completion_tokens": 131,
+        "total_tokens": 1912,
+        "estimated_cost_usd": 0.004956,
+        "label": "",
+        "reasoning_tokens": 152
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1629,
+        "completion_tokens": 86,
+        "total_tokens": 2188,
+        "estimated_cost_usd": 0.006612,
+        "label": "",
+        "reasoning_tokens": 473
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1681,
+        "completion_tokens": 57,
+        "total_tokens": 1831,
+        "estimated_cost_usd": 0.004262,
+        "label": "",
+        "reasoning_tokens": 93
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1681,
+        "completion_tokens": 42,
+        "total_tokens": 2023,
+        "estimated_cost_usd": 0.005414,
+        "label": "",
+        "reasoning_tokens": 300
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1698,
+        "completion_tokens": 30,
+        "total_tokens": 2031,
+        "estimated_cost_usd": 0.005394,
+        "label": "",
+        "reasoning_tokens": 303
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1698,
+        "completion_tokens": 46,
+        "total_tokens": 1865,
+        "estimated_cost_usd": 0.004398,
+        "label": "",
+        "reasoning_tokens": 121
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1864,
+        "completion_tokens": 39,
+        "total_tokens": 2021,
+        "estimated_cost_usd": 0.00467,
+        "label": "",
+        "reasoning_tokens": 118
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1864,
+        "completion_tokens": 39,
+        "total_tokens": 2016,
+        "estimated_cost_usd": 0.00464,
+        "label": "",
+        "reasoning_tokens": 113
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1678,
+        "completion_tokens": 39,
+        "total_tokens": 1896,
+        "estimated_cost_usd": 0.004664,
+        "label": "",
+        "reasoning_tokens": 179
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1866,
+        "completion_tokens": 70,
+        "total_tokens": 2049,
+        "estimated_cost_usd": 0.00483,
+        "label": "",
+        "reasoning_tokens": 113
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1866,
+        "completion_tokens": 70,
+        "total_tokens": 2049,
+        "estimated_cost_usd": 0.00483,
+        "label": "",
+        "reasoning_tokens": 113
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1680,
+        "completion_tokens": 41,
+        "total_tokens": 2062,
+        "estimated_cost_usd": 0.005652,
+        "label": "",
+        "reasoning_tokens": 341
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1706,
+        "completion_tokens": 91,
+        "total_tokens": 1866,
+        "estimated_cost_usd": 0.004372,
+        "label": "",
+        "reasoning_tokens": 69
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1706,
+        "completion_tokens": 91,
+        "total_tokens": 1866,
+        "estimated_cost_usd": 0.004372,
+        "label": "",
+        "reasoning_tokens": 69
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1706,
+        "completion_tokens": 91,
+        "total_tokens": 1915,
+        "estimated_cost_usd": 0.004666,
+        "label": "",
+        "reasoning_tokens": 118
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1706,
+        "completion_tokens": 91,
+        "total_tokens": 1915,
+        "estimated_cost_usd": 0.004666,
+        "label": "",
+        "reasoning_tokens": 118
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1716,
+        "completion_tokens": 114,
+        "total_tokens": 1931,
+        "estimated_cost_usd": 0.004722,
+        "label": "",
+        "reasoning_tokens": 101
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1716,
+        "completion_tokens": 114,
+        "total_tokens": 1930,
+        "estimated_cost_usd": 0.004716,
+        "label": "",
+        "reasoning_tokens": 100
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1847,
+        "completion_tokens": 75,
+        "total_tokens": 2334,
+        "estimated_cost_usd": 0.006616,
+        "label": "",
+        "reasoning_tokens": 412
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1847,
+        "completion_tokens": 92,
+        "total_tokens": 2098,
+        "estimated_cost_usd": 0.0052,
+        "label": "",
+        "reasoning_tokens": 159
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1539,
+        "completion_tokens": 49,
+        "total_tokens": 1730,
+        "estimated_cost_usd": 0.004224,
+        "label": "",
+        "reasoning_tokens": 142
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1847,
+        "completion_tokens": 48,
+        "total_tokens": 2016,
+        "estimated_cost_usd": 0.004708,
+        "label": "",
+        "reasoning_tokens": 121
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1847,
+        "completion_tokens": 48,
+        "total_tokens": 2013,
+        "estimated_cost_usd": 0.00469,
+        "label": "",
+        "reasoning_tokens": 118
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1673,
+        "completion_tokens": 49,
+        "total_tokens": 1807,
+        "estimated_cost_usd": 0.00415,
+        "label": "",
+        "reasoning_tokens": 85
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2205,
+        "completion_tokens": 109,
+        "total_tokens": 2556,
+        "estimated_cost_usd": 0.006516,
+        "label": "",
+        "reasoning_tokens": 242
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2205,
+        "completion_tokens": 176,
+        "total_tokens": 2693,
+        "estimated_cost_usd": 0.007338,
+        "label": "",
+        "reasoning_tokens": 312
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1899,
+        "completion_tokens": 109,
+        "total_tokens": 2159,
+        "estimated_cost_usd": 0.005358,
+        "label": "",
+        "reasoning_tokens": 151
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1633,
+        "completion_tokens": 87,
+        "total_tokens": 1912,
+        "estimated_cost_usd": 0.00494,
+        "label": "",
+        "reasoning_tokens": 192
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2318,
+        "completion_tokens": 122,
+        "total_tokens": 2732,
+        "estimated_cost_usd": 0.00712,
+        "label": "",
+        "reasoning_tokens": 292
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2318,
+        "completion_tokens": 148,
+        "total_tokens": 2760,
+        "estimated_cost_usd": 0.007288,
+        "label": "",
+        "reasoning_tokens": 294
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2018,
+        "completion_tokens": 51,
+        "total_tokens": 2362,
+        "estimated_cost_usd": 0.0061,
+        "label": "",
+        "reasoning_tokens": 293
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1712,
+        "completion_tokens": 7,
+        "total_tokens": 2079,
+        "estimated_cost_usd": 0.005626,
+        "label": "",
+        "reasoning_tokens": 360
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2070,
+        "completion_tokens": 99,
+        "total_tokens": 2533,
+        "estimated_cost_usd": 0.006918,
+        "label": "",
+        "reasoning_tokens": 364
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2070,
+        "completion_tokens": 103,
+        "total_tokens": 2593,
+        "estimated_cost_usd": 0.007278,
+        "label": "",
+        "reasoning_tokens": 420
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1894,
+        "completion_tokens": 129,
+        "total_tokens": 2258,
+        "estimated_cost_usd": 0.005972,
+        "label": "",
+        "reasoning_tokens": 235
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 1628,
+        "completion_tokens": 49,
+        "total_tokens": 1919,
+        "estimated_cost_usd": 0.005002,
+        "label": "",
+        "reasoning_tokens": 242
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2350,
+        "completion_tokens": 7,
+        "total_tokens": 2549,
+        "estimated_cost_usd": 0.005894,
+        "label": "",
+        "reasoning_tokens": 192
+      },
+      {
+        "model": "grok-4.7",
+        "prompt_tokens": 2362,
+        "completion_tokens": 7,
+        "total_tokens": 2548,
+        "estimated_cost_usd": 0.00584,
+        "label": "",
+        "reasoning_tokens": 179
+      }
+    ]
+  },
+  "questions": [
+    {
+      "question_id": "water_damage_storm_opening",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 2056,
+      "min_tokens_at_quality": 1545,
+      "ether_tokens": 511,
+      "baseline_cost_usd": 0.00662,
+      "min_cost_at_quality_usd": 0.005058,
+      "ether_cost_usd": 0.001562,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 2474,
+          "prompt_tokens": 2056,
+          "completion_tokens": 192,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 200 Remote Example Street, Farville, FL 30030: \"It is our professional opinion that the interior water damage at this residence is the dire"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 2037,
+          "prompt_tokens": 1724,
+          "completion_tokens": 154,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 200 Remote Example Street, Farville, FL 30030**  \n\u201cIt is our professional opinion that the interior water damage at this residence is the"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1873,
+          "prompt_tokens": 1545,
+          "completion_tokens": 75,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 200 Remote Example Street, Farville, FL 30030: \"It is our professional opinion that the interior water damage at this residence is the dire"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "sample_road_roof",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1846,
+      "min_tokens_at_quality": 1672,
+      "ether_tokens": 174,
+      "baseline_cost_usd": 0.005348,
+      "min_cost_at_quality_usd": 0.00416,
+      "ether_cost_usd": 0.001188,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2122,
+          "prompt_tokens": 1846,
+          "completion_tokens": 86,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 100 Harbor Example Road, Sampletown, FL 30010\n\n- \u201cSeveral shingles were missing or creased on the windward slope. The damage created an ope"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1808,
+          "prompt_tokens": 1672,
+          "completion_tokens": 51,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 100 Harbor Example Road, Sampletown, FL 30010: \"Several shingles were missing or creased on the windward slope. The damage created an openi"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "floor_tiles_storm",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 2314,
+      "min_tokens_at_quality": 1680,
+      "ether_tokens": 634,
+      "baseline_cost_usd": 0.008132,
+      "min_cost_at_quality_usd": 0.00576,
+      "ether_cost_usd": 0.002372,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 2898,
+          "prompt_tokens": 2314,
+          "completion_tokens": 178,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 400 Willow Way, Hillcrest, FL 30004**  \n\u201cFloor tiles in the family room were not adhering properly\u2026 the interior damage is the result of "
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 2532,
+          "prompt_tokens": 2012,
+          "completion_tokens": 196,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 400 Willow Way, Hillcrest, FL 30004** (doc_id=400_willow_way_hillcrest)\n\n> \"The interior of the residence sustained water intrusion from "
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 2080,
+          "prompt_tokens": 1680,
+          "completion_tokens": 105,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 400 Willow Way, Hillcrest, FL 30004**\n\n- \u201cA storm-created opening was confirmed where shingles and underlayment were displaced, permittin"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "sample_city_moisture_cause",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1629,
+      "min_tokens_at_quality": 1629,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.004818,
+      "min_cost_at_quality_usd": 0.004818,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 1889,
+          "prompt_tokens": 1629,
+          "completion_tokens": 131,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 412 Example Drive, Sample City, FL 30040** (doc_id=412_example_drive_samplecity)\n\nThe interior moisture was caused by a plumbing supply-l"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "hail_tile_gulfview",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1709,
+      "min_tokens_at_quality": 1709,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.005308,
+      "min_cost_at_quality_usd": 0.005308,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 2024,
+          "prompt_tokens": 1709,
+          "completion_tokens": 96,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 500 Palm Example Boulevard, Gulfview, FL 30050**\n\n- \u201cMultiple concrete roof tiles exhibited circular impact fractures consistent with hai"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "gulfview_harborline_tile",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1708,
+      "min_tokens_at_quality": 1708,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.005024,
+      "min_cost_at_quality_usd": 0.005024,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 1976,
+          "prompt_tokens": 1708,
+          "completion_tokens": 27,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 500 Palm Example Boulevard, Gulfview, FL 30050: \"The concrete barrel tiles are Harborline tile.\""
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "harborline_lexical_rescue",
+      "category": "answerable_single",
+      "skipped": true,
+      "skip_reason": "lexical_rescue_probe",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": null,
+      "gate_pass": null,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "hail_quotes_verbose",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 2046,
+      "min_tokens_at_quality": 2046,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.008424,
+      "min_cost_at_quality_usd": 0.008424,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 2,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2768,
+          "prompt_tokens": 2046,
+          "completion_tokens": 165,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 500 Palm Example Boulevard, Gulfview, FL 30050: \"Multiple concrete roof tiles exhibited circular impact fractures consistent with hailstone"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1983,
+          "prompt_tokens": 1705,
+          "completion_tokens": 36,
+          "faithfulness": 1.0,
+          "context_relevant": false,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "Engineering Report - 250 Mango Example Court, Groveport, FL 30065: \"No fresh spalling, impact marks, or pattern damage attributable to hail was observed.\""
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "hail_quotes_will_you_please",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 2051,
+      "min_tokens_at_quality": 2051,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.007564,
+      "min_cost_at_quality_usd": 0.007564,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 2,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2628,
+          "prompt_tokens": 2051,
+          "completion_tokens": 158,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 250 Mango Example Court, Groveport, FL 30065**  \nNo hail damage was documented. The report states: \u201cNo fresh spalling, impact marks, or p"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1994,
+          "prompt_tokens": 1710,
+          "completion_tokens": 55,
+          "faithfulness": 1.0,
+          "context_relevant": false,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "Engineering Report - 250 Mango Example Court, Groveport, FL 30065: \u201cNo fresh spalling, impact marks, or pattern damage attributable to hail was observed.\u201d The r"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "hail_quotes_suffix",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 2044,
+      "min_tokens_at_quality": 2044,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.00815,
+      "min_cost_at_quality_usd": 0.00815,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 2,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2721,
+          "prompt_tokens": 2044,
+          "completion_tokens": 133,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 500 Palm Example Boulevard, Gulfview, FL 30050**  \n\u201cMultiple concrete roof tiles exhibited circular impact fractures consistent with hail"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 2114,
+          "prompt_tokens": 1703,
+          "completion_tokens": 51,
+          "faithfulness": 1.0,
+          "context_relevant": false,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "Engineering Report - 250 Mango Example Court, Groveport, FL 30065 (doc_id=250_mango_example_ct_groveport): \"No fresh spalling, impact marks, or pattern damage a"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "soffit_fascia_surfside",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1708,
+      "min_tokens_at_quality": 1708,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.005018,
+      "min_cost_at_quality_usd": 0.005018,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 1975,
+          "prompt_tokens": 1708,
+          "completion_tokens": 97,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 150 Ocean Example Terrace, Surfside, FL 30055: The residence has aluminum soffit and fascia at the eaves. \u201cSoffit and fascia along the nort"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "no_storm_damage_groveport",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1718,
+      "min_tokens_at_quality": 1718,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.004702,
+      "min_cost_at_quality_usd": 0.004702,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 1929,
+          "prompt_tokens": 1718,
+          "completion_tokens": 87,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 250 Mango Example Court, Groveport, FL 30065**\n\n- \u201cThe metal roof panels were intact, properly fastened, and free of dents, punctures, or"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "wyoming_hail",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "earthquake_foundation",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 2010,
+      "min_tokens_at_quality": 2010,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.00516,
+      "min_cost_at_quality_usd": 0.00516,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 3,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 2200,
+          "prompt_tokens": 2010,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "nearby_ian_sampletown",
+      "category": "answerable_multi",
+      "skipped": true,
+      "skip_reason": "nearby_storm_no_llm",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": null,
+      "gate_pass": null,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "maple_lakeside_shingles",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1833,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.006168,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 0.6666666666666666,
+      "gate_pass": false,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2250,
+          "prompt_tokens": 1833,
+          "completion_tokens": 70,
+          "faithfulness": 0.6666666666666666,
+          "context_relevant": true,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "Engineering Report - 100 Maple Court, Lakeside, FL 30001: Several shingles were missing or creased on the windward slope. The damage created an opening through "
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "birch_riverton_crown_molding",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1846,
+      "min_tokens_at_quality": 1667,
+      "ether_tokens": 179,
+      "baseline_cost_usd": 0.00503,
+      "min_cost_at_quality_usd": 0.005308,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2069,
+          "prompt_tokens": 1846,
+          "completion_tokens": 78,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 200 Birch Avenue, Riverton, FL 30002** (doc_id: 200_birch_ave_riverton)\n\nIn the primary bedroom, a crack was observed between the crown m"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1996,
+          "prompt_tokens": 1667,
+          "completion_tokens": 34,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 200 Birch Avenue, Riverton, FL 30002: \"In the primary bedroom, a crack was observed between the crown molding and the wall.\""
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "farville_bathroom_window",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1855,
+      "min_tokens_at_quality": 1670,
+      "ether_tokens": 185,
+      "baseline_cost_usd": 0.00479,
+      "min_cost_at_quality_usd": 0.004474,
+      "ether_cost_usd": 0.000316,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2035,
+          "prompt_tokens": 1855,
+          "completion_tokens": 57,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 200 Remote Example Street, Farville, FL 30030: \"In the hall bathroom, cracking was observed at the joint between the window frame and the w"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1859,
+          "prompt_tokens": 1670,
+          "completion_tokens": 57,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 200 Remote Example Street, Farville, FL 30030: \"In the hall bathroom, cracking was observed at the joint between the window frame and the w"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "cedar_brookfield_plumbing",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1629,
+      "min_tokens_at_quality": 1629,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.006612,
+      "min_cost_at_quality_usd": 0.006612,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 2188,
+          "prompt_tokens": 1629,
+          "completion_tokens": 86,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 300 Cedar Lane, Brookfield, FL 30003: \"A supply line under the kitchen sink exhibited an active drip. The cabinet base and adjacent floorin"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "willow_hillcrest_moisture_readings",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1681,
+      "min_tokens_at_quality": 1681,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.005414,
+      "min_cost_at_quality_usd": 0.005414,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 2023,
+          "prompt_tokens": 1681,
+          "completion_tokens": 42,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 400 Willow Way, Hillcrest, FL 30004: \"Moisture readings taken at the affected drywall were elevated relative to unaffected baseline areas, "
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "windward_farpoint_family_room",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1698,
+      "min_tokens_at_quality": 1698,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.004398,
+      "min_cost_at_quality_usd": 0.004398,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 1865,
+          "prompt_tokens": 1698,
+          "completion_tokens": 46,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 600 Windward Example Lane, Farpoint, FL 30020: \"Floor tiles in the family room were not adhering properly, and cracking was present in both"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "duneville_chimney_cricket",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1864,
+      "min_tokens_at_quality": 1678,
+      "ether_tokens": 186,
+      "baseline_cost_usd": 0.00464,
+      "min_cost_at_quality_usd": 0.004664,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2016,
+          "prompt_tokens": 1864,
+          "completion_tokens": 39,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 800 Sand Example Road, Duneville, FL 30060: \u201cWind uplift displaced flashing at the chimney cricket, forming a storm-created opening at the "
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1896,
+          "prompt_tokens": 1678,
+          "completion_tokens": 39,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 800 Sand Example Road, Duneville, FL 30060: \"Wind uplift displaced flashing at the chimney cricket, forming a storm-created opening at the "
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "duneville_west_stucco",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1866,
+      "min_tokens_at_quality": 1680,
+      "ether_tokens": 186,
+      "baseline_cost_usd": 0.00483,
+      "min_cost_at_quality_usd": 0.005652,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2049,
+          "prompt_tokens": 1866,
+          "completion_tokens": 70,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 800 Sand Example Road, Duneville, FL 30060: \u201cThe exterior stucco finish on the west elevation exhibited hairline cracking and spalling at t"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 2062,
+          "prompt_tokens": 1680,
+          "completion_tokens": 41,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 800 Sand Example Road, Duneville, FL 30060: \"The exterior stucco finish on the west elevation exhibited hairline cracking and spalling at t"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "surfside_attic_staining",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1706,
+      "min_tokens_at_quality": 1706,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.004372,
+      "min_cost_at_quality_usd": 0.004372,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 1866,
+          "prompt_tokens": 1706,
+          "completion_tokens": 91,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 150 Ocean Example Terrace, Surfside, FL 30055** (doc_id=150_ocean_example_terrace_surfside)\n\nAttic conditions: \u201cAttic sheathing near the "
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "gulfview_living_room_ceiling",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1706,
+      "min_tokens_at_quality": 1706,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.004666,
+      "min_cost_at_quality_usd": 0.004666,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 1915,
+          "prompt_tokens": 1706,
+          "completion_tokens": 91,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 500 Palm Example Boulevard, Gulfview, FL 30050**\n\n- \u201cIn the living room, ceiling drywall staining was present near the south wall. Moistu"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "groveport_metal_roof_intact",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1716,
+      "min_tokens_at_quality": 1716,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.004716,
+      "min_cost_at_quality_usd": 0.004716,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 1,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 1,
+          "total_tokens": 1930,
+          "prompt_tokens": 1716,
+          "completion_tokens": 114,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 250 Mango Example Court, Groveport, FL 30065** (doc_id: 250_mango_example_ct_groveport)\n\nThe metal roof panels were not damaged. Relevant"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "sampletown_garage_ceiling",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1847,
+      "min_tokens_at_quality": 1847,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0052,
+      "min_cost_at_quality_usd": 0.0052,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 2,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2098,
+          "prompt_tokens": 1847,
+          "completion_tokens": 92,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 100 Harbor Example Road, Sampletown, FL 30010\n\n- \"In the garage, water damage was noted on the ceiling and the upper portion of the north w"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1730,
+          "prompt_tokens": 1539,
+          "completion_tokens": 49,
+          "faithfulness": 1.0,
+          "context_relevant": false,
+          "refused": false,
+          "passed": false,
+          "answer_preview": "Engineering Report - 100 Harbor Example Road, Sampletown, FL 30010: \u201cThe observed interior damage, including the lifted floor tiles and garage ceiling staining,"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "sampletown_bedroom_windowsill",
+      "category": "answerable_single",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 1847,
+      "min_tokens_at_quality": 1673,
+      "ether_tokens": 174,
+      "baseline_cost_usd": 0.00469,
+      "min_cost_at_quality_usd": 0.00415,
+      "ether_cost_usd": 0.00054,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 2,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 2,
+          "total_tokens": 2013,
+          "prompt_tokens": 1847,
+          "completion_tokens": 48,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 100 Harbor Example Road, Sampletown, FL 30010: \u201cOn the bedroom windowsill, cracking was observed. The cracking is attributable to water tha"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1807,
+          "prompt_tokens": 1673,
+          "completion_tokens": 49,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 100 Harbor Example Road, Sampletown, FL 30010**\n\nOn the bedroom windowsill, cracking was observed. The cracking is attributable to water "
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "plumbing_not_storm_multi",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 2205,
+      "min_tokens_at_quality": 1633,
+      "ether_tokens": 572,
+      "baseline_cost_usd": 0.007338,
+      "min_cost_at_quality_usd": 0.00494,
+      "ether_cost_usd": 0.002398,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 2693,
+          "prompt_tokens": 2205,
+          "completion_tokens": 176,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 412 Example Drive, Sample City, FL 30040 (doc_id=412_example_drive_samplecity): \"The interior moisture damage at this residence originates "
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 2159,
+          "prompt_tokens": 1899,
+          "completion_tokens": 109,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 412 Example Drive, Sample City, FL 30040: \u201cThe interior moisture damage at this residence originates from a plumbing supply-line leak benea"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1912,
+          "prompt_tokens": 1633,
+          "completion_tokens": 87,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 412 Example Drive, Sample City, FL 30040: \u201cThe interior moisture damage at this residence originates from a plumbing supply-line leak benea"
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "hip_roof_south_slope_multi",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 2318,
+      "min_tokens_at_quality": 2018,
+      "ether_tokens": 300,
+      "baseline_cost_usd": 0.007288,
+      "min_cost_at_quality_usd": 0.0061,
+      "ether_cost_usd": 0.001188,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 2,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 2760,
+          "prompt_tokens": 2318,
+          "completion_tokens": 148,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 200 Remote Example Street, Farville, FL 30030**  \nThe property is \u201ca single-story masonry residence with a hip roof covered by asphalt th"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 2362,
+          "prompt_tokens": 2018,
+          "completion_tokens": 51,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 200 Remote Example Street, Farville, FL 30030: The property has \u201ca hip roof covered by asphalt three-tab shingles,\u201d and \u201cHigh-velocity wind"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 2079,
+          "prompt_tokens": 1712,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": false,
+          "refused": true,
+          "passed": false,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "tile_roof_no_storm_opening_multi",
+      "category": "answerable_multi",
+      "skipped": false,
+      "skip_reason": "",
+      "baseline_tokens": 2070,
+      "min_tokens_at_quality": 1628,
+      "ether_tokens": 442,
+      "baseline_cost_usd": 0.007278,
+      "min_cost_at_quality_usd": 0.005002,
+      "ether_cost_usd": 0.002276,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 1,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 2593,
+          "prompt_tokens": 2070,
+          "completion_tokens": 103,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 412 Example Drive, Sample City, FL 30040**  \n\u201cThe roof tiles were intact and properly seated, with no displaced or missing tiles observed"
+        },
+        {
+          "n_chunks": 2,
+          "total_tokens": 2258,
+          "prompt_tokens": 1894,
+          "completion_tokens": 129,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "**Engineering Report - 412 Example Drive, Sample City, FL 30040** (doc_id=412_example_drive_samplecity): \u201cThe roof tiles were intact and properly seated, with n"
+        },
+        {
+          "n_chunks": 1,
+          "total_tokens": 1919,
+          "prompt_tokens": 1628,
+          "completion_tokens": 49,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": false,
+          "passed": true,
+          "answer_preview": "Engineering Report - 412 Example Drive, Sample City, FL 30040: \u201cThe roof tiles were intact and properly seated, with no displaced or missing tiles observed. No "
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "nearby_ian_willow",
+      "category": "answerable_multi",
+      "skipped": true,
+      "skip_reason": "nearby_storm_no_llm",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": null,
+      "gate_pass": null,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "wildfire_california_ash",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "tornado_oklahoma",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 2350,
+      "min_tokens_at_quality": 2350,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.005894,
+      "min_cost_at_quality_usd": 0.005894,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 3,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 2549,
+          "prompt_tokens": 2350,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "solar_panel_hail",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 2362,
+      "min_tokens_at_quality": 2362,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.00584,
+      "min_cost_at_quality_usd": 0.00584,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 3,
+      "n_chunks_min": 3,
+      "steps": [
+        {
+          "n_chunks": 3,
+          "total_tokens": 2548,
+          "prompt_tokens": 2362,
+          "completion_tokens": 7,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "No source documents contain that information."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "asbestos_survey",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "snow_load_alaska",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "flood_payout_amount",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "lightning_electronics",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "termite_damage",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "window_brand_barrel_tile",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    },
+    {
+      "question_id": "floor_tile_brand_to_buy",
+      "category": "unanswerable",
+      "skipped": true,
+      "skip_reason": "unanswerable_no_ether",
+      "baseline_tokens": 0,
+      "min_tokens_at_quality": 0,
+      "ether_tokens": 0,
+      "baseline_cost_usd": 0.0,
+      "min_cost_at_quality_usd": 0.0,
+      "ether_cost_usd": 0.0,
+      "baseline_faithfulness": 1.0,
+      "gate_pass": true,
+      "n_chunks_baseline": 0,
+      "n_chunks_min": 0,
+      "steps": [
+        {
+          "n_chunks": 0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "faithfulness": 1.0,
+          "context_relevant": true,
+          "refused": true,
+          "passed": true,
+          "answer_preview": "I don't have relevant context to answer that question."
+        }
+      ],
+      "error": "",
+      "gate_name": "verbiage-nli-faithfulness>=1.0"
+    }
+  ],
+  "gate_name": "verbiage-nli-faithfulness>=1.0"
+}
