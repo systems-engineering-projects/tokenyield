@@ -1,0 +1,45 @@
+# Fails a PR that changes tests after the commit marked "Approved-Tests: yes".
+# A person can allow a change by adding the "tests-change-approved" label.
+name: Approved tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  approved-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The PR's own last commit, not GitHub's test merge with the base.
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Compare approved tests with the PR
+        env:
+          BASE: origin/${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CHANGE_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'tests-change-approved') }}
+        run: |
+          script=.github/scripts/check_approved_tests.py
+          checker="$RUNNER_TEMP/check_approved_tests.py"
+
+          # Run the base branch's copy, so a PR can't weaken its own check.
+          git rev-parse --verify --quiet "$BASE^{commit}" > /dev/null
+          if git cat-file -e "$BASE:$script" 2> /dev/null; then
+            git show "$BASE:$script" > "$checker"
+          else
+            echo "The base branch has no checker yet, so this uses the PR's copy."
+            cp "$script" "$checker"
+          fi
+
+          args=(--base "$BASE" --head "$HEAD_SHA")
+          if [ "$CHANGE_APPROVED" = "true" ]; then
+            args+=(--allow-changes)
+          fi
+          python3 "$checker" "${args[@]}"
