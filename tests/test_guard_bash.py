@@ -64,3 +64,35 @@ def test_benign_commands_exit_0(cmd):
 def test_missing_command_is_allowed():
     result = run_guard({"tool_name": "Bash", "tool_input": {}})
     assert result.returncode == 0
+
+
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "gh pr edit 5 --add-label tests-change-approved",
+        "gh issue edit 5 --add-label tests-change-approved",
+        "gh api repos/o/r/issues/5/labels -f 'labels[]=tests-change-approved'",
+        "gh label create tests-change-approved",
+        "cd x && gh pr edit 5 --add-label tests-change-approved",
+    ],
+)
+def test_gh_commands_naming_the_approval_label_are_blocked(cmd):
+    result = run_command(cmd)
+    assert result.returncode == 2
+    assert "Blocked by project policy" in result.stderr
+
+
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "gh pr edit 5 --add-label bug",
+        "gh pr view 5",
+        "gh pr create --title t --body-file body.md",
+        "grep tests-change-approved CLAUDE.md",
+        "cat .github/workflows/approved-tests.yml",
+    ],
+)
+def test_ordinary_gh_and_label_mentions_without_gh_are_allowed(cmd):
+    result = run_command(cmd)
+    assert result.returncode == 0
+    assert result.stderr == ""
