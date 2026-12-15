@@ -106,8 +106,8 @@ For any new feature or behavior change, unless the user says to skip it:
 1. Write a plan file and get the user's approval. The plan lists every file it will change under `## Files`, one path or glob per bullet (`*` stays in one folder, `**` crosses folders, a trailing `/` means a whole folder). After approval, run `python3 .claude/hooks/check-scope.py --from-plan <plan path>`.
 2. Run the `test-writer` agent with the plan's full path.
 3. Show the user the approval card, then its full Tests table under `### Details`, then stop. Write no feature code until they approve it.
-4. Commit only the test files, on a feature branch. These tests are meant to fail, so use `git commit --no-verify` for this commit only. Don't push until step 5 passes.
-5. Write the code until the tests pass. Don't change the approved tests, and don't special-case their inputs to get a pass. Stop and ask the user if:
+4. Commit only the test files, on a feature branch. These tests are meant to fail, so use `git commit --no-verify` for this commit only. End the message with the trailer `Approved-Tests: yes`, in the same last paragraph as `Co-Authored-By:`. Don't push until step 5 passes.
+5. Write the code until the tests pass. Don't change the approved tests, and don't special-case their inputs to get a pass. The `approved-tests` CI check fails the PR if they change, and only the user may add the `tests-change-approved` label that allows it. Stop and ask the user if:
    - the same test still fails after 3 attempts to fix it,
    - a fix breaks a test that was passing, and one more attempt doesn't resolve it, or
    - a test or the plan looks wrong.

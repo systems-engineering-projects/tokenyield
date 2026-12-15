@@ -9,6 +9,7 @@ BLOCK = [
     r"\brm\s+-[a-zA-Z]*[rR]",               # rm -r, -rf, -fr
     r"git\s+clean\s+-[a-zA-Z]*f",
     r"git\s+push\b.*--force",
+    r"\bgh\b.*tests-change-approved",       # only a person may approve test changes
 ]
 for pat in BLOCK:
     if re.search(pat, cmd):
