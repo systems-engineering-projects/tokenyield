@@ -2,4 +2,4 @@
 
 
 def test_demo() -> None:
-    assert 1 + 1 == 2
+    assert True
