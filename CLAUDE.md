@@ -124,7 +124,7 @@ The agents are in `.claude/agents/`, and `.claude/README.md` gives a tour of the
 Every message that stops to wait for the user's OK starts with this card. Put the full tables and reports after it, under `### Details`.
 
 ```
-<🤔|✅> Approving: <one sentence>
+<🤔|✅> Approving: <one to three sentences>
 Files:     <n> changed — ✅ match plan | ⚠️ extra: <paths>
 Tests:     <N pass, M fail> (expected: <…>) ✅ | ⚠️
 Surprises: none | <each thing that went differently from the plan>
