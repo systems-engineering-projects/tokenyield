@@ -8,6 +8,12 @@
       "Read(./**/.env.*)",
       "Read(./**/*.pem)"
     ],
+    "ask": [
+      "Edit(/.github/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/agents/**)"
+    ],
     "allow": [
       "Bash(.venv/bin/python -m pytest *)",
       "Bash(python3 -m pytest *)"
